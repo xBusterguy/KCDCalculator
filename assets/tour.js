@@ -13,7 +13,8 @@
   var STEPS = [
     { p: "index.html", t: "Welcome to KCD Tools", x: "A quick tour of the whole site, about two minutes. It visits each page in turn. You can leave at any time with Esc or Skip, and start it again from the Tour button at the top right." },
     { p: "index.html", s: "#hf", t: "Find any piece", x: "Type part of a name, such as cuirass or ale, and pick a result to open it in Crafting with its cost and profit." },
-    { p: "index.html", s: ".tools", t: "Three tools", x: "Crafting works out what things cost to make and what to sell them for. Farming ranks crops by how much they earn. Loadouts builds full sets of armour and a weapon and prices them. Each shows a short summary of your current numbers once you have used it." },
+    { p: "index.html", s: "nav.site .srch", t: "Search from anywhere", x: "Press Ctrl K (⌘K on a Mac), or tap the magnifying glass, on any page to find a piece, a material or a page and jump straight to it." },
+    { p: "index.html", s: ".tools", t: "Five tools", x: "Crafting works out what things cost to make and what to sell them for. Farming ranks crops by how much they earn. Loadouts builds full sets of armour and a weapon and prices them. Prices is where you set what materials cost you, and Market reports on the auction houses each week. Some show a short summary of your numbers once you have used them." },
     { p: "index.html", s: "#menu > summary", t: "Settings and backup", x: "Switch between light and dark here, and make a backup file of everything you have entered. You can restore it later or on another device. Everything is kept in this browser only, nothing is sent anywhere." },
 
     { p: "crafting.html", s: "#fsum", t: "Crafting: choose what to show", x: "Tap this bar to pick a craft, a type and a level, then tap Show pieces." },
@@ -25,8 +26,8 @@
     { p: "crafting.html", s: "#ban", t: "Why costs show dashes", x: "Until you enter at least one price, Sell at and Profit show a dash and Total cost is only the bench fee, so nothing looks like a real result." },
     { p: "crafting.html", s: "#mk", t: "Markup", x: "Sell at is the cost plus this percentage, rounded up to a whole groschen." },
     { p: "crafting.html", s: "#th", t: "Reading the table", x: "Bench fee and Total cost are per piece. Click a column heading to sort by it. The headings stay at the top as you scroll." },
-    { p: "crafting.html", s: "#rows tr.r", t: "Pieces", x: "Click a row to see exactly which materials add up to its cost. Use the star to keep a piece in your favourites, and type a quantity in the Qty box to add it to an order.", tryit: "Try it: click the row.", ev: "click" },
-    { p: "crafting.html", s: "#ordc", t: "Order and shopping list", x: "Everything with a quantity is combined here into a list of materials to buy, with the total cost. You can copy it as text." },
+    { p: "crafting.html", s: "#rows tr.r", t: "Pieces", x: "Click a piece to open its details: what it is made of, what you really buy, and how those prices have moved at the auction house. Use the star to keep a piece in your favourites, and the − and + buttons to add it to an order." },
+    { p: "crafting.html", s: "#ordc", t: "Order and shopping list", x: "Everything you order is combined here into a list of materials to buy, with the total cost. While you have an order, a bar along the bottom of the screen keeps the total in view and can copy a link that opens the same order for someone else." },
     { p: "crafting.html", s: "section > .card:last-child", t: "Custom recipes", x: "Missing something, or want to try a house recipe? Add your own piece here and it joins the table." },
 
     { p: "farming.html", s: "main .card", t: "Farming: your setup", x: "Set your trade level, whether strips are weeded and watered, how many strips you have and the time window you care about. The quick setup buttons fill these in for common cases." },
@@ -53,16 +54,15 @@
 
   var css = document.createElement("style");
   css.textContent =
-    ".tour-hl{position:fixed;z-index:1000;pointer-events:none;border-radius:6px;box-shadow:0 0 0 9999px rgba(20,12,4,.62),0 0 0 3px var(--ac)}" +
+    ".tour-hl{position:fixed;z-index:1000;pointer-events:none;border-radius:10px;box-shadow:0 0 0 9999px rgba(20,12,4,.62),0 0 0 3px var(--ac)}" +
     ".tour-bk{position:fixed;z-index:1000;background:transparent}" +
-    ".tour-card{position:fixed;z-index:1002;width:min(360px,calc(100vw - 24px));box-sizing:border-box;background:var(--card);color:var(--tx);border:1px solid var(--ac);border-radius:8px;padding:14px 16px;box-shadow:0 8px 28px rgba(0,0,0,.45);font-size:.95rem;line-height:1.45}" +
-    "html[data-skin=ledger] .tour-card{border-radius:2px;box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px var(--bd),0 8px 28px rgba(0,0,0,.45)}" +
-    ".tour-card h2{margin:0 0 6px;font-size:1.1rem;color:var(--ac)}html[data-skin=ledger] .tour-card h2{font-variant:small-caps;letter-spacing:.05em}" +
-    ".tour-card p{margin:0 0 8px}.tour-card .try{font-style:italic;color:var(--mut)}" +
+    ".tour-card{position:fixed;z-index:1002;width:min(360px,calc(100vw - 24px));box-sizing:border-box;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);font-size:.95rem;line-height:1.5}" +
+    ".tour-card h2{margin:0 0 6px;font-size:1.25rem;color:var(--tx)}" +
+    ".tour-card p{margin:0 0 8px}.tour-card .try{color:var(--ac);font-weight:500}" +
     ".tour-card .row{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}.tour-card .row .grow{flex:1}" +
-    ".tour-card .cnt{font-size:.8rem;color:var(--mut)}.tour-card button{font:inherit;padding:5px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);cursor:pointer}" +
-    "html[data-skin=ledger] .tour-card button{border-radius:2px}.tour-card button:hover{border-color:var(--ac);color:var(--ac)}" +
-    ".tour-card button.pri{background:var(--ac);color:var(--on);border-color:var(--ac)}.tour-card button.pri:hover{color:var(--on);filter:brightness(1.12)}" +
+    ".tour-card .cnt{font-size:.8rem;color:var(--mut)}.tour-card button{font:inherit;padding:5px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);cursor:pointer}" +
+    ".tour-card button:hover{background:var(--card2)}" +
+    ".tour-card button.pri{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}.tour-card button.pri:hover{background:var(--ac2);border-color:var(--ac2)}" +
     ".tour-card button.lnk{border:0;background:none;padding:5px 4px;text-decoration:underline;color:var(--mut)}" +
     ".tour-card .bar{height:4px;background:var(--bd);border-radius:2px;margin:10px 0 0;overflow:hidden}.tour-card .bar i{display:block;height:100%;background:var(--ac)}" +
     ".tour-offer{right:14px;bottom:14px;left:auto}" +

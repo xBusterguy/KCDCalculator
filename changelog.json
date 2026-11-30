@@ -2,6 +2,19 @@
   "entries": [
     {
       "date": "2026-11-30",
+      "title": "A fresh look, quick search and piece details",
+      "changes": [
+        "A cleaner, more modern look across the whole site: clearer text, numbers that line up in their columns, and tighter tables so more fits on screen. Light and dark both still follow your device, or your choice in Settings.",
+        "Quick search: press Ctrl K (⌘K on a Mac), or use the search button at the top, on any page to jump to a piece, a material or a page.",
+        "Crafting: click a piece to see what it is made of, what you really buy once parts are broken down, and how each material’s price has moved over the last weeks.",
+        "Crafting: − and + buttons to build an order, and a bar along the bottom that keeps your order’s cost and profit in view. Copy link shares the order with someone else.",
+        "Prices: a small trend line next to each market price.",
+        "On phones the page links now sit along the bottom of the screen, and pieces take one line each.",
+        "Prefer more space between rows? Turn on Roomier tables in Settings."
+      ]
+    },
+    {
+      "date": "2026-11-30",
       "title": "Market prices for 30 November",
       "changes": [
         "Suggested prices now use the auction house averages for the week to 30 November, and the Market page has a fourth week of history.",
