@@ -6,7 +6,7 @@
       "changes": [
         "Suggested prices now use the auction house averages for the week to 30 November, and the Market page has a fourth week of history.",
         "Wool, weld, woad, madder, pork and beef have market prices for the first time, so Tailoring costs fill in on their own.",
-        "Wool sold for 58 gr. on average but is listed from 6 gr., and the game uses hides when you are short of wool. If that price looks high to you, type your own on the Prices page."
+        "Wool is priced like hides (11 gr.), because the game uses hides when you are short of wool. Its auction average (58 gr.) came from only a few sales."
       ]
     },
     {

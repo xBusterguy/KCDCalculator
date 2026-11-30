@@ -57,6 +57,9 @@ for (const id of Object.keys(old.M.p)) {
 }
 // raw materials the recipes use that the market now sells (parts made at a bench are left to the calculators)
 for (const id of Object.keys(ctx.RAW)) if (p[id] == null && fromWeek[id] != null) { p[id] = fromWeek[id]; added.push(`${id} (${ctx.RAW[id]}): ${fromWeek[id]}`); }
+// In game, missing wool is taken as hides one for one, so wool is never worth more than hides.
+// Its auction average is thin and swings (58 gr. on 30 Nov against hides at 11), so use the hides price.
+if (p.wool != null && p.H != null && p.wool > p.H) { changes.push(`wool: ${p.wool} → ${p.H} (capped at the hides price)`); p.wool = p.H; }
 const body = "const MARKET={date:" + JSON.stringify(date) + ",src:" + JSON.stringify(old.M.src) + ",p:{\n" +
   Object.entries(p).map(([k, v]) => (/^[A-Za-z_]\w*$/.test(k) ? k : JSON.stringify(k)) + ":" + v).join(",").replace(/(.{1,110}(,|$))/g, "$1\n").trim() + "}};\n";
 fs.writeFileSync(MKT, ms.slice(0, i) + body);
