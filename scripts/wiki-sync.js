@@ -75,8 +75,8 @@ function parseWiki(text) {
     // The craft heading is either two lines ("Smithing" / "at a smith's forge - 129 pieces")
     // or one line ("Smithing at a smith's forge - 129 pieces"), depending on how the page is built.
     const hdr = lines[i + 1] && lines[i + 1].match(/^at an? .+ - (\d+) pieces?$/i), one = ln.match(/^(.+?)\s+at an? .+ - (\d+) pieces?$/i);
-    if (CODE[low] && hdr) { cur = out[CODE[low]] = { name: ln, declared: +hdr[1], pieces: [], levels: {}, parts: [] }; level = 0; cols = null; i++; continue; }
-    if (one && CODE[one[1].toLowerCase()]) { const c = CODE[one[1].toLowerCase()]; cur = out[c] = { name: one[1], declared: +one[2], pieces: [], levels: {}, parts: [] }; level = 0; cols = null; continue; }
+    if (CODE[low] && hdr) { cur = out[CODE[low]] = { name: ln, declared: +hdr[1], pieces: [], levels: {}, parts: [], ids: [] }; level = 0; cols = null; i++; continue; }
+    if (one && CODE[one[1].toLowerCase()]) { const c = CODE[one[1].toLowerCase()]; cur = out[c] = { name: one[1], declared: +one[2], pieces: [], levels: {}, parts: [], ids: [] }; level = 0; cols = null; continue; }
     if (!cur) continue;
     let m;
     if ((m = ln.match(/^Its parts:\s*(.*)$/i))) {
@@ -101,7 +101,8 @@ function parseWiki(text) {
     let needs = cells[cols.needs], fee = 0;
     const fm = needs.match(/(?:^|\s)\+\s*(\d+)\s*gr\.?$/i);
     if (fm) { fee = +fm[1]; needs = needs.slice(0, fm.index).trim(); }
-    if (/^\w+:\w+/.test(nm)) continue;   // internal ids such as "jobtool:..." are not pieces
+    // internal ids such as "jobtool:miner" are not real pieces, but the wiki still counts them
+    if (/^\w+:\w+/.test(nm)) { cur.ids.push({ level: lv, name: nm }); continue; }
     const r = {};
     let bad = false;
     for (const part of needs.split(/,\s*/).filter(Boolean)) {
@@ -112,8 +113,8 @@ function parseWiki(text) {
   }
   for (const c in out) {
     const k = out[c];
-    if (k.pieces.length !== k.declared) problems.push(`${k.name}: the wiki says ${k.declared} pieces but ${k.pieces.length} were read`);
-    for (const lv in k.levels) { const n = k.pieces.filter(p => p.level === +lv).length; if (n !== k.levels[lv]) problems.push(`${k.name} level ${lv}: the wiki says ${k.levels[lv]} pieces but ${n} were read`); }
+    if (k.pieces.length + k.ids.length !== k.declared) problems.push(`${k.name}: the wiki says ${k.declared} pieces but ${k.pieces.length + k.ids.length} were read`);
+    for (const lv in k.levels) { const n = [...k.pieces, ...k.ids].filter(p => p.level === +lv).length; if (n !== k.levels[lv]) problems.push(`${k.name} level ${lv}: the wiki says ${k.levels[lv]} pieces but ${n} were read`); }
     if (k.pieces.some(p => p.bad)) problems.push(`${k.name}: some ingredient names are not in the material list`);
   }
   return { out, problems, unknown };
@@ -216,6 +217,8 @@ const desc = p => `${p.name} (level ${p.level}): ${p.yield > 1 ? "makes " + p.yi
   const head = [`# Wiki recipe check`, ``, `Source: ${FILE || URL_}`, `Read ${Object.values(out).reduce((s, k) => s + k.pieces.length, 0)} pieces across ${Object.keys(out).length} crafts. ${total} difference${total === 1 ? "" : "s"} found.`, ``];
   if (APPLY) head.push(applied.length ? `Crafts rewritten in \`assets/recipes.js\`: ${applied.join(", ")}.` : "Nothing was rewritten.", "");
   const warn = [...problems];
+  const skipped = Object.values(out).flatMap(k => k.ids.map(p => `${k.name} level ${p.level}: “${p.name}”`));
+  if (skipped.length) warn.push("Skipped rows named with a game id instead of a piece name (the wiki may fill these in later): " + skipped.join(", "));
   if (unknown.size) warn.push("Unknown ingredient names (add them to the material list in `assets/recipes.js`): " + [...unknown].join(", "));
   if (notFound.length) warn.push("Not found on the wiki page, left unchanged: " + notFound.join(", "));
   const body = [...head, ...(rep.length ? rep : ["Everything read from the wiki matches the site."]), ...(partNotes.length ? ["### Intermediate parts to check by hand", ...partNotes, ""] : []), ...(warn.length ? ["### Warnings", ...warn.map(w => "- " + w), ""] : [])];

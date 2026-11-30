@@ -5,16 +5,18 @@
 // "use market prices" switch is "sg" inside "kcd-s".
 window.KP = (function () {
   "use strict";
-  // Goods that no recipe uses but Farming sells, so they can be priced too
-  var EXTRA = { hempf: "Hemp fibre" };
+  // Goods that no recipe uses but Farming sells, so they can be priced too (none at the moment:
+  // hemp fibre became a Tailoring ingredient on the wiki in Nov 2026, so it now lives in RAW)
+  var EXTRA = {};
   // Farming crop name -> material id
   var CROP = { Cabbage: "cabbage", Carrots: "carrots", Onions: "onions", Barley: "barley", Hay: "hay", Hops: "hops", Grapes: "grapes", Plums: "plums", Sage: "sage", Chamomile: "chamomile", "Hemp fibre": "hempf", Flax: "flax" };
   var G = [
     ["ores", "Ores & metals", "O C K A G U M D E Z"],
     ["timber", "Timber & fuel", "L R X oak yew charcoal"],
     ["hunt", "Hunt & hides", "H F V T W Q tusks rantlers hare venison boar wmeat wheart"],
+    ["cloth", "Cloth & dyes", "flax hempf wool weld woad madder"],
     ["herbs", "Herbs & mushrooms", "N mint wormwood chamomile sage thistle dandelion belladonna valerian wort eyebright poppy ginger marigold comfrey feverfew elder mandrake amandrake boletus lepiota cobwebs"],
-    ["farm", "Farm & food", "barley hops grapes honey plums flax hay hempf apple pear beet carrots egg onions cabbage garlic pork milk horseradish chicken mutton beef ptender btender bkidney btongue pliver sstomach aseeds"],
+    ["farm", "Farm & food", "barley hops grapes honey plums hay apple pear beet carrots egg onions cabbage garlic pork milk horseradish chicken mutton beef ptender btender bkidney btongue pliver sstomach aseeds"],
     ["fish", "Fish", "carp eel pike roach"],
     ["rare", "Rare finds", "P amber rcrystal J u v brokenaxe"]
   ];

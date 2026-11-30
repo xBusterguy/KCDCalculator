@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2026-11-30",
+      "title": "Tailoring and Smithing follow the wiki again",
+      "changes": [
+        "Tailoring recipes now match the wiki’s rework: many pieces use wool, hemp fibre and linen, and the higher levels need dyes (weld, woad or madder).",
+        "New Smithing pieces from the wiki, including the Rose and Raven knight weapons and the Lys Gold swords.",
+        "Wool, hemp fibre, weld, woad and madder can be priced on the Prices page, in a new Cloth & dyes group. In game, missing wool is taken as hides one for one, so if you craft with hides, price wool like hides."
+      ]
+    },
+    {
       "date": "2026-11-24",
       "title": "New Market page",
       "changes": [
