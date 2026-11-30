@@ -35,6 +35,7 @@ S|2|Bearded axe|1|x1s1C9L2|8
 S|2|Falchion|1|i1f3y1|5
 S|2|Light mace|1|O5C6L1|15
 S|2|Morgenstern|1|O6C7L1|26
+S|2|Hunting Knife;Knights Dagger|1|C2|1
 S|3|Heater shield|1|L3|1
 S|3|Billhook|1|O3C5|4
 S|3|Glaive|1|O4C5L1|4
@@ -196,182 +197,199 @@ A|10|Silver Lys gauntlets 1;Silver Lys plate arms 1|1|A3G2s61p33H18U2M1|1003
 A|10|Silver Lys bascinet 1;Silver Lys Italian bascinet 1|1|A5G3s49p43H18U2M1|1602
 A|10|Silver Lys plate legs 1|1|A7G3s43p43H22U2M1|2278
 A|10|Silver Lys noble cuirass 1;Silver Lys cuirass 1|1|A7G3s43p43H21U2M1|2266
-T|1|Hand wrap;Felt cap;Headscarf;Old straw hat;Beggar tunic;Beggar’s hood;Drowner’s hood;Wreath;Bonnet;Women’s straw hat;Short tunic;Frilled veil;Colourful headscarf;Work headscarf;Beggar’s shirt;Vagrant’s boots;Coif;Loose hose;Servant’s hood;Leather apron;Butcher’s apron;Worn tunic;Wanderer’s tunic;Baggy cap|1|N1|1
 T|1|Hunter’s belt|1|l1|1
-T|1|Crude padded coif;Padded collar (plain)|1|N2|1
-T|1|Poleyn;Cleric habit;Lord’s overcoat;Quilted vagrant’s cap;Long gambeson (light)|1|N3|1
-T|1|Legate’s robe;Cleric habit (Rabi)|1|N5|1
-T|1|Padded coif (plain)|1|N6|2
 T|1|Knight’s belt;Soft leather bridle;Noseband bridle|1|l4|2
-T|1|Cleric habit (style 4)|1|N7|2
-T|1|Fastened caftan;Padded coif - black (plain);Riding gloves (light);Henry’s blacksmith gloves|1|N7l1|2
 T|1|Bridle with plating|1|l5|3
-T|1|Embroidered hood (heavy)|1|N9l1|5
-T|1|Cleric habit (style 5);Cleric habit (style 6);Cuman caftan|1|N9l1|6
-T|1|Thief’s gloves|1|N8l1|14
-T|1|Noble gloves (reinforced)|1|N8l1|18
-T|1|Unicorn chanfron|1|N8l1|72
-T|1|Felt cap (style 2);Wreath (light)|1|N1|1
-T|1|Cleric habit (style 2)|1|N3|1
-T|2|Cuman leather hat;Work scarf;Wanderer’s hat;Vagrant’s hat;Tall Cuman cap;Fur-lined hat;Felt hat;Short tunic (reinforced);Simple headband;High boots;Women’s hood;Drowned man’s gloves;Drowner’s hose;Water goblin’s hose;Wide straw hat;Narrow straw hat;Straw hat with ribbon;Tunic;Innkeeper tunic;Jester shoes;Beggar’s coat;Work dress;Simple hose;Beggar’s hose|1|N2|1
-T|2|Surcoat;Miner’s tunic;Leather apron (style 2)|1|N3|1
-T|2|Padded collar (reinforced)|1|N4|1
-T|2|Vagrant’s quilted hose|1|N5|2
-T|2|Vagrant’s gambeson|1|N6|2
-T|2|Mitts|1|N7|2
+T|1|Hand wrap;Felt cap;Headscarf;Felt cap (style 2);Old straw hat;Beggar tunic;Beggar’s hood;Drowner’s hood;Wreath;Bonnet;Women’s straw hat;Short tunic;Frilled veil;Colourful headscarf;Work headscarf;Wreath (light);Beggar’s shirt;Vagrant’s boots;Coif;Loose hose;Servant’s hood;Leather apron;Butcher’s apron;Worn tunic;Wanderer’s tunic;Baggy cap|1|N1l1|1
+T|1|Crude padded coif;Padded collar (plain)|1|N2l1|1
+T|1|Poleyn;Long gambeson (light)|1|N3l1|1
+T|1|Quilted vagrant’s cap|1|N1{hempf}1|1
+T|1|Padded coif (plain)|1|N4{hempf}1|2
+T|1|Fastened caftan|1|N7{hempf}1|2
+T|1|Padded coif - black (plain)|1|N4{linen}1|2
+T|1|Cuman caftan|1|N8{linen}1|4
+T|1|Unicorn chanfron|1|N8l1{linen}1|65
 T|2|Mainz breeching;Prague saddle|1|l5|4
 T|2|Wielun breeching|1|l6|4
 T|2|Executioner’s caparison simple|1|N11l1|3
-T|2|Lavish caftan|1|N12l2|26
-T|2|Riding caftan|1|N13l1|30
-T|2|Quilted caftan - black|1|N12l2|66
-T|2|Women’s hood (style 2);Work dress (style 2)|1|N2|1
-T|3|Short butcher apron;Innkeeper’s shirt;Pickpocket’s tunic;Working boots;Work boots;Firm boots;Loose hose (Musa);Short tunic (style 3);Round cap;Pointy cap;Miner’s cap;Silesian cap;Miner’s hat|1|N3|1
-T|3|Pickpocket’s hose;Simple hood;Miner’s hood;Vagrant’s hat (style 2);Travel dress;Noblewoman’s cotehardie;Jewish veil;Chaperon;Embroidered shirt|1|N4|1
-T|3|Frilled dress;Festive dress;Women’s straw hat (style 2);Work dress (style 3);Women’s hood (heavy);Common ladies shoes|1|N5|1
-T|3|Simple bonnet;Travel boots|1|N5|2
-T|3|Riding boots|1|N6|2
-T|3|Passionate mushroom-picker’s hood|1|N4l1|2
+T|2|Cuman leather hat;Work scarf;Wanderer’s hat;Vagrant’s hat;Tall Cuman cap;Fur-lined hat;Felt hat;Short tunic (reinforced);Simple headband;High boots;Women’s hood;Drowned man’s gloves;Drowner’s hose;Water goblin’s hose;Women’s hood (style 2);Wide straw hat;Narrow straw hat;Straw hat with ribbon;Tunic;Innkeeper tunic;Jester shoes;Beggar’s coat;Work dress;Simple hose;Beggar’s hose;Work dress (style 2)|1|N2l1|1
+T|2|Surcoat;Miner’s tunic;Leather apron (style 2)|1|N3l1|1
+T|2|Padded collar (reinforced)|1|N2{hempf}1|1
+T|2|Vagrant’s quilted hose|1|N3{hempf}1|2
+T|2|Vagrant’s gambeson|1|N4{hempf}1|2
+T|2|Lavish caftan|1|N13{linen}1{hempf}1|21
+T|2|Riding caftan|1|N13{linen}1{hempf}1|24
+T|2|Quilted caftan - black|1|N12{linen}1{hempf}1|62
 T|3|Leather gloves|1|N6l1|2
-T|3|Hunting coat|1|N7l1|2
-T|3|Riding gloves (plain);Padded coif - black (reinforced)|1|N7l3|4
 T|3|Noble’s belt|1|l7|4
 T|3|Caparison á la peytral simple|1|N7l4|5
-T|3|Padded coif (reinforced)|1|N8l2|3
 T|3|Executioner’s caparison quilted|1|N8l5|4
 T|3|Caparison á la crupper simple|1|N9l5|5
-T|3|Fitted coat|1|N11l4|6
-T|3|Kastenbrust (light)|1|N14l5|36
-T|3|Quilted caftan|1|N13l6|54
-T|3|Riding gloves (heavy)|1|N13l6|76
-T|3|Burgher coat (Bergov);Burgher coat (Hans);Burgher coat (Hanush);Burgher coat (Jobst Poncho);Burgher coat (Musa);Burgher coat (Oderin);Burgher coat (Ruthard);Burgher coat (Sigismund);Burgher coat (Vavak)|1|N3|1
-T|3|Women’s straw hat (style 3);Frilled dress (style 2);Common ladies shoes (Katherine)|1|N5|1
-T|4|Bohemian cap;Jewish hat|1|N5|2
-T|4|Strange strawhat;Master huntsman’s hose;Miner hose;Colorful festive dress|1|N6|2
-T|4|Ladies shoes;Gartered hose;Burgher’s hat;Charlie’s hat;Chamberlain Ulrich’s hat;Vagrant’s hose;Embroidered bonnet;Master huntsman’s hat|1|N4l1|2
-T|4|Monk’s hood;Cuman boots;Embroidered chaperon;Noblewoman’s cotehardie (style 2);Frilled cap;Burgundian hat;Simple shoes;Ordinary coat;Worn gambeson;Old quilted hose|1|N5l1|2
-T|4|Riding boots - high|1|N6l1|2
-T|4|Mended padded leggings|1|N7l1|2
+T|3|Mitts|1|l1N8|2
+T|3|Riding gloves (light)|1|l1N7|2
+T|3|Short butcher apron;Innkeeper’s shirt;Pickpocket’s tunic;Loose hose (Musa);Short tunic (style 3);Round cap;Pointy cap;Miner’s cap;Silesian cap;Miner’s hat;Burgher coat (Bergov);Burgher coat (Hans);Burgher coat (Hanush);Burgher coat (Jobst Poncho);Burgher coat (Musa);Burgher coat (Oderin);Burgher coat (Ruthard);Burgher coat (Sigismund);Burgher coat (Vavak);Pickpocket’s hose;Simple hood;Miner’s hood|1|{hempf}1N1|1
+T|3|Working boots;Work boots;Firm boots|1|N3l1|1
+T|3|Vagrant’s hat (style 2);Travel dress;Noblewoman’s cotehardie|1|N1{hempf}1|1
+T|3|Jewish veil;Chaperon;Embroidered shirt;Frilled dress;Festive dress;Women’s straw hat (style 2);Women’s straw hat (style 3);Work dress (style 3);Women’s hood (heavy);Frilled dress (style 2)|1|N2{hempf}1|1
+T|3|Common ladies shoes;Common ladies shoes (Katherine)|1|N5l2|1
+T|3|Simple bonnet|1|N3{hempf}1|2
+T|3|Travel boots|1|N5l2|2
+T|3|Riding boots|1|N6l2|2
+T|3|Passionate mushroom-picker’s hood|1|N1{linen}1|2
+T|3|Hunting coat|1|N2{hempf}1{linen}1|2
+T|3|Riding gloves (plain)|1|l2N9|4
+T|3|Padded coif (reinforced)|1|N4{hempf}1{linen}1|3
+T|3|Fitted coat|1|{linen}1N10{hempf}2|6
+T|3|Padded coif - black (reinforced)|1|N6{hempf}1{linen}1|4
+T|3|Kastenbrust (light)|1|l4N15{linen}1|30
+T|3|Quilted caftan|1|{linen}2N13{hempf}4|46
+T|3|Riding gloves (heavy)|1|l4N13{linen}1|74
+T|4|Cuman boots;Simple shoes|1|N5l1|2
 T|4|Halved caparison crenellated|1|N11l6|6
 T|4|Hague breeching|1|l10O1|7
 T|4|Plain tourney caparison|1|N12l7|7
 T|4|Sharukan bridle|1|l11O1|7
-T|4|Long gambeson - black|1|N11l4|5
-T|4|Master huntsman’s hat (style 2)|1|l1N4|2
-T|4|Gambeson worn|1|l1N5|2
-T|5|Wanderer’s robe;Burgher’s hat (style 2);Frilled colourful dress;Katherine’s dress;Rosa’s dress|1|N8l1|2
-T|5|Lord Toth’s chaperon;Legate’s hat|1|N1l1S1|0
-T|5|Wanderer’s hood;Cleric’s hood;Pickpocket’s shoes|1|N9l1|2
-T|5|Quiet boots|1|N9l1|3
-T|5|Hunting cap;Simple veil;Frilled veil (style 2)|1|N7l2|3
-T|5|St. Hubert’s hat;Hose joined;Plain troubadours’ hose;Teutonic surcoat|1|N8l2|3
-T|5|Coat of arms surcoat;Chamberlain Ulrich’s hat (light);Noble chaperon|1|N1l1S1|1
-T|5|Rowel spurs|1|N3l2s1|3
-T|5|Tournament gambeson;Long gambeson (heavy)|1|N12l4|6
-T|5|Short gambeson|1|N13l5|6
-T|5|Noble’s quilted hose (style 2)|1|N1l2S1|4
+T|4|Bohemian cap;Jewish hat;Strange strawhat;Master huntsman’s hose;Miner hose;Colorful festive dress|1|N3{hempf}1|2
+T|4|Ladies shoes|1|N6l2|2
+T|4|Gartered hose;Burgher’s hat;Charlie’s hat;Chamberlain Ulrich’s hat;Vagrant’s hose|1|N4{hempf}1|2
+T|4|Embroidered bonnet;Master huntsman’s hat;Monk’s hood;Master huntsman’s hat (style 2);Old quilted hose|1|N1{linen}1|2
+T|4|Embroidered chaperon|1|N5{hempf}1|2
+T|4|Noblewoman’s cotehardie (style 2);Frilled cap;Burgundian hat;Ordinary coat;Gambeson worn;Worn gambeson;Riding boots - high|1|N2{linen}1|2
+T|4|Mended padded leggings|1|N7{hempf}1|2
+T|4|Long gambeson - black|1|{linen}1N9{hempf}2|5
 T|5|Caparison á la crupper decorated|1|K1N16l5s1|10
 T|5|Zamur’s bridle|1|K1O2l8H1s1|10
 T|5|Bridle of the Holy Roman Empire|1|K1O2l8H1s1|11
-T|5|Wanderer’s hood (style 2)|1|l1N9|2
-T|5|Frilled veil (Magdalena)|1|l2N7|3
-T|5|Teutonic lay brothers’s surcoat|1|l2N8|3
-T|5|Gambeson short|1|l5N13|6
-T|5|Gambeson long;Long gambeson (reinforced)|1|l4N12|6
-T|6|Broad battle coif;Tournament padded coif|1|l2|2
-T|6|Broad battle coif - black|1|l3|2
-T|6|Pickpocket’s hat;Pickpocket’s gloves;Hemmed hood;Simple shoes (style 2)|1|p2l5|4
-T|6|Knights of the Cross hood;Cap with peacock feathers|1|p2l1S1|4
-T|6|Courtiers boots;Gallant coat|1|p2l2S1|4
-T|6|Simple waffenrock;Teutonic hood;Monk’s hood (style 2)|1|p2l5|5
-T|6|Jester’s disguise;Jimbo’s costume|1|p2l6|4
-T|6|Tournament waffenrock;Pointy cap (style 2);Monk’s hood (style 3);Burgher’s shoes;Vagrant’s shoes;Thief’s shoes;Vagrant’s coat;Merchant’s coat;Ordinary coat (style 2)|1|p2l6|5
-T|6|Burgher coat (Oderin Armor)|1|p3l5|5
-T|6|Noble boots|1|p3l1S1|5
+T|5|Wanderer’s robe;Burgher’s hat (style 2);Frilled colourful dress;Katherine’s dress;Rosa’s dress|1|{hempf}1N4|10
+T|5|Lord Toth’s chaperon;Legate’s hat|1|{hempf}1N1S1|3
+T|5|Wanderer’s hood;Cleric’s hood;Wanderer’s hood (style 2)|1|{hempf}1N5|10
+T|5|Pickpocket’s shoes|1|l1{hempf}1{linen}1|2
+T|5|Quiet boots|1|l1{hempf}1{linen}1|3
+T|5|Hunting cap;Simple veil;Frilled veil (style 2);Frilled veil (Magdalena)|1|{hempf}1N5|11
+T|5|Coat of arms surcoat;Chamberlain Ulrich’s hat (light);Noble chaperon|1|{hempf}1N1S1|5
+T|5|St. Hubert’s hat;Hose joined|1|{hempf}1N6|11
+T|5|Rowel spurs|1|l2{hempf}1s1|3
+T|5|Plain troubadours’ hose;Teutonic lay brothers’s surcoat;Teutonic surcoat|1|{hempf}1N7|11
+T|5|Tournament gambeson;Long gambeson (heavy);Gambeson long;Long gambeson (reinforced)|1|{hempf}3N10|14
+T|5|Short gambeson;Gambeson short|1|{hempf}4N11|14
+T|5|Noble’s quilted hose (style 2)|1|{hempf}1N1S1|10
 T|6|Executioner’s caparison decorated|1|K1p7l6F1s1|14
 T|6|Quilted caparison with breeching|1|K1p8l6F1s1|15
 T|6|Halved caparison decorated|1|K1p9l6F1s1|16
 T|6|Soldier’s saddle|1|K1l10H2p2L3O2s1|16
-T|6|Old gambeson;Long pourpoint;Capon’s gambeson;Robber baron’s aketon|1|p5l10|10
 T|6|Tournament bridle|1|K1l16H2O4s1|18
-T|6|Broad battle coif (style 2);Broad battle coif (style 3);Broad battle coif (style 4);Broad battle coif (style 5);Broad battle coif (style 6);Broad battle coif (style 7);Broad battle coif (style 8)|1|l2|2
-T|6|Riding waffenrock|1|p2l5|4
-T|6|Riding waffenrock (style 2);Riding waffenrock (style 3);Riding waffenrock (style 4);Riding waffenrock (style 5);Riding waffenrock (style 6);Riding waffenrock (style 7)|1|p2l6|5
-T|7|Soft shoes;Ladies shoes (style 2);Master huntsman’s gloves|1|p4l7|7
-T|7|Soft boots|1|p4l7|8
-T|7|Courtier’s hat|1|p4l4S1|7
-T|7|Embroidered coat|1|p4l5S1|7
-T|7|Courtier’s boots;Embroidered hood|1|p4l5S1|8
-T|7|Thief’s tunic|1|p4l9|8
-T|7|Pointed shoes;Master huntsman’s hood;Burgher’s shoes (light)|1|p4l9|9
-T|7|Hemmed waffenrock;Crusaders of the Red Star waffenrock;Burgher pourpoint|1|p5l9|8
-T|7|Pointed shoes (plain);Plague hood;Tied jester’s hose;Quilted coat;Gartered hose (plain);Teutonic lay brother’s waffenrock|1|p5l9|9
-T|7|Master huntsman’s boots|1|p5l9|10
-T|7|Noble quilted trousers;Noble’s quilted hose (plain)|1|p3l4S1|6
+T|6|Broad battle coif;Tournament padded coif;Broad battle coif (style 2);Broad battle coif (style 3);Broad battle coif (style 4);Broad battle coif (style 5);Broad battle coif (style 6);Broad battle coif (style 7);Broad battle coif (style 8)|1|{linen}1|2
+T|6|Pickpocket’s hat;Hemmed hood|1|{wool}1p1{linen}1|12
+T|6|Pickpocket’s gloves;Simple shoes (style 2)|1|l2{wool}1p1{linen}1|4
+T|6|Knights of the Cross hood;Cap with peacock feathers|1|{wool}1p1{linen}1S1|5
+T|6|Riding waffenrock;Simple waffenrock;Teutonic hood;Monk’s hood (style 2);Jester’s disguise;Jimbo’s costume|1|{wool}2p1{linen}1|12
+T|6|Tournament waffenrock;Pointy cap (style 2);Monk’s hood (style 3);Riding waffenrock (style 2);Riding waffenrock (style 3);Riding waffenrock (style 4);Riding waffenrock (style 5);Riding waffenrock (style 6)|1|{wool}2p1{linen}1|13
+T|6|Courtiers boots|1|l1{wool}1p1{linen}1S1|0
+T|6|Burgher’s shoes;Vagrant’s shoes;Thief’s shoes|1|l2{wool}2p1{linen}1|5
+T|6|Riding waffenrock (style 7)|1|{wool}2p1{linen}1|14
+T|6|Vagrant’s coat;Merchant’s coat;Ordinary coat (style 2);Burgher coat (Oderin Armor)|1|{wool}3p1{linen}1|13
+T|6|Gallant coat|1|{wool}1p1{linen}1S1|8
+T|6|Noble boots|1|l1{wool}1p1{linen}1S1|3
+T|6|Broad battle coif - black|1|{wool}1|10
+T|6|Old gambeson;Long pourpoint|1|l4{wool}6p2{linen}1|10
+T|6|Capon’s gambeson;Robber baron’s aketon|1|{wool}7p3{linen}1|18
 T|7|Caparison decorated|1|K1p10l11F2W1s2|25
 T|7|Tournament caparison decorated;Executioner’s caparison with breeching|1|K1p11l12F2W1s2|27
 T|7|Tournament caparison quilted|1|K1p15l13F2W1s2|30
-T|7|Burgher coat (Zachary)|1|K2p26l21F3W2|140
-T|7|Long gambeson (style 4);Long pourpoint - black|1|p8l12F1|15
-T|7|Gartered hose (Capon);Gartered hose (Devil);Gartered hose (Sigismund)|1|p4l9|8
-T|7|Short aketon;Short aketon (Komar);Short aketon (Kubyenka);Short aketon (Lichtenstein);Short aketon (Samuel);Short aketon (Istvan)|1|p9l12F1|16
-T|7|Ordinary coat with crest;Ordinary Praguers’ coat with crest|1|p4l9|8
-T|8|House of Polner waffenrock|1|p6l5F1S1P1|11
-T|8|Praguers’ hemmed waffenrock|1|p6l9F1P1|12
-T|8|Thief’s hood;Thief’s cap|1|p7l9F1P1|12
-T|8|Pickpocket’s hood|1|p7l9F1P1|13
-T|8|Nobleman’s hat|1|p7l5F1S1P1|12
-T|8|Embroidered heater coat|1|p7l5F1S1P1|13
-T|8|Thief’s hose;Quilted hose - dark|1|p7l10F1P1|13
-T|8|Noble gloves;Courtier’s hood|1|p7l7F1S1P1|13
-T|8|Hungarian spurs|1|p8l8F1s1P1|14
-T|8|Knight’s waffenrock;Abbot’s hood;Legate’s hood;Courtier’s hose;Courtier’s pourpoint;Chaperon with brooch|1|p8l7F1S1P1|14
-T|8|Crusaders of the Red Star waffenrock (style 2);Capon’s hood;Black hood;Rabbi’s hood;Semine’s hood;Sigismund’s hood;Burgher’s hood|1|p8l11F1P1|14
-T|8|Nimrod’s coat|1|p8l12F1P1|15
-T|8|Waffenrock of the Lords of Garbow|1|p8l8F1S1P1|15
-T|8|Long pourpoint (style 2);Erik’s pourpoint|1|p12l15F1W1P1|22
+T|7|Silver Lys waffenrock;Hemmed waffenrock;Crusaders of the Red Star waffenrock;Burgher pourpoint|1|{wool}6p3{linen}1|16
+T|7|Soft shoes;Ladies shoes (style 2);Master huntsman’s gloves|1|l3{wool}3p2{linen}1|7
+T|7|Soft boots|1|l3{wool}3p2{linen}1|8
+T|7|Courtier’s hat|1|{wool}1p1{linen}1S1|24
+T|7|Embroidered coat|1|{wool}1p1{linen}1S1|25
+T|7|Thief’s tunic;Ordinary coat with crest;Ordinary Praguers’ coat with crest;Gartered hose (Capon);Gartered hose (Devil);Gartered hose (Sigismund);Master huntsman’s hood|1|{wool}6p2{linen}1|16
+T|7|Courtier’s boots|1|l3{wool}1p2{linen}1S1|9
+T|7|Embroidered hood|1|{wool}1p2{linen}1S1|26
+T|7|Pointed shoes;Burgher’s shoes (light)|1|l4{wool}4p2{linen}1|8
+T|7|Pointed shoes (plain);Master huntsman’s boots|1|l4{wool}5p2{linen}1|9
+T|7|Plague hood;Tied jester’s hose;Quilted coat;Gartered hose (plain);Teutonic lay brother’s waffenrock|1|{wool}6p3{linen}1|17
+T|7|Noble quilted trousers;Noble’s quilted hose (plain)|1|{wool}1p1{linen}1S1|16
+T|7|Short aketon;Short aketon (Komar);Short aketon (Kubyenka);Short aketon (Lichtenstein);Short aketon (Samuel)|1|{wool}10p5F1{linen}1|24
+T|7|Short aketon (Istvan)|1|l7{wool}10p4{linen}1|16
+T|7|Burgher coat (Zachary)|1|K2{wool}26p19F3{linen}2W2|120
+T|7|Long gambeson (style 4);Long pourpoint - black|1|{wool}10p5F1{linen}1|23
 T|8|Norman saddle|1|l26p12F1H3O6s3P1|37
 T|8|Moglen saddle|1|A1l24p14F2H4O8s4P1|50
-T|8|Abbot’s hood (Albik)|1|p8l7F1S1P1|14
-T|8|Capon’s hood (style 2)|1|p8l11F1P1|14
-T|9|Praguers’ riding waffenrock;Waffenrock of Henry’s Forge|1|p11l9F2W1P1V1|19
-T|9|Teutonic waffenrock|1|p11l11F2W1P1V1|20
-T|9|Burgher coat (Injured Aulitz);Burgher coat (Jobst)|1|p12l12F2W1P1V1|22
-T|9|Noblewoman’s cotehardie (style 3)|1|p9l9F3W1S1P1V1|23
-T|9|Fastened waffenrock|1|p14l10F3W1P1V1|24
-T|9|Thief’s shoes (light)|1|p14l11F3W1P1V1|24
-T|9|Ornate waffenrock|1|p10l10F3W1S1P1V1|24
-T|9|Legate’s tunic|1|p10l11F3W1S1P1V1|25
-T|9|Praguers’ waffenrock with buttons|1|p11l12F3W1S1P1V1|26
-T|9|Thief’s coat|1|p15l12F3W1P1V1|26
-T|9|Burgher coat (heavy)|1|p15l14F3W1P1V1|28
-T|9|Halved Teutonic waffenrock|1|p16l15F3W1P1V1|28
-T|9|Legate’s hose|1|p14l15F4W1S1P1V1|32
-T|9|Short aketon (style 7);Short pourpoint - black|1|p18l15F4W1P1V1|32
-T|9|Drowner’s gambeson|1|p22l15F5W2P1V1|39
-T|9|Noble gambeson|1|p18l15F5W2S1P1V1|39
+T|8|Silver Lys spurs|1|l5{wool}5p3{linen}1s1P1|12
+T|8|Silver Lys Knight’s waffenrock|1|{woad}1{wool}8p4{linen}1P1|20
+T|8|House of Polner waffenrock|1|{weld}2{wool}3p3{linen}1S1P1|21
+T|8|Praguers’ hemmed waffenrock|1|{weld}1{wool}8p3{linen}1P1|20
+T|8|Thief’s hood|1|{weld}1{wool}8p4{linen}1P1|20
+T|8|Thief’s cap|1|{madder}1{wool}8p4{linen}1P1|21
+T|8|Nobleman’s hat|1|{madder}2{wool}4p3{linen}1S1P1|22
+T|8|Pickpocket’s hood;Quilted hose - dark|1|{woad}1{wool}9p4{linen}1P1|21
+T|8|Embroidered heater coat|1|{woad}2{wool}4p3{linen}1S1P1|23
+T|8|Thief’s hose|1|{weld}1{wool}9p4{linen}1P1|21
+T|8|Noble gloves|1|l6{wool}4p3{linen}1S1P1|15
+T|8|Courtier’s hood|1|{woad}2{wool}5p4{linen}1S1P1|23
+T|8|Hungarian spurs|1|l6{wool}6p4{linen}1s1P1|15
+T|8|Knight’s waffenrock;Courtier’s hose;Courtier’s pourpoint|1|{woad}2{wool}6p4{linen}1S1P1|24
+T|8|Crusaders of the Red Star waffenrock (style 2);Capon’s hood (style 2)|1|{madder}1{wool}11p4{linen}1P1|22
+T|8|Abbot’s hood;Chaperon with brooch|1|{madder}2{wool}6p4{linen}1S1P1|24
+T|8|Capon’s hood;Black hood;Rabbi’s hood|1|{woad}1{wool}11p4{linen}1P1|22
+T|8|Legate’s hood;Abbot’s hood (Albik)|1|{weld}2{wool}6p4{linen}1S1P1|24
+T|8|Semine’s hood;Sigismund’s hood|1|{weld}1{wool}11p4{linen}1P1|22
+T|8|Burgher’s hood|1|{woad}1{wool}8p4F1{linen}1P1|22
+T|8|Nimrod’s coat|1|{woad}1{wool}8p5F1{linen}1P1|23
+T|8|Waffenrock of the Lords of Garbow|1|{weld}2{wool}4p4F1{linen}1S1P1|25
+T|8|Long pourpoint (style 2);Erik’s pourpoint|1|{weld}1{wool}12p7F1{linen}1W1P1|30
 T|9|Lovari saddle;Hungarian saddle|1|A1l42p23F3H6O13s5P1V1|77
 T|9|Transylvanian knight’s saddle|1|A1l50p26F4H7O14s5P1V1|179
-T|9|Reinforced tempered sleeves|1|A3G1p58F13l32W5P1V1|600
-T|9|Kastenbrust (heavy)|1|A4G2p57F13l31W5P1V1|885
-T|10|Burgher coat;Painter Vojtiech’s cap|1|A5G1p44F11l45W7S4P2V1|1842
-T|10|Padded hood|1|p7F1l5S1P2V1|12
-T|10|Quilted hose;Padded chausses;Noble’s quilted hose (reinforced)|1|p15F4l16W1S1P2V1|34
-T|10|Noble’s hood;Legate’s gloves|1|A1p16F4l11W2S1P2V1|40
-T|10|Courtier’s coat|1|A1p17F4l11W2S1P2V1|42
-T|10|Legate’s shoes|1|A1p14F5l12W2S2P2V1|44
-T|10|Knight’s spurs|1|A1p16F5l12W2s3P2V1|45
-T|10|Brocade hood|1|A1p16F5l13W2S2P2V1|48
-T|10|Patron’s coat|1|A1p17F5l13W2S2P2V1|49
-T|10|Tyrol brocade cotehardie|1|A1p18F6l14W2S2P2V1|51
-T|10|Istvan’s chaperon|1|A1p19F6l15W2S2P2V1|54
-T|10|Short pourpoint|1|A1p22F6l16W2S2P2V1|58
-T|10|Noble’s spurs|1|A1G1p29F8l21W3s5P2V1|77
+T|9|Waffenrock - Bosnia|1|{madder}1{wool}16p9F2{linen}1W1P1V1|36
+T|9|Knight’s waffenrock - Bohemia;Halved Teutonic waffenrock|1|{weld}1{wool}17p9F2{linen}1W1P1V1|36
+T|9|Fastened waffenrock - Bohemia|1|{woad}1{wool}15p9F3{linen}1W1P1V1|38
+T|9|Praguers’ riding waffenrock|1|{madder}1{wool}12p6F1{linen}1P1V1|28
+T|9|Waffenrock of Henry’s Forge|1|{woad}1{wool}12p6F1{linen}1P1V1|28
+T|9|Teutonic waffenrock|1|{woad}1{wool}11p6F2{linen}1P1V1|29
+T|9|Burgher coat (Injured Aulitz)|1|{woad}1{wool}12p7F2{linen}1P1V1|30
+T|9|Burgher coat (Jobst)|1|{madder}1{wool}12p7F2{linen}1P1V1|30
+T|9|Noblewoman’s cotehardie (style 3)|1|{weld}2{wool}8p7F2{linen}1S1P1V1|32
+T|9|Fastened waffenrock|1|{weld}1{wool}12p8F2{linen}1W1P1V1|32
+T|9|Ornate waffenrock|1|{weld}2{wool}8p7F2{linen}1W1S1P1V1|33
+T|9|Thief’s shoes (light)|1|l7{wool}17p9{linen}1P1V1|24
+T|9|Legate’s tunic|1|{weld}2{wool}8p7F2{linen}1W1S1P1V1|35
+T|9|Praguers’ waffenrock with buttons|1|{weld}2{wool}9p8F2{linen}1W1S1P1V1|36
+T|9|Thief’s coat|1|{weld}1{wool}15p8F2{linen}1W1P1V1|34
+T|9|Burgher coat (heavy)|1|{madder}1{wool}15p9F2{linen}1W1P1V1|36
+T|9|Legate’s hose|1|{woad}2{wool}12p10F3{linen}1W1S1P1V1|41
+T|9|Short aketon (style 7)|1|{madder}1{wool}18p10F3{linen}1W1P1V1|40
+T|9|Drowner’s gambeson|1|{weld}1{wool}21p13F4{linen}1W1P1V1|47
+T|9|Short pourpoint - black|1|{woad}1{wool}18p10F3{linen}1W1P1V1|40
+T|9|Noble gambeson|1|{madder}2{wool}19p13F3{linen}1W1S1P1V1|48
+T|9|Reinforced tempered sleeves|1|A3G1l25{wool}42p34F3{linen}4P1V1|656
+T|9|Kastenbrust (heavy)|1|A4G2l24{wool}41p33F3{linen}4P1V1|944
 T|10|Bridon saddle|1|A1G1l55p29F4H7O15s4P2V1|293
 T|10|Bravante saddle|1|A2G1l55p29F4H7O15s4P2V1|477
 T|10|Dragon saddle;Cracowian saddle|1|A2G1l55p29F4H7O15s4P2V1|586
-T|10|Kastenbrust (reinforced)|1|A5G3p43F11l44W7S4P2V1|1872
-T|10|Padded hood - black|1|p7F1l5S1P2V1|12
+T|10|Cleric habit;Cleric habit (Rabi)|1|A1G1{woad}2{wool}23p18F5{linen}2W2P2V1|72
+T|10|Lord’s overcoat;Legate’s robe;Cleric habit (style 4);Cleric habit (style 6)|1|A1G1{madder}2{wool}23p18F5{linen}2W2P2V1|72
+T|10|Cleric habit (style 2);Cleric habit (style 5)|1|A1G1{weld}2{wool}23p18F5{linen}2W2P2V1|72
+T|10|Silver Lys Quilted hose|1|{woad}2{wool}19p11F3{linen}1W1P2V1|43
+T|10|Henry’s blacksmith gloves;Thief’s gloves|1|A1l13{wool}23p18F1{linen}2P2V1|52
+T|10|Embroidered hood (heavy)|1|A1{woad}2{wool}19p16F4{linen}2W2P2V1|60
+T|10|Silver Lys pourpoint|1|A1{woad}2{wool}20p17F5{linen}2W2P2V1|63
+T|10|Noble gloves (reinforced)|1|A3G2l26{wool}43p36F3{linen}4P2V1|1303
+T|10|Burgher coat|1|A6G3{weld}2{wool}28p47F14{linen}6W6S5P2V1|1736
+T|10|Painter Vojtiech’s cap|1|A6G3{madder}2{wool}28p47F14{linen}6W6S5P2V1|1736
+T|10|Padded hood|1|{madder}2{weld}1{wool}1p3F1{linen}1S1P2V1|14
+T|10|Padded hood - black|1|{woad}2{madder}1{wool}1p3F1{linen}1S1P2V1|14
+T|10|Quilted hose;Padded chausses;Noble’s quilted hose (reinforced)|1|{weld}3{wool}13p10F3{linen}1W1S1P2V1|43
+T|10|Noble’s hood|1|A1{madder}3{wool}9p11F3{linen}1W1S1P2V1|49
+T|10|Legate’s gloves|1|A1l10{wool}13p13F1{linen}1S1P2V1|41
+T|10|Courtier’s coat|1|A1{madder}3{wool}10p11F3{linen}1W1S1P2V1|51
+T|10|Legate’s shoes|1|A1l11{wool}11p15F1{linen}2S2P2V1|42
+T|10|Knight’s spurs|1|A1l11{wool}13p15F1{linen}2s3P2V1|43
+T|10|Brocade hood|1|A1{woad}3{wool}9p13F4{linen}1W1S2P2V1|54
+T|10|Patron’s coat|1|A1{weld}3{wool}10p14F4{linen}2W1S2P2V1|56
+T|10|Tyrol brocade cotehardie|1|A1{woad}3{wool}11p15F4{linen}2W1S2P2V1|58
+T|10|Istvan’s chaperon|1|A1{madder}3{wool}12p16F4{linen}2W2S2P2V1|60
+T|10|Short pourpoint|1|A1{madder}3{wool}14p17F5{linen}2W2S2P2V1|65
+T|10|Noble’s spurs|1|A1G1l19{wool}23p26F2{linen}3s5P2V1|77
+T|10|Kastenbrust (reinforced)|1|A6G3l34{wool}20p39F4{linen}6S5P2V1|1890
 B|1|Battle bolt;Tournament arrow;Battle arrow|10|L1|1
 B|1|Scattershot|10|L4D1E1|4
 B|1|Lead ball|10|L4D1E1|16
@@ -402,12 +420,26 @@ B|6|Battle shot;Fine bolt|10|L1s1|0
 B|6|Black arrow|10|L1W1s1|0
 S|5|Noble’s hunting sword|1|c1t2i2z1X1l1|0
 S|5|Calvaria axe|1|Y2Z1Q2X1t1k1K1h1|0
+S|5|Hedge Knights Sword|1|K1s9C11L4H1l1|41
 S|6|Basilard|1|z1c1X1t1i1K2s5C19H2L5l2|38
+S|6|Raven Knights Falchion|1|K1s4C9L2H1l2|14
+S|6|Raven War Sword|1|K2s10C16L5H2l2|66
+S|6|Axe of Roses|1|K1s9C13L5H2h2|25
+S|6|Raven Knights Mace|1|K2s10C17L5H1h2|46
 S|7|Lion’s roar Kilij|1|Y2B1J2I1X1Q2t2K1l1|0
+S|7|Ravens Battleaxe|1|K1s14C25L8H3h3|40
+S|7|Rose Knights Polehammer|1|s4C11L3H1h2|14
+S|7|Rosebud Mace|1|K1s14C27L8H2h3|58
+S|7|Ravens Warhammer|1|K1s14C24L8H3h3|40
+S|8|Rose Knights Warhammer|1|A1s29H4R7h6U1|60
+S|8|Rose Knights Longsword;Raven Longsword|1|A1s47H7l14R11U1|266
+S|9|Rose Kriegsmesser;Lys Gold longsword;Lys Gold longsword (boosted)|1|A2G1s65H9l19R15U2|372
 S|10|Dragon fang Axe|1|t2d1z2i2X2u1s36C26h11U2M1|93
 S|10|St. George’s sword|1|Y2r1B2X1g1o1t2A1s26l11C19U2M1|92
 S|10|Longsword of the Four Evangelists|1|v1f2i2I1B1s55l23C41U2M1|636
 S|10|Lingua belli longsword|1|I1Z2Y1j1n1t2k1A3G1s54l22C39U2M1|881
+S|10|Raven Knights Bardiche|1|A1G1s37H5R9h8U2M1|78
+S|10|Lys Gold sword;Lys Gold sword (boosted)|1|A2G1s69H9l20R17U2M1|382
 B|6|Ornate Cuman bow|1|K1L18b6H1R3l2|18
 B|6|Miners’ crossbow|1|K1L16b9T1H1R3s2|40
 B|7|Decorated field crossbow|1|K2L21b13T1H3R5s3|153
