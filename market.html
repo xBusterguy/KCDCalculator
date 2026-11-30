@@ -160,7 +160,7 @@ function report(){const i=st.w,wk=W[i],pw=W[i-1];
   if(pw){const a=costs(i-1),b=costs(i),by={};for(const k in b){const x=a[k],y=b[k];if(x&&isFinite(x[1])&&isFinite(y[1])&&x[1]>0)(by[y[0]]=by[y[0]]||[]).push(y[1]/x[1]-1)}
     const cr=Object.entries(by).filter(e=>e[1].length>=5).map(([c,l])=>[c,l.reduce((p,q)=>p+q,0)/l.length]).sort((p,q)=>p[1]-q[1]);
     if(cr.length&&(Math.abs(cr[0][1])>=.03||Math.abs(cr[cr.length-1][1])>=.03)){const d=cr[0],u=cr[cr.length-1],t=[];
-      if(d[1]<=-.03)t.push(`${d[0]} recipes cost ${Math.round(-d[1]*100)}% less`);if(u[1]>=.03)t.push(`${u[0]} ${Math.round(u[1]*100)}% more`);
+      if(d[1]<=-.03)t.push(`${d[0]} recipes cost ${Math.round(-d[1]*100)}% less`);if(u[1]>=.03)t.push(`${u[0]}${t.length?"":" recipes cost"} ${Math.round(u[1]*100)}% more`);
       ob.push(`<b>For crafters:</b> at market prices ${t.join(" and ")} than the week before.`)}}
   $("obs").innerHTML=ob.length?ob.map(o=>"<li>"+o+"</li>").join(""):"<li>Not enough weeks yet to compare. Check back after the next update.</li>";
   // biggest moves
