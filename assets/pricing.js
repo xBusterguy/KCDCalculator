@@ -1,7 +1,7 @@
 // Shared material prices: the one place that knows what a material costs.
 // Needs assets/recipes.js (RAW, INT, DATA, CR) and assets/market.js (MARKET) loaded first.
-// Used by the Prices page (where prices are entered), Farming (worth per load) and the
-// price summary line on Crafting and Loadouts. Prices live in localStorage "kcd-p"; the
+// Used by the Prices page (where prices are entered), Farming (worth per load), the
+// price summary line on Crafting and Loadouts, and the trend lines on Crafting and Prices. Prices live in localStorage "kcd-p"; the
 // "use market prices" switch is "sg" inside "kcd-s".
 window.KP = (function () {
   "use strict";
@@ -87,7 +87,38 @@ window.KP = (function () {
   // Name lookup for imports ("Iron ore = 7")
   var BYNAME = {}; ids.forEach(function (id) { BYNAME[name(id).toLowerCase()] = id; });
 
+  // Weekly auction averages for a material, oldest first, from assets/market-history.js (an empty list if that
+  // file is not on the page). Names on the auction page are matched to materials the same way as
+  // scripts/add-market-week.js does it.
+  var TR = null;
+  function trend(id) {
+    if (typeof MARKET_HISTORY === "undefined") return [];
+    if (!TR) {
+      TR = {}; var H = MARKET_HISTORY, W = H.weeks.slice(-6);
+      W.forEach(function (w, i) {
+        Object.keys(w.g).forEach(function (nm) {
+          var x = (H.ids && H.ids[nm]) || ((nm === nm.toLowerCase() || !w.g[nm.toLowerCase()]) ? BYNAME[nm.toLowerCase()] : null);
+          if (!x || w.g[nm][1] == null) return;
+          if (!TR[x]) { TR[x] = []; for (var j = 0; j < W.length; j++) TR[x].push(null); }
+          TR[x][i] = w.g[nm][1];
+        });
+      });
+    }
+    return TR[id] || [];
+  }
+  // A tiny line of those averages: red when the price has gone up, green when it has come down
+  function spark(id) {
+    var v = trend(id), pts = [], n = v.length, have = v.filter(function (x) { return x != null; });
+    if (have.length < 2) return '<span class="spk" aria-hidden="true"></span>';
+    var lo = Math.min.apply(null, have), hi = Math.max.apply(null, have), first = have[0], last = have[have.length - 1];
+    v.forEach(function (x, i) { if (x != null) pts.push((n > 1 ? i * 48 / (n - 1) : 0).toFixed(1) + "," + (hi === lo ? 8 : 2 + (hi - x) * 12 / (hi - lo)).toFixed(1)); });
+    var cls = last > first * 1.05 ? " up" : last < first * 0.95 ? " dn" : "";
+    var say = "Market average over the last " + have.length + " weeks: " + have.join(", ") + " gr.";
+    return '<svg class="spk' + cls + '" viewBox="0 0 48 16" role="img" aria-label="' + say + '"><title>' + say + '</title><polyline points="' + pts.join(" ") + '"/></svg>';
+  }
+
   return {
+    trend: trend, spark: spark,
     EXTRA: EXTRA, CROP: CROP, GROUPS: GROUPS, GROUP: GROUP, USED: USED, FARMED: FARMED, BYNAME: BYNAME,
     ids: ids, name: name, ov: ov, mkt: mkt, sug: sug, unit: unit, source: source,
     set: set, setAll: setAll, setSg: setSg, mine: mine, stats: stats, read: read, flush: flush, marketDate: marketDate,

@@ -1,11 +1,13 @@
 /* Shared by every page. Loaded in <head> so the saved light/dark choice applies before the first paint.
-   1. theme, settings menu, backup and restore   2. loading feedback   3. offline copy and automatic updates   4. messages: toast with Undo, and the "Saved" note */
+   1. theme, table spacing, settings menu, backup and restore   2. loading feedback   3. offline copy and automatic updates   4. messages: toast with Undo, and the "Saved" note */
 (function(){var k="kcd-theme",t,d=document.documentElement;try{t=localStorage.getItem(k)}catch(e){}
-if(t)d.dataset.theme=t;d.dataset.skin="ledger";
+if(t)d.dataset.theme=t;d.dataset.skin="ledger";try{if(localStorage.getItem("kcd-dens")=="roomy")d.dataset.dens="roomy"}catch(e){}
 var cur=function(){return d.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")};
 addEventListener("DOMContentLoaded",function(){var b=document.getElementById("theme"),m=document.getElementById("menu"),$=function(i){return document.getElementById(i)};
 var lab=function(){if(b)b.textContent=cur()=="dark"?"Switch to light":"Switch to dark"};lab();
 if(b)b.onclick=function(){var n=cur()=="dark"?"light":"dark";d.dataset.theme=n;try{localStorage.setItem(k,n)}catch(e){}lab()};
+var dn=$("dens");if(dn){dn.checked=d.dataset.dens=="roomy";dn.onchange=function(){if(dn.checked)d.dataset.dens="roomy";else delete d.dataset.dens;try{dn.checked?localStorage.setItem("kcd-dens","roomy"):localStorage.removeItem("kcd-dens")}catch(e){}}}
+if(/Mac|iPhone|iPad/.test(navigator.platform||""))[].forEach.call(document.querySelectorAll("nav.site .srch kbd"),function(k){k.textContent="⌘K"});
 if(m){document.addEventListener("click",function(e){if(m.open&&!m.contains(e.target))m.open=false});
 m.addEventListener("keydown",function(e){if(e.key=="Escape"){m.open=false;m.querySelector("summary").focus()}})}
 var msg=function(t){var e=$("bkmsg");if(e)e.textContent=t};

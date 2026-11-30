@@ -19,7 +19,8 @@ Everything runs in your browser. There is no account and nothing is sent anywher
 - See each piece's cost, bench fee, selling price and profit at your markup, using the prices from the Prices page.
 - Intermediate parts such as steel, leather and padding are worked out from raw materials, or use your own price.
 - Filter by level and by type within each craft (for example Swords, Helmets, Furniture or Lighting), sort by any column, star favourites, and search across every craft.
-- Build an order and get a combined shopping list.
+- Click any piece for its details: what it is made of, what you really buy once the parts are broken down to raw materials, the bench fees at every step, and a small four-week trend line from the auction house for each material.
+- Build an order with the − and + buttons and get a combined shopping list. While you have an order, a bar along the bottom keeps the totals in view, and **Copy link** makes a link that opens the same order on someone else's screen.
 
 ## Farming efficiency
 
@@ -61,11 +62,13 @@ Everything runs in your browser. There is no account and nothing is sent anywher
 ![The guided tour highlighting a feature](docs/screenshots/tour.png)
 
 
-- Tables turn into cards on phones.
+- **Quick search**: press Ctrl K (⌘K on a Mac), or use the search button in the top bar, on any page to jump to a piece, a material or a page.
+- On phones the page links sit in a bar along the bottom of the screen, and long tables turn into one line per row.
+- **Roomier tables** in the settings menu, for anyone who prefers more space between rows.
 - Back up and restore all your prices, orders, favourites and loadouts from the settings menu.
-- Press `/` to jump to search, Enter moves to the next price box, and there is a skip-to-content link.
+- Press `/` to jump to the page's own search box, Enter moves to the next price box, and there is a skip-to-content link.
 - After the first visit the site is kept in your browser, so it opens instantly and works without a connection. A new version appears on the visit after it is published (`sw.js`).
-- The **What's new** button (next to GitHub) lists recent changes from `changelog.json`; a small dot shows when there is something you have not seen.
+- The **What's new** button in the top bar lists recent changes from `changelog.json`; a small dot shows when there is something you have not seen.
 - A guided tour of every page is offered on a first visit and can be replayed any time with the **Tour** button next to Settings.
 - Pages show a loading message while they build and a thin progress bar when you move to another page.
 
@@ -101,12 +104,14 @@ loadouts.html       loadout builder
 prices.html         the Prices page: every material price in one place
 market.html         the Market page: weekly report and every good on the auction houses
 404.html            page not found
-assets/site.css     the look shared by every page: colours, top bar, title bar, left rail (edit styles here)
+assets/site.css     the look shared by every page: colours, fonts, top bar, left rail, tables (edit styles here)
+assets/fonts/       Inter and KCD Serif (a cut of Lora), hosted here so they work offline; licence in LICENSE.txt
+assets/search.js    quick search (Ctrl K) on every page
 assets/site.js      shared behaviour: light/dark, backup and restore, loading feedback, offline copy and updates
 assets/recipes.js   every crafting recipe (edit recipes here only)
 assets/market.js   suggested material prices from the auction houses (dated snapshot)
 assets/market-history.js  every weekly auction house snapshot (the Market page reads it)
-assets/pricing.js  shared price logic: groups, your price vs market, worked-out parts (used by Prices, Farming and the price line)
+assets/pricing.js  shared price logic: groups, your price vs market, worked-out parts, trend lines (used by Prices, Crafting, Farming and the price line)
 assets/categories.js   how the crafting page groups pieces into types (Swords, Helmets, Furniture...)
 assets/tour.js         the guided tour (one list of steps, edit the text there)
 changelog.json     the list shown by the What's new button (add new entries at the top)
@@ -124,6 +129,6 @@ It is a static site with no build step. To run it locally, download the reposito
 
 ## Credits and licence
 
-Made by **Busterguy**. Released under the [MIT licence](LICENSE).
+Made by **Busterguy**. Released under the [MIT licence](LICENSE). The fonts in `assets/fonts` are under the SIL Open Font License (see `assets/fonts/LICENSE.txt`).
 
 Recipe and crop data comes from the [KCD Roleplay wiki](https://wiki.kcdroleplay.com/). This is an unofficial fan project and is not affiliated with the wiki, Warhorse Studios or Deep Silver.

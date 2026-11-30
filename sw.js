@@ -4,9 +4,10 @@
 // changed it saves the new copies and tells the open page, which reloads itself (or offers a
 // Refresh button if you are in the middle of typing). Nothing here touches localStorage, so saved
 // prices, loadouts, favourites, orders and settings are never cleared by an update.
-const CACHE = "kcd-tools-v13";
+const CACHE = "kcd-tools-v14";
 const FILES = ["./", "index.html", "crafting.html", "farming.html", "loadouts.html", "prices.html", "market.html", "404.html",
-  "assets/site.css", "assets/site.js", "assets/recipes.js", "assets/market.js", "assets/pricing.js", "assets/market-history.js", "assets/categories.js", "assets/tour.js", "assets/changelog.js", "changelog.json"];
+  "assets/site.css", "assets/site.js", "assets/recipes.js", "assets/market.js", "assets/pricing.js", "assets/market-history.js", "assets/categories.js", "assets/tour.js", "assets/changelog.js", "assets/search.js", "changelog.json",
+  "assets/fonts/inter-400.woff", "assets/fonts/inter-500.woff", "assets/fonts/inter-600.woff", "assets/fonts/kcd-serif.woff"];
 const fresh = f => new Request(f, { cache: "no-cache" }); // always ask the server, never the browser's own cache
 
 self.addEventListener("install", e => {

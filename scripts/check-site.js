@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Checks that the pages and the offline list agree, so a renamed or forgotten file is caught before it reaches the site.
-//   1. every file the service worker saves for offline use (FILES in sw.js) exists
+//   1. every file the service worker saves for offline use (FILES in sw.js) exists, and so does every
+//      font the stylesheet uses
 //   2. every local script and stylesheet a page loads is in that list
 //   3. changelog.json is valid and newest-first
 // Run: node scripts/check-site.js
@@ -21,6 +22,19 @@ for (const p of pages) {
     if (/^(https?:)?\/\//.test(u)) { errors.push(`${p} loads "${u}" from another site; keep everything local`); continue; }
     if (!fs.existsSync(path.join(root, u))) errors.push(`${p} loads "${u}" but that file does not exist`);
     else if (!files.includes(u)) errors.push(`${p} loads "${u}" but it is not in the FILES list in sw.js`);
+  }
+}
+// fonts and images the stylesheet points to must exist and be saved for offline use too
+{
+  const css = read("assets/site.css"), re = /url\(\s*["']?([^"')]+)["']?\s*\)/g;
+  let r;
+  while ((r = re.exec(css))) {
+    const u = r[1];
+    if (/^(data:|#)/.test(u)) continue;
+    if (/^(https?:)?\/\//.test(u)) { errors.push(`assets/site.css loads "${u}" from another site; keep everything local`); continue; }
+    const f = path.posix.join("assets", u);
+    if (!fs.existsSync(path.join(root, f))) errors.push(`assets/site.css uses "${u}" but ${f} does not exist`);
+    else if (!files.includes(f)) errors.push(`assets/site.css uses "${u}" but ${f} is not in the FILES list in sw.js`);
   }
 }
 try {

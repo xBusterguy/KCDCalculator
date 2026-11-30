@@ -9,14 +9,13 @@
 
   var css = document.createElement("style");
   css.textContent =
-    ".clpanel{position:fixed;z-index:900;top:64px;right:14px;width:min(420px,calc(100vw - 28px));max-height:min(70vh,560px);overflow:auto;box-sizing:border-box;background:var(--card);color:var(--tx);border:1px solid var(--ac);border-radius:8px;padding:14px 16px;box-shadow:0 8px 28px rgba(0,0,0,.4);font-size:.95rem;line-height:1.45}" +
-    "html[data-skin=ledger] .clpanel{border-radius:2px;box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px var(--bd),0 8px 28px rgba(0,0,0,.4)}" +
+    ".clpanel{position:fixed;z-index:900;top:64px;right:14px;width:min(420px,calc(100vw - 28px));max-height:min(70vh,560px);overflow:auto;box-sizing:border-box;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);font-size:.95rem;line-height:1.5}" +
     ".clpanel .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}" +
-    ".clpanel h2{margin:0;font-size:1.15rem;color:var(--ac)}html[data-skin=ledger] .clpanel h2{font-variant:small-caps;letter-spacing:.05em}" +
-    ".clpanel h3{margin:12px 0 2px;font-size:.98rem;color:var(--tx);text-transform:none;letter-spacing:0;border:0}" +
+    ".clpanel h2{margin:0;font-size:1.3rem;color:var(--tx)}" +
+    ".clpanel h3{margin:14px 0 2px;font-size:1rem;font-weight:600;color:var(--tx);text-transform:none;letter-spacing:0;border:0}" +
     ".clpanel .dt{font-size:.8rem;color:var(--mut)}.clpanel ul{margin:4px 0 0;padding-left:1.2em}.clpanel li{margin:3px 0}" +
-    ".clpanel button.x{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:6px;padding:2px 10px;cursor:pointer}" +
-    ".clpanel button.x:hover{border-color:var(--ac);color:var(--ac)}.clpanel .ft{margin:12px 0 0;font-size:.85rem;color:var(--mut)}";
+    ".clpanel button.x{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:4px 12px;cursor:pointer}" +
+    ".clpanel button.x:hover{background:var(--card2)}.clpanel .ft{margin:12px 0 0;font-size:.85rem;color:var(--mut)}";
   document.head.appendChild(css);
 
   var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 11h7M9 15h7M9 7h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
