@@ -2,6 +2,15 @@
   "entries": [
     {
       "date": "2026-11-30",
+      "title": "Market prices for 30 November",
+      "changes": [
+        "Suggested prices now use the auction house averages for the week to 30 November, and the Market page has a fourth week of history.",
+        "Wool, weld, woad, madder, pork and beef have market prices for the first time, so Tailoring costs fill in on their own.",
+        "Wool is priced like hides (11 gr.), because the game uses hides when you are short of wool. Its auction average (58 gr.) came from only a few sales."
+      ]
+    },
+    {
+      "date": "2026-11-30",
       "title": "Tailoring and Smithing follow the wiki again",
       "changes": [
         "Tailoring recipes now match the wiki’s rework: many pieces use wool, hemp fibre and linen, and the higher levels need dyes (weld, woad or madder).",

@@ -9,7 +9,8 @@
 //   1. stores the whole week in assets/market-history.js (the Market page's data). Running it
 //      again for the same date replaces that week.
 //   2. refreshes the suggested prices in assets/market.js from that week's 7-day averages, for the
-//      materials already listed there, but only when the date is the newest one.
+//      materials already listed there (and adds raw materials that now have sales), but only when
+//      the date is the newest one.
 // Then it prints what changed so the numbers can be checked before committing.
 "use strict";
 const fs = require("fs"), path = require("path"), root = path.join(__dirname, "..");
@@ -49,13 +50,19 @@ const idOf = nm => hist.ids[nm] || ((nm === nm.toLowerCase() || !g[nm.toLowerCas
 const fromWeek = {}; for (const nm in g) { const id = idOf(nm); if (id && g[nm][1] != null) fromWeek[id] = g[nm][1]; }
 const ms = fs.readFileSync(MKT, "utf8"), i = ms.indexOf("const MARKET=");
 const old = {}; new Function("o", ms.slice(i) + ";o.M=MARKET")(old);
-const p = {}, changes = [], missing = [];
+const p = {}, changes = [], missing = [], added = [];
 for (const id of Object.keys(old.M.p)) {
   if (fromWeek[id] != null) { p[id] = fromWeek[id]; if (fromWeek[id] !== old.M.p[id]) changes.push(`${id}: ${old.M.p[id]} → ${fromWeek[id]}`); }
   else { p[id] = old.M.p[id]; missing.push(id); }
 }
+// raw materials the recipes use that the market now sells (parts made at a bench are left to the calculators)
+for (const id of Object.keys(ctx.RAW)) if (p[id] == null && fromWeek[id] != null) { p[id] = fromWeek[id]; added.push(`${id} (${ctx.RAW[id]}): ${fromWeek[id]}`); }
+// In game, missing wool is taken as hides one for one, so wool is never worth more than hides.
+// Its auction average is thin and swings (58 gr. on 30 Nov against hides at 11), so use the hides price.
+if (p.wool != null && p.H != null && p.wool > p.H) { changes.push(`wool: ${p.wool} → ${p.H} (capped at the hides price)`); p.wool = p.H; }
 const body = "const MARKET={date:" + JSON.stringify(date) + ",src:" + JSON.stringify(old.M.src) + ",p:{\n" +
   Object.entries(p).map(([k, v]) => (/^[A-Za-z_]\w*$/.test(k) ? k : JSON.stringify(k)) + ":" + v).join(",").replace(/(.{1,110}(,|$))/g, "$1\n").trim() + "}};\n";
 fs.writeFileSync(MKT, ms.slice(0, i) + body);
 console.log(`Suggested prices: ${changes.length} changed${changes.length ? ":\n  " + changes.join("\n  ") : "."}`);
+if (added.length) console.log("New suggested prices:\n  " + added.join("\n  "));
 if (missing.length) console.log("Kept last week's price (no sales listed this week): " + missing.join(", "));

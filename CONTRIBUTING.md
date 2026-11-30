@@ -220,4 +220,4 @@ node scripts/add-market-week.js week.txt 2026-12-01
 
 This stores the week in `assets/market-history.js` (the Market page's data; running it again for the same date replaces that week) and, when it is the newest week, refreshes the suggested prices in `assets/market.js` from the 7-day averages. It prints every price that changed so you can check them before committing.
 
-Odd names on the auction page (another language, for example `cibule` for onions) are fixed in the `alias` list at the top of `assets/market-history.js`; names that do not match a site material by name alone go in its `ids` list. Prices a visitor types on the Prices page always override the suggestions, and a tick box there turns them off.
+Odd names on the auction page (another language, for example `cibule` for onions) are fixed in the `alias` list at the top of `assets/market-history.js`; names that do not match a site material by name alone go in its `ids` list. Wool is capped at the hides price, because the game uses hides when you are short of wool. Prices a visitor types on the Prices page always override the suggestions, and a tick box there turns them off.
