@@ -2,7 +2,8 @@ name: Daily market prices
 
 # Every morning this downloads the Kuttenberg auction house prices from the server's realm data
 # (https://account.kcdroleplay.com/api/ucp/realm?world=voice&land=kutnohorsko), refreshes the suggested
-# prices and, once 7 days have passed since the latest week, adds a new week to the Market page
+# prices and the Market page's "Today" view (assets/market-days.js) and, once 7 days have passed since
+# the latest week, adds a new week to the Market page's weekly reports
 # (scripts/add-market-week.js --daily). It checks the site and publishes the change. If anything looks
 # wrong it publishes nothing and opens an issue instead.
 #
@@ -71,13 +72,13 @@ jobs:
       - name: Publish
         if: steps.add.outputs.code == '0'
         run: |
-          if git diff --quiet -- assets/market.js assets/market-history.js; then echo "Nothing changed since the last run."; exit 0; fi
+          if git diff --quiet -- assets/market.js assets/market-history.js assets/market-days.js; then echo "Nothing changed since the last run."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           d=$(date -u '+%-d %b %Y')
           what="Market prices for $d"
           git diff --quiet -- assets/market-history.js || what="$what (new week on the Market page)"
-          git add assets/market.js assets/market-history.js
+          git add assets/market.js assets/market-history.js assets/market-days.js
           git commit -q -m "$what" -m "$(cat "$RUNNER_TEMP/report.txt")"
           if [ "$REVIEW" = "true" ]; then
             b="market-$(date -u +%F)"

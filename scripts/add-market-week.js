@@ -16,7 +16,9 @@
 //                  the date is 7 or more days after the latest week there (the Market page compares
 //                  whole weeks, so the history stays one entry per week)
 //   --prices-only  refresh the suggested prices and leave the history alone
-// It does two things:
+// It does three things:
+//   0. keeps the day's whole table in assets/market-days.js (the last 28 days; the Market page's
+//      "Today" view and daily lines read it). Running it again for the same date replaces that day.
 //   1. stores the whole week in assets/market-history.js (the Market page's data). Running it
 //      again for the same date replaces that week.
 //   2. refreshes the suggested prices in assets/market.js from that week's 7-day averages, for the
@@ -30,7 +32,7 @@ if (!file || !/^\d{4}-\d{2}-\d{2}$/.test(date || "")) {
   console.error("Usage: node scripts/add-market-week.js <realm.json | pasted-table.txt> <YYYY-MM-DD> [--daily | --prices-only]");
   process.exit(1);
 }
-const HIST = path.join(root, "assets/market-history.js"), MKT = path.join(root, "assets/market.js");
+const HIST = path.join(root, "assets/market-history.js"), MKT = path.join(root, "assets/market.js"), DAYS = path.join(root, "assets/market-days.js"), KEEP_DAYS = 28;
 const readObj = (f, name) => { const s = fs.readFileSync(f, "utf8"), i = s.indexOf("const " + name + "="), j = s.lastIndexOf(";"); return { head: s.slice(0, i), obj: JSON.parse(s.slice(i + name.length + 7, j)) }; };
 
 const H = readObj(HIST, "MARKET_HISTORY"), hist = H.obj;
@@ -63,6 +65,19 @@ if (!n) { console.error("No rows found. Use realm.json, or copy the whole Prices
 // a safety net for the automatic job: refuse a week that looks broken rather than publish it
 const traded = Object.values(g).filter(r => r[1] != null && r[2] > 0).length;
 if (Object.keys(g).length < 60 || traded < 30) { console.error(`Only ${Object.keys(g).length} goods (${traded} with sales) in this data, which looks wrong. Nothing was changed.`); process.exit(3); }
+
+// the day's snapshot, for the Market page's "Today" view (a rolling window of the last KEEP_DAYS days)
+{
+  const D = fs.existsSync(DAYS) ? readObj(DAYS, "MARKET_DAYS") : { head: "// Daily snapshots of the auction house table, newest last: the last " + KEEP_DAYS + " days only.\n// Written by scripts/add-market-week.js. Rows are [cheapest, average, sold, on sale, houses, wanted at, instant sale]\n// for the newest day, and [cheapest, average, sold, on sale] for the days before it.\n// The weekly history (one entry per week) is in market-history.js.\n", obj: { land: hist.land, days: [] } };
+  const days = D.obj.days.filter(x => x.date !== date).concat([{ date, g }]).sort((a, b) => a.date.localeCompare(b.date)).slice(-KEEP_DAYS);
+  if (days.some(x => x.date === date)) {
+    // only the newest day needs every column; older days keep [cheapest, average, sold, on sale] for the daily lines
+    days.forEach((x, k) => { if (k < days.length - 1) for (const n in x.g) x.g[n] = x.g[n].slice(0, 4); });
+    D.obj.days = days;
+    fs.writeFileSync(DAYS, D.head + "const MARKET_DAYS=" + JSON.stringify(D.obj) + ";\n");
+    console.log(`Kept ${date} as a daily snapshot (${days.length} day${days.length === 1 ? "" : "s"} in assets/market-days.js).`);
+  }
+}
 const last = hist.weeks.length ? hist.weeks[hist.weeks.length - 1].date : null;
 const days = last ? Math.round((Date.parse(date) - Date.parse(last)) / 864e5) : Infinity;
 if (FLAGS.has("--daily") && days < 0) { console.log(`The history already has a later week (${last}), so nothing was changed.`); process.exit(0); }

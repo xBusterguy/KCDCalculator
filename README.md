@@ -53,6 +53,7 @@ Everything runs in your browser. There is no account and nothing is sent anywher
 
 ![Market page](docs/screenshots/market.png)
 
+- **Today**: the latest prices, updated every morning, compared with the last weekly report, with a note saying when the prices were last updated. Each good's chart shows its weekly averages and a daily line for the last four weeks.
 - A weekly report from the Kuttenberg auction houses: pieces sold and value traded, the biggest risers and fallers, bargains, goods running low, and observations written from the numbers (including how the week's prices changed recipe costs).
 - Every good on the market below it: search, filter by group or by signal, sort, and click a good for its price over the weeks and what is happening to it.
 - Each week's auction house table is kept in `assets/market-history.js`, so the trends grow with every update.
@@ -112,6 +113,7 @@ assets/site.js      shared behaviour: light/dark, backup and restore, loading fe
 assets/recipes.js   every crafting recipe (edit recipes here only)
 assets/market.js   suggested material prices from the auction houses (dated snapshot)
 assets/market-history.js  every weekly auction house snapshot (the Market page reads it)
+assets/market-days.js     the last 28 daily snapshots (the Market page's Today view and daily lines)
 assets/pricing.js  shared price logic: groups, your price vs market, worked-out parts, trend lines (used by Prices, Crafting, Farming and the price line)
 assets/categories.js   how the crafting page groups pieces into types (Swords, Helmets, Furniture...)
 assets/tour.js         the guided tour (one list of steps, edit the text there)

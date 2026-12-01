@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2026-12-01",
+      "title": "Market prices every day",
+      "changes": [
+        "Market prices now come straight from the server every morning, so the suggested prices on the Prices page and in every calculator stay current.",
+        "The Market page opens on Today: the last 7 days of sales compared with the latest weekly report. The weekly reports are still in the left column.",
+        "A note by the Market title says when the prices were last updated, and each good’s chart now shows a daily line as well as the weekly report."
+      ]
+    },
+    {
       "date": "2026-11-30",
       "title": "A fresh look, quick search and piece details",
       "changes": [
