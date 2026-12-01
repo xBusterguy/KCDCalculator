@@ -212,11 +212,19 @@ The button in the top bar reads `changelog.json`. Add a new object at the top of
 
 ## Adding a week of market prices
 
-Once a week, copy the whole **Prices** table from the Auction houses page of the KCDRoleplay account site (it needs a game login) into a text file, then run:
+A GitHub Action, **Weekly market prices** (`.github/workflows/market-sync.yml`), can do this every Monday. It downloads the server's realm data from `https://account.kcdroleplay.com/api/ucp/realm?world=voice&land=kutnohorsko` (no login needed), adds the week, checks the site and publishes the change. If the download fails or the data looks wrong (fewer than 60 goods, for example), it publishes nothing and opens an issue called "Weekly market prices need a look".
+
+- The schedule only runs when the repository variable `MARKET_SYNC` is `on` (Settings → Secrets and variables → Actions → Variables). The site's robots.txt asks bots to stay out of `/api/`, so turn it on only once the KCD Roleplay team is happy with a weekly read.
+- **Run workflow** on the Actions tab runs it at any time. Tick the box to get a pull request to review instead of publishing straight away.
+
+To add a week by hand, save the realm data (open the address above in a browser and save the page as `realm.json`), or copy the whole **Prices** table from the Auction houses page of the account site into a text file, then run:
 
 ```
+node scripts/add-market-week.js realm.json 2026-12-01
 node scripts/add-market-week.js week.txt 2026-12-01
 ```
+
+Only `auction.items` is read from the realm data: `low` is the cheapest listing now, `avg` the 7-day average sale price, `sold` the number sold, `qty` the number on sale, `at` the number of auction houses, `order` the best buy order ("wanted at") and `instant` the instant sale price. Nothing else in that file (player names and so on) is stored.
 
 This stores the week in `assets/market-history.js` (the Market page's data; running it again for the same date replaces that week) and, when it is the newest week, refreshes the suggested prices in `assets/market.js` from the 7-day averages. It prints every price that changed so you can check them before committing.
 
