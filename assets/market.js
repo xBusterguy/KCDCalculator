@@ -1,6 +1,6 @@
 // Suggested material prices, in groschen, taken from the KCDRoleplay auction houses (the
 // average price of the last 7 days of sales). It is a snapshot, not a live feed, written by
-// scripts/add-market-week.js from the server's realm data, by hand or by the weekly GitHub job
+// scripts/add-market-week.js from the server's realm data, by hand or by the daily GitHub job
 // (.github/workflows/market-sync.yml; see CONTRIBUTING.md). Wool is capped at the hides price.
 // Prices you type on the Prices page always win over these.
 const MARKET={date:"2026-12-01",src:"KCDRoleplay auction houses, 7-day average sale price",p:{
