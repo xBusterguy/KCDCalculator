@@ -56,7 +56,7 @@ Everything runs in your browser. There is no account and nothing is sent anywher
 - A weekly report from the Kuttenberg auction houses: pieces sold and value traded, the biggest risers and fallers, bargains, goods running low, and observations written from the numbers (including how the week's prices changed recipe costs).
 - Every good on the market below it: search, filter by group or by signal, sort, and click a good for its price over the weeks and what is happening to it.
 - Each week's auction house table is kept in `assets/market-history.js`, so the trends grow with every update.
-- A GitHub Action (`.github/workflows/market-sync.yml`) can add each week by itself from the server's public realm data; see [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-week-of-market-prices).
+- A GitHub Action (`.github/workflows/market-sync.yml`) can refresh the prices every day and add each week by itself, from the server's public realm data; see [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-week-of-market-prices).
 
 ## Everywhere
 

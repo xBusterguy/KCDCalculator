@@ -9,7 +9,13 @@
 //     at = houses, order = wanted at, instant = instant sale), or
 //   - the "Prices" table copied from the Auction houses page of the KCDRoleplay account site
 //     (tab separated: Good, Cheapest now, Sold 7 days, On sale, Wanted at, Instant sale).
-// The weekly GitHub job (.github/workflows/market-sync.yml) downloads realm.json and runs this.
+// The daily GitHub job (.github/workflows/market-sync.yml) downloads realm.json and runs this with --daily.
+//
+// Options:
+//   --daily        refresh the suggested prices every time, but only add a week to the history when
+//                  the date is 7 or more days after the latest week there (the Market page compares
+//                  whole weeks, so the history stays one entry per week)
+//   --prices-only  refresh the suggested prices and leave the history alone
 // It does two things:
 //   1. stores the whole week in assets/market-history.js (the Market page's data). Running it
 //      again for the same date replaces that week.
@@ -19,9 +25,9 @@
 // Then it prints what changed so the numbers can be checked before committing.
 "use strict";
 const fs = require("fs"), path = require("path"), root = path.join(__dirname, "..");
-const [file, date] = process.argv.slice(2);
+const ARGS = process.argv.slice(2), FLAGS = new Set(ARGS.filter(a => a.startsWith("--"))), [file, date] = ARGS.filter(a => !a.startsWith("--"));
 if (!file || !/^\d{4}-\d{2}-\d{2}$/.test(date || "")) {
-  console.error("Usage: node scripts/add-market-week.js <realm.json | pasted-table.txt> <YYYY-MM-DD>");
+  console.error("Usage: node scripts/add-market-week.js <realm.json | pasted-table.txt> <YYYY-MM-DD> [--daily | --prices-only]");
   process.exit(1);
 }
 const HIST = path.join(root, "assets/market-history.js"), MKT = path.join(root, "assets/market.js");
@@ -57,12 +63,21 @@ if (!n) { console.error("No rows found. Use realm.json, or copy the whole Prices
 // a safety net for the automatic job: refuse a week that looks broken rather than publish it
 const traded = Object.values(g).filter(r => r[1] != null && r[2] > 0).length;
 if (Object.keys(g).length < 60 || traded < 30) { console.error(`Only ${Object.keys(g).length} goods (${traded} with sales) in this data, which looks wrong. Nothing was changed.`); process.exit(3); }
-hist.weeks = hist.weeks.filter(w => w.date !== date).concat([{ date, g }]).sort((a, b) => a.date.localeCompare(b.date));
-fs.writeFileSync(HIST, H.head + "const MARKET_HISTORY=" + JSON.stringify(hist) + ";\n");
-console.log(`Stored ${Object.keys(g).length} goods for ${date} (${hist.weeks.length} weeks in the history).`);
+const last = hist.weeks.length ? hist.weeks[hist.weeks.length - 1].date : null;
+const days = last ? Math.round((Date.parse(date) - Date.parse(last)) / 864e5) : Infinity;
+if (FLAGS.has("--daily") && days < 0) { console.log(`The history already has a later week (${last}), so nothing was changed.`); process.exit(0); }
+const pricesOnly = FLAGS.has("--prices-only") || (FLAGS.has("--daily") && days < 7);
+if (pricesOnly) {
+  console.log(`Prices only: the latest week in the history is ${last}${FLAGS.has("--daily") ? `, ${days} day${days === 1 ? "" : "s"} ago; the next week is added from ${new Date(Date.parse(last) + 7 * 864e5).toISOString().slice(0, 10)}` : ""}.`);
+  if (days < 0) { console.log("This date is older than the latest week, so assets/market.js was left alone."); process.exit(0); }
+} else {
+  hist.weeks = hist.weeks.filter(w => w.date !== date).concat([{ date, g }]).sort((a, b) => a.date.localeCompare(b.date));
+  fs.writeFileSync(HIST, H.head + "const MARKET_HISTORY=" + JSON.stringify(hist) + ";\n");
+  console.log(`Stored ${Object.keys(g).length} goods for ${date} (${hist.weeks.length} weeks in the history).`);
+}
 
 // Refresh suggested prices from the newest week
-if (hist.weeks[hist.weeks.length - 1].date !== date) { console.log("Not the newest week, so assets/market.js was left alone."); process.exit(0); }
+if (!pricesOnly && hist.weeks[hist.weeks.length - 1].date !== date) { console.log("Not the newest week, so assets/market.js was left alone."); process.exit(0); }
 const ctx = {}; new Function("ctx", fs.readFileSync(path.join(root, "assets/recipes.js"), "utf8") + ";ctx.RAW=RAW;ctx.INT=INT")(ctx);
 const byName = {}; for (const k in ctx.RAW) byName[ctx.RAW[k].toLowerCase()] = k;
 for (const k in ctx.INT) byName[ctx.INT[k][0].toLowerCase()] = byName[ctx.INT[k][0].toLowerCase()] || k;
