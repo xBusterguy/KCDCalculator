@@ -1,18 +1,19 @@
-name: Weekly market prices
+name: Daily market prices
 
-# Every Monday this downloads the Kuttenberg auction house prices from the server's realm data
-# (https://account.kcdroleplay.com/api/ucp/realm?world=voice&land=kutnohorsko), adds the week to the
-# Market page and refreshes the suggested prices (scripts/add-market-week.js), checks the site and
-# publishes the change. If anything looks wrong it publishes nothing and opens an issue instead.
+# Every morning this downloads the Kuttenberg auction house prices from the server's realm data
+# (https://account.kcdroleplay.com/api/ucp/realm?world=voice&land=kutnohorsko), refreshes the suggested
+# prices and, once 7 days have passed since the latest week, adds a new week to the Market page
+# (scripts/add-market-week.js --daily). It checks the site and publishes the change. If anything looks
+# wrong it publishes nothing and opens an issue instead.
 #
 # The schedule only runs once the repository variable MARKET_SYNC is set to "on"
 # (Settings > Secrets and variables > Actions > Variables). Leave it off until the KCD Roleplay team
-# is happy for a bot to read that address: their robots.txt asks bots to stay out of /api/.
+# is happy for a bot to read that address once a day: their robots.txt asks bots to stay out of /api/.
 # "Run workflow" on the Actions tab works at any time, with an option to get a pull request to
 # review instead of publishing straight away.
 on:
   schedule:
-    - cron: "37 5 * * 1"
+    - cron: "37 5 * * *"
   workflow_dispatch:
     inputs:
       review:
@@ -43,7 +44,7 @@ jobs:
         with:
           node-version: 24
 
-      - name: Download this week's prices
+      - name: Download today's prices
         id: get
         run: |
           set +e
@@ -53,12 +54,12 @@ jobs:
           echo "code=$?" >> "$GITHUB_OUTPUT"
           exit 0
 
-      - name: Add the week
+      - name: Refresh prices, and add a week when one is due
         id: add
         if: steps.get.outputs.code == '0'
         run: |
           set +e
-          node scripts/add-market-week.js "$RUNNER_TEMP/realm.json" "$(date -u +%F)" > "$RUNNER_TEMP/report.txt" 2>&1
+          node scripts/add-market-week.js "$RUNNER_TEMP/realm.json" "$(date -u +%F)" --daily > "$RUNNER_TEMP/report.txt" 2>&1
           echo "code=$?" >> "$GITHUB_OUTPUT"
           cat "$RUNNER_TEMP/report.txt"
           exit 0
@@ -74,12 +75,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           d=$(date -u '+%-d %b %Y')
+          what="Market prices for $d"
+          git diff --quiet -- assets/market-history.js || what="$what (new week on the Market page)"
           git add assets/market.js assets/market-history.js
-          git commit -q -m "Market prices for $d" -m "$(cat "$RUNNER_TEMP/report.txt")"
+          git commit -q -m "$what" -m "$(cat "$RUNNER_TEMP/report.txt")"
           if [ "$REVIEW" = "true" ]; then
             b="market-$(date -u +%F)"
             git push --force origin "HEAD:refs/heads/$b"
-            gh pr create --head "$b" --base "$MAIN" --title "Market prices for $d" --body-file "$RUNNER_TEMP/report.txt"
+            gh pr create --head "$b" --base "$MAIN" --title "$what" --body-file "$RUNNER_TEMP/report.txt"
           else
             git push origin "HEAD:$MAIN"
             # pushes made by this job do not always start a GitHub Pages build on their own, so ask for one
@@ -93,11 +96,11 @@ jobs:
           if [ "${{ steps.get.outputs.code }}" != "0" ]; then
             echo "The market data could not be downloaded from $URL (curl exit code ${{ steps.get.outputs.code }}). The server may have been down, or the address may have changed." > "$f"
           elif [ "${{ steps.add.outputs.code }}" != "0" ]; then
-            { echo "The market data was downloaded, but the week was not added, so nothing was published:"; echo; echo '```'; cat "$RUNNER_TEMP/report.txt"; echo '```'; } > "$f"
+            { echo "The market data was downloaded, but it was not used, so nothing was published:"; echo; echo '```'; cat "$RUNNER_TEMP/report.txt"; echo '```'; } > "$f"
           else
             echo "The week was added, but the site check failed, so nothing was published. The run log says what went wrong." > "$f"
           fi
           printf '\nRun: %s/%s/actions/runs/%s\n' "${{ github.server_url }}" "${{ github.repository }}" "${{ github.run_id }}" >> "$f"
-          title="Weekly market prices need a look"
+          title="Market prices need a look"
           n=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
           if [ -n "$n" ]; then gh issue comment "$n" --body-file "$f"; else gh issue create --title "$title" --body-file "$f"; fi
