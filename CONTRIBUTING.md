@@ -212,10 +212,40 @@ The button in the top bar reads `changelog.json`. Add a new object at the top of
 
 ## Market data
 
-A GitHub Action, **Market prices every 6 hours** (`.github/workflows/market-sync.yml`), keeps the market data up to date. At 00:17, 06:17, 12:17 and 18:17 UTC it downloads the server's realm data from `https://account.kcdroleplay.com/api/ucp/realm?world=voice&land=kutnohorsko` (no login needed) and runs `scripts/market-update.js`, then checks the site and publishes the change. If the download fails or the data looks wrong (fewer than 60 goods, for example), it publishes nothing and opens an issue called "Market prices need a look".
+A GitHub Action, **Market prices every 6 hours** (`.github/workflows/market-sync.yml`), keeps the market data up to date. Every 6 hours (started by the outside timer below at 00:12, 06:12, 12:12 and 18:12 UTC, with GitHub's own schedule at :17 as a backup) it downloads the server's realm data from `https://account.kcdroleplay.com/api/ucp/realm?world=voice&land=kutnohorsko` (no login needed) and runs `scripts/market-update.js`, then checks the site and publishes the change. If the download fails or the data looks wrong (fewer than 60 goods, for example), it publishes nothing and opens an issue called "Market prices need a look".
 
 - The schedule only runs while the repository variable `MARKET_SYNC` is `on` (Settings → Secrets and variables → Actions → Variables). The site's robots.txt asks bots to stay out of `/api/`, so keep the KCD Roleplay team informed of how often it reads it.
 - **Run workflow** on the Actions tab runs it at any time. Tick the box to get a pull request to review instead of publishing straight away.
+- GitHub starts scheduled runs late, or skips them, when it is busy, so an outside timer starts the workflow on time (below). The GitHub schedule stays on as a backup: when it runs, it skips if that 6-hour slot already has a snapshot. Turning `MARKET_SYNC` off pauses both.
+
+### The outside timer
+
+[cron-job.org](https://cron-job.org) (free) asks GitHub to run the workflow at 00:12, 06:12, 12:12 and 18:12 UTC, a few minutes before the backup schedule. It needs a token that can only start workflows in this repository. Only the repository owner should set this up, and the token is never put in the repository.
+
+1. **Make the token.** On GitHub: Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token.
+   - Name: `KCD Tools market timer`. Expiration: the longest offered; note the date.
+   - Repository access: **Only select repositories** → `xBusterguy/KCDCalculator`.
+   - Permissions → Repository permissions → **Actions: Read and write**. Leave everything else as it is.
+   - Generate it and copy it. GitHub shows it only once.
+2. **Make the cron job.** On cron-job.org, sign up, then Create cronjob:
+   - Title: `KCD Tools market prices`
+   - URL: `https://api.github.com/repos/xBusterguy/KCDCalculator/actions/workflows/market-sync.yml/dispatches`
+   - Schedule: Custom, minute **12**, hours **0, 6, 12, 18**, time zone **UTC**.
+   - Advanced → Request method: **POST**
+   - Advanced → Headers:
+
+     | Key | Value |
+     |---|---|
+     | `Accept` | `application/vnd.github+json` |
+     | `Authorization` | `Bearer ` followed by the token |
+     | `X-GitHub-Api-Version` | `2022-11-28` |
+     | `Content-Type` | `application/json` |
+
+   - Advanced → Request body: `{"ref":"main","inputs":{"by":"timer"}}`
+   - Notifications: on, for failed runs.
+3. **Test it.** Use **Test run** on cron-job.org. GitHub answers `204` (no content) when it worked, and a run of "Market prices every 6 hours" appears on the Actions tab within a minute. `401` means the token is wrong or has expired; `403` or `404` means it lacks the Actions permission or this repository; `422` means the body is wrong.
+
+When the token expires, make a new one the same way and paste it into the `Authorization` header. Until then, the backup schedule keeps running. On the Actions tab the runs are named "Market prices (timer)", "(backup schedule)" or "(started by hand)". A timer run is skipped when the newest snapshot is less than 30 minutes old, so a retry never adds a duplicate.
 
 ### How the data is stored
 
