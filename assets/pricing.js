@@ -87,24 +87,11 @@ window.KP = (function () {
   // Name lookup for imports ("Iron ore = 7")
   var BYNAME = {}; ids.forEach(function (id) { BYNAME[name(id).toLowerCase()] = id; });
 
-  // Weekly auction averages for a material, oldest first, from assets/market-history.js (an empty list if that
-  // file is not on the page). Names on the auction page are matched to materials the same way as
-  // scripts/add-market-week.js does it.
-  var TR = null;
+  // Weekly auction averages for a material, oldest first, ending with the newest snapshot, from
+  // assets/market-trend.js (written by scripts/market-update.js; an empty list if that file is not on the page)
   function trend(id) {
-    if (typeof MARKET_HISTORY === "undefined") return [];
-    if (!TR) {
-      TR = {}; var H = MARKET_HISTORY, W = H.weeks.slice(-6);
-      W.forEach(function (w, i) {
-        Object.keys(w.g).forEach(function (nm) {
-          var x = (H.ids && H.ids[nm]) || ((nm === nm.toLowerCase() || !w.g[nm.toLowerCase()]) ? BYNAME[nm.toLowerCase()] : null);
-          if (!x || w.g[nm][1] == null) return;
-          if (!TR[x]) { TR[x] = []; for (var j = 0; j < W.length; j++) TR[x].push(null); }
-          TR[x][i] = w.g[nm][1];
-        });
-      });
-    }
-    return TR[id] || [];
+    if (typeof MARKET_TREND === "undefined" || !MARKET_TREND.p) return [];
+    return MARKET_TREND.p[id] || [];
   }
   // A tiny line of those averages: red when the price has gone up, green when it has come down
   function spark(id) {
@@ -113,7 +100,7 @@ window.KP = (function () {
     var lo = Math.min.apply(null, have), hi = Math.max.apply(null, have), first = have[0], last = have[have.length - 1];
     v.forEach(function (x, i) { if (x != null) pts.push((n > 1 ? i * 48 / (n - 1) : 0).toFixed(1) + "," + (hi === lo ? 8 : 2 + (hi - x) * 12 / (hi - lo)).toFixed(1)); });
     var cls = last > first * 1.05 ? " up" : last < first * 0.95 ? " dn" : "";
-    var say = "Market average over the last " + have.length + " weeks: " + have.join(", ") + " gr.";
+    var say = "Market average, weekly and now: " + have.join(", ") + " gr.";
     return '<svg class="spk' + cls + '" viewBox="0 0 48 16" role="img" aria-label="' + say + '"><title>' + say + '</title><polyline points="' + pts.join(" ") + '"/></svg>';
   }
 

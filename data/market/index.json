@@ -1,0 +1,42 @@
+{
+ "v": 1,
+ "land": "Kuttenberg",
+ "alias": {
+  "Aal": "eel",
+  "Karpfen": "carp",
+  "cibule": "onions",
+  "mrkev": "carrots",
+  "pepitas de plata pura": "pure silver nuggets",
+  "найденные подковы": "found horseshoes"
+ },
+ "ids": {
+  "hare": "hare",
+  "Egg": "egg",
+  "hemp fibre": "hempf"
+ },
+ "weeks": [
+  "2026-11-09",
+  "2026-11-16",
+  "2026-11-24",
+  "2026-11-30"
+ ],
+ "cols": [
+  "low",
+  "avg",
+  "sold",
+  "qty",
+  "at",
+  "order",
+  "instant"
+ ],
+ "months": [
+  "2026-11",
+  "2026-12"
+ ],
+ "years": [
+  "2026"
+ ],
+ "first": "2026-11-09T12:00Z",
+ "latest": "2026-12-04T11:57Z",
+ "count": 8
+}

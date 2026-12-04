@@ -1,9 +1,8 @@
-// Suggested material prices, in groschen, taken from the KCDRoleplay auction houses (the
-// average price of the last 7 days of sales). It is a snapshot, not a live feed, written by
-// scripts/add-market-week.js from the server's realm data, by hand or by the daily GitHub job
-// (.github/workflows/market-sync.yml; see CONTRIBUTING.md). Wool is capped at the hides price.
-// Prices you type on the Prices page always win over these.
-const MARKET={date:"2026-12-04",src:"KCDRoleplay auction houses, 7-day average sale price",p:{
+// Suggested material prices, in groschen: the 7-day average sale prices of the newest snapshot of the
+// KCDRoleplay auction houses (Kuttenberg). Written by scripts/market-update.js every 6 hours from the
+// server's realm data (see CONTRIBUTING.md, "Market data"); do not edit by hand. Wool is capped at the
+// hides price. Prices you type on the Prices page always win over these.
+const MARKET={date:"2026-12-04",time:"2026-12-04T11:57Z",src:"KCDRoleplay auction houses, 7-day average sale price",p:{
 O:5,C:2,K:8,A:42,G:22,L:6,H:10,N:4,R:9,W:6,F:19,V:3845,P:431,U:908,M:3317,D:9,E:9,T:23,charcoal:3,cobwebs:4,
 tusks:17,yew:1101,rantlers:399,rcrystal:54,barley:8,hops:5,grapes:5,honey:9,amber:109,oak:44,aseeds:88,plums:5,
 chamomile:4,sage:4,belladonna:11,ginger:34,elder:4,mandrake:2,amandrake:87,flax:8,hay:6,carrots:5,egg:4,
