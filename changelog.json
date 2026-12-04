@@ -5,7 +5,7 @@
       "title": "New market charts",
       "changes": [
         "Click a good on the Market page for a new chart of its whole history: a dot for each day’s price with its low and high, 5- and 20-day moving averages, the 5-day price band (Donchian channel) and how many sell per day.",
-        "Drag the strip under the chart to pick the dates, or use 30 days, 90 days, 1 year or All. Hover over or tap a day to see its numbers, and click an item in the legend to hide or show it."
+        "Drag the strip under the chart to pick the dates, or use 7 days, 30 days, 90 days, 1 year or All. Hover over or tap a day to see its numbers, and click an item in the legend to hide or show it."
       ]
     },
     {

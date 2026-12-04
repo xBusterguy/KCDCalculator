@@ -15,7 +15,7 @@ window.KCDChart = (function () {
   const dlab = (t, o) => new Date(t).toLocaleDateString("en-GB", o || { day: "numeric", month: "short" });
   const SERIES = [["dot", "Day price"], ["mm", "Low–high"], ["ma5", "Moving avg. (5d)"], ["ma20", "Moving avg. (20d)"], ["dc", "Donchian channel"], ["vol", "Sold per day"]];
   const hidden = new Set(); // shared by every chart on the page, so a choice sticks while you browse goods
-  const RANGES = [["30", "30 days", 30], ["90", "90 days", 90], ["365", "1 year", 365], ["all", "All", 0]];
+  const RANGES = [["7", "7 days", 7], ["30", "30 days", 30], ["90", "90 days", 90], ["365", "1 year", 365], ["all", "All", 0]];
 
   // one entry per day that has data, in UTC days
   function byDay(points) {
