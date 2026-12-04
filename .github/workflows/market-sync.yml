@@ -12,9 +12,16 @@ name: Market prices every 6 hours
 # to stay out of /api/, so keep the team informed of how often this reads it (4 times a day).
 # "Run workflow" on the Actions tab works at any time, with an option to get a pull request to
 # review instead of publishing straight away.
+#
+# GitHub starts scheduled runs late, or not at all, when it is busy. So an outside timer (cron-job.org)
+# starts this workflow at 00:12, 06:12, 12:12 and 18:12 UTC with "by": "timer", and the schedule
+# below is only a backup: it skips its run when that 6-hour slot already has a snapshot.
+# Setup steps are in CONTRIBUTING.md, under "Market data".
+run-name: ${{ github.event_name == 'schedule' && 'Market prices (backup schedule)' || inputs.by == 'timer' && 'Market prices (timer)' || 'Market prices (started by hand)' }}
+
 on:
   schedule:
-    # 17 minutes past, because GitHub delays jobs that start exactly on the hour
+    # the backup: 17 minutes past, because GitHub delays jobs that start exactly on the hour
     - cron: "17 */6 * * *"
   workflow_dispatch:
     inputs:
@@ -22,6 +29,11 @@ on:
         description: "Open a pull request to review instead of publishing straight away"
         type: boolean
         default: false
+      by:
+        description: "Who started this run (the outside timer sends timer)"
+        type: choice
+        options: [person, timer]
+        default: person
 
 permissions:
   contents: write
@@ -33,7 +45,8 @@ concurrency: market-sync
 
 jobs:
   sync:
-    if: github.event_name == 'workflow_dispatch' || vars.MARKET_SYNC == 'on'
+    # runs started by a person always go; the timer and the schedule only while MARKET_SYNC is on
+    if: (github.event_name == 'workflow_dispatch' && inputs.by != 'timer') || vars.MARKET_SYNC == 'on'
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
@@ -41,14 +54,35 @@ jobs:
       REVIEW: ${{ inputs.review }}
       MAIN: ${{ github.event.repository.default_branch }}
       FILES: data/market assets/market.js assets/market-trend.js
+      EVENT: ${{ github.event_name }}
+      BY: ${{ inputs.by }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 24
 
+      - name: Check whether a snapshot is due
+        id: due
+        run: |
+          node -e '
+            const last = Date.parse(require("./data/market/index.json").latest.replace("Z", ":00Z"));
+            const now = Date.now(), M = 60e3, H = 60 * M;
+            let skip = "";
+            if (process.env.EVENT === "schedule") {
+              // the 6-hour slot this run belongs to (00:17, 06:17, 12:17, 18:17 UTC); late runs keep their slot
+              const slot = Math.floor((now - 17 * M) / (6 * H)) * 6 * H + 17 * M;
+              if (last >= slot - 15 * M) skip = "the timer already took a snapshot for this slot";
+            } else if (process.env.BY === "timer" && now - last < 30 * M) {
+              skip = "a snapshot was taken less than 30 minutes ago";
+            }
+            console.log("Newest snapshot: " + new Date(last).toISOString().slice(0, 16) + "Z. " + (skip ? "Skipping: " + skip + "." : "Taking a new one."));
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, "go=" + (skip ? "no" : "yes") + "\n");
+          '
+
       - name: Download the prices
         id: get
+        if: steps.due.outputs.go == 'yes'
         run: |
           set +e
           curl -fsS --retry 3 --retry-delay 20 --max-time 60 \
@@ -94,7 +128,7 @@ jobs:
           fi
 
       - name: Open an issue when a person needs to look
-        if: failure() || steps.get.outputs.code != '0' || steps.add.outputs.code != '0'
+        if: failure() || (steps.due.outputs.go == 'yes' && (steps.get.outputs.code != '0' || steps.add.outputs.code != '0'))
         run: |
           f="$RUNNER_TEMP/issue.md"
           if [ "${{ steps.get.outputs.code }}" != "0" ]; then
