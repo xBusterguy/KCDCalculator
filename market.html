@@ -15,8 +15,27 @@
 .fresh{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:500;padding:2px 10px;border-radius:999px;background:var(--okt);color:var(--ok)}.fresh::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.fresh.old{background:var(--tint);color:var(--act)}
 .crng{display:flex;gap:6px;flex-wrap:wrap;padding:0 8px 8px}.crng .chip{min-height:32px}.crng .chip[disabled]{opacity:.45;cursor:default}
 .rpick[hidden]{display:none}.rpick{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:var(--mut);padding:8px 8px 0}
-.chartbox{min-height:150px}.chartbox .crng{padding:0 0 8px}
-.clg{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0 0;font-size:.78rem;color:var(--mut)}.clg i{display:inline-block;width:14px;height:0;border-top:2.5px solid var(--ac);vertical-align:middle;margin-right:5px}.clg i.d{border-top:1.5px dashed var(--mut)}
+.chartbox{min-height:150px}
+/* price chart (assets/market-chart.js) */
+.chartbox{--c-ma5:#23707f;--c-ma20:#9a6413;--c-vol:#2c6e7d;--c-band:color-mix(in srgb,var(--tx) 8%,transparent)}
+html[data-theme=dark] .chartbox{--c-ma5:#5fb3c7;--c-ma20:#d6993c;--c-vol:#3a7f90;--c-band:color-mix(in srgb,var(--tx) 9%,transparent)}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .chartbox{--c-ma5:#5fb3c7;--c-ma20:#d6993c;--c-vol:#3a7f90;--c-band:color-mix(in srgb,var(--tx) 9%,transparent)}}
+.mc-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 6px}
+.mc-leg{display:flex;flex-wrap:wrap;gap:2px 4px}.mc-li{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 6px;border-radius:6px;font-size:.78rem;color:var(--tx2);min-height:0}.mc-li:hover{background:var(--card2)}
+.mc-li i{display:inline-block;flex:none}.mc-li.off{opacity:.45;text-decoration:line-through}
+.mc-li.dot i{width:8px;height:8px;border-radius:50%;background:var(--ac)}.mc-li.mm i{width:2px;height:12px;background:var(--mut)}
+.mc-li.ma5 i{width:14px;height:2.5px;background:var(--c-ma5)}.mc-li.ma20 i{width:14px;height:2.5px;background:var(--c-ma20)}
+.mc-li.dc i{width:12px;height:10px;background:var(--c-band);outline:1px solid var(--ln)}.mc-li.vol i{width:10px;height:10px;background:var(--c-vol)}
+.mc-rng{display:flex;gap:4px;flex-wrap:wrap}.mc-rng .chip{font-size:.8rem;padding:2px 10px;min-height:28px}
+.mc-main{position:relative}.mc-svg,.mc-nav{display:block;max-width:100%;touch-action:none}.mc-nav{margin-top:4px;cursor:grab}
+.mc-grid{stroke:var(--ln);stroke-width:1}.mc-ax{fill:var(--mut);font-size:11.5px;font-variant-numeric:tabular-nums}
+.mc-dc{fill:var(--c-band)}.mc-vol{fill:var(--c-vol);opacity:.75}.mc-mm{stroke:var(--mut);stroke-width:1}
+.mc-ma5{fill:none;stroke:var(--c-ma5);stroke-width:2;stroke-linejoin:round}.mc-ma20{fill:none;stroke:var(--c-ma20);stroke-width:2;stroke-linejoin:round}
+.mc-dot{fill:var(--ac)}.mc-cross{stroke:var(--bdi);stroke-width:1;stroke-dasharray:3 3}.mc-hdot{fill:var(--card);stroke:var(--ac);stroke-width:2.5}
+.mc-tip{position:absolute;top:28px;z-index:2;display:flex;flex-direction:column;gap:1px;min-width:170px;padding:8px 10px;background:var(--card);border:1px solid var(--bd);border-radius:8px;box-shadow:var(--shadow);font-size:.8rem;color:var(--tx2);pointer-events:none}.mc-tip[hidden]{display:none}.mc-tip b{color:var(--tx)}.mc-tip small{color:var(--mut)}
+.mc-nbg{fill:var(--card2)}.mc-narea{fill:color-mix(in srgb,var(--ac) 14%,transparent)}.mc-nline{fill:none;stroke:var(--ac);stroke-width:1.2;opacity:.8}
+.mc-win{fill:color-mix(in srgb,var(--ac) 12%,transparent);stroke:var(--ac);stroke-width:1.2}.mc-hdl{fill:var(--ac)}
+.mc-note{margin:6px 0 0;font-size:.78rem;color:var(--mut)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:0 0 14px}
 .kpi{margin:0;padding:12px 16px}.kpi .kl{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}.kpi .kv{font-size:1.6rem;line-height:1.2;margin-top:2px}.kpi .kv.sm{font-size:1.25rem}.kpi .kd{font-size:.85rem;color:var(--mut)}
 .up{color:var(--ok)}.dn{color:var(--bad)}.flat{color:var(--mut)}.warn{color:#b9822c}html[data-theme=dark] .warn{color:#d9a44f}
@@ -31,7 +50,8 @@ table.mv td,table.mv th,#gt td,#gt th{white-space:nowrap}table.mv td.nm,#gt td.n
 #gt tr.r{cursor:pointer}#gt tr.r:hover td{background:color-mix(in srgb,var(--ac) 8%,transparent)}#gt tr.r.open td{background:color-mix(in srgb,var(--ac) 12%,transparent)}
 #gt td.sig{font-size:.85rem}#gt .nmb{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:24px}
 #gt tr.det td{white-space:normal;background:color-mix(in srgb,var(--bd) 18%,var(--card));padding:12px 14px}
-.dw{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
+.dw{display:flex;flex-direction:column;gap:14px}.dinfo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 20px;align-items:start}.dinfo .dstats{grid-row:span 3}
+@media (max-width:760px){.dinfo{grid-template-columns:1fr}}
 .dstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}.dstats div{border:1px solid var(--bd);padding:6px 8px;font-size:.95rem}.dstats b{display:block;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
 .story{margin:0 0 8px;line-height:1.45}
 #mrail .ri.on small{opacity:1}
@@ -81,7 +101,7 @@ table.mv td,table.mv th,#gt td,#gt th{white-space:nowrap}table.mv td.nm,#gt td.n
 </div></div>
 </main>
 <footer class="site">Unofficial fan tool. Recipes and crops from <a href="https://wiki.kcdroleplay.com/recipes/">wiki.kcdroleplay.com</a>. Prices and settings are saved in your browser only.<div class="sig">Made by <b>Busterguy</b> · Found a bug or have an issue? Contact me on <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord.</div><div class="sig">Open source: <a href="https://github.com/xBusterguy/KCDCalculator" target="_blank" rel="noopener noreferrer">view the repo</a> or <a href="https://github.com/xBusterguy/KCDCalculator/issues/new/choose" target="_blank" rel="noopener noreferrer">report an issue</a> on GitHub.</div></footer>
-<script src="assets/recipes.js"></script><script src="assets/market.js"></script><script src="assets/pricing.js"></script>
+<script src="assets/recipes.js"></script><script src="assets/market.js"></script><script src="assets/pricing.js"></script><script src="assets/market-chart.js"></script>
 <script>
 (async function(){
 "use strict";
@@ -103,7 +123,7 @@ try{IX=await get("index.json");const ys=(IX.years||[]).slice(-2),r=await Promise
 catch(e){$("sub").textContent="The market data could not be loaded. Check your connection, then reload the page.";return}
 if(!DY.length&&!WK.length){$("sub").textContent="No market data yet.";return}
 // reports: one per day (the last update of each day) or one per week
-const st={m:DY.length?"day":"week",w:0,g:"all",s:"",q:"",sort:"name",open:null,range:"all"};
+const st={m:DY.length?"day":"week",w:0,g:"all",s:"",q:"",sort:"name",open:null};
 let W=st.m=="day"?DY:WK;st.w=W.length-1;
 const day=()=>st.m=="day",isLast=i=>i==W.length-1;
 // the earliest report within n days before report i (by day) or n reports back (by week), so "day after day" only uses recent days
@@ -141,27 +161,9 @@ function spark(x,w,h){const k0=Math.max(0,st.w-11),v=W.slice(k0,st.w+1).map((_,k
   return`<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Average ${pts.map(p=>fmt(p[1])).join(" then ")}"><polyline points="${pts.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}" fill="none" stroke="${c}" stroke-width="2"/></svg>`}
 // ---- the full history of one good: every snapshot in the archive, loaded month by month when a chart opens ----
 const MON={},month=m=>MON[m]||(MON[m]=get(m+".json").then(un).catch(()=>{delete MON[m];return[]}));
-async function series(n){const ms=await Promise.all((IX.months||[]).map(month));return ms.flat().filter(s=>s.g[n]).map(s=>({t:Date.parse(s.t),a:s.g[n][A],c:s.g[n][C]})).sort((p,q)=>p.t-q.t)}
-const RANGES=[["7d","7 days",7],["30d","30 days",30],["all","Everything",0]];
-function drawChart(x,all){const w=360,h=190,R=RANGES.find(r=>r[0]==st.range)||RANGES[2],end=all.length?all[all.length-1].t:0;
-  const pts=R[2]?all.filter(p=>p.t>=end-R[2]*864e5):all,ys=pts.flatMap(p=>[p.a,p.c]).filter(y=>y!=null);
-  const btns=`<div class="crng" role="group" aria-label="Chart range">${RANGES.map(r=>`<button type="button" class="chip${r[0]==R[0]?" on":""}" data-range="${r[0]}" aria-pressed="${r[0]==R[0]}">${r[1]}</button>`).join("")}</div>`;
-  if(!ys.length)return btns+'<p class="s">No sales recorded in this range.</p>';
-  const t0=pts[0].t,t1=pts[pts.length-1].t,lo=Math.min(...ys),hi=Math.max(...ys),L=36,Rr=12,T=14,B=30;
-  const X=t=>L+(t1==t0?(w-L-Rr)/2:(t-t0)/(t1-t0)*(w-L-Rr)),Y=y=>hi==lo?h/2:T+(hi-y)/(hi-lo)*(h-T-B);
-  const line=(k,attrs)=>{let d="",pen=false;for(const p of pts){if(p[k]==null){pen=false;continue}d+=(pen?"L":"M")+X(p.t).toFixed(1)+","+Y(p[k]).toFixed(1);pen=true}return d?`<path d="${d}" fill="none" ${attrs}/>`:""};
-  const dots=pts.length<=40?pts.filter(p=>p.a!=null).map(p=>`<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.a).toFixed(1)}" r="2.6" fill="var(--ac)"/>`).join(""):"";
-  const ticks=[],span=(t1-t0)/864e5,nT=Math.min(span<=8?4:5,pts.length);for(let k=0;k<nT;k++){const t=nT==1?t0:t0+(t1-t0)*k/(nT-1),dt=new Date(t);ticks.push(`<text x="${X(t).toFixed(1)}" y="${h-10}" fill="var(--mut)" font-size="11.5" text-anchor="${k==0?"start":k==nT-1?"end":"middle"}">${esc(span<1.5?hm(t):dt.toLocaleDateString("en-GB",span>400?{month:"short",year:"2-digit"}:{day:"numeric",month:"short"}))}</text>`)}
-  const last=pts.filter(p=>p.a!=null).pop(),first=pts.find(p=>p.a!=null);
-  const say=`${x.label}: ${pts.length} updates from ${new Date(t0).toLocaleString("en-GB")} to ${new Date(t1).toLocaleString("en-GB")}. 7-day average went from ${fmt(first&&first.a)} to ${fmt(last&&last.a)}; lowest point ${fmt(lo)}, highest ${fmt(hi)}.`;
-  return btns+`<svg width="100%" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(say)}" style="max-width:${w}px">`+
-    `<line x1="${L}" y1="${Y(hi).toFixed(1)}" x2="${w-Rr}" y2="${Y(hi).toFixed(1)}" stroke="var(--ln)"/><line x1="${L}" y1="${Y(lo).toFixed(1)}" x2="${w-Rr}" y2="${Y(lo).toFixed(1)}" stroke="var(--ln)"/>`+
-    `<text x="${L-6}" y="${(Y(hi)+4).toFixed(1)}" fill="var(--mut)" font-size="11.5" text-anchor="end">${fmt(hi)}</text><text x="${L-6}" y="${(Y(lo)+4).toFixed(1)}" fill="var(--mut)" font-size="11.5" text-anchor="end">${fmt(lo)}</text>`+
-    line("c",'stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="4 3"')+line("a",'stroke="var(--ac)" stroke-width="2.5" stroke-linejoin="round"')+dots+
-    (last?`<circle cx="${X(last.t).toFixed(1)}" cy="${Y(last.a).toFixed(1)}" r="4.5" fill="var(--card)" stroke="var(--ac)" stroke-width="2.5"/>`:"")+ticks.join("")+"</svg>"+
-    `<p class="clg"><span><i></i>7-day average</span><span><i class="d"></i>Cheapest listing</span><span>${pts.length} update${pts.length==1?"":"s"}${R[2]?"":" since "+esc(new Date(t0).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}))}</span></p>`}
-async function fillChart(){const box=$("gb").querySelector(".chartbox");if(!box)return;const x=G.find(g=>g.n==box.dataset.n);if(!x)return;
-  const all=await series(x.n);if(box.isConnected)box.innerHTML=drawChart(x,all)}
+async function series(n){const ms=await Promise.all((IX.months||[]).map(month));return ms.flat().filter(s=>s.g[n]).map(s=>({t:Date.parse(s.t),a:s.g[n][A],c:s.g[n][C],s:s.g[n][SO]})).sort((p,q)=>p.t-q.t)}
+async function fillChart(){const box=$("gb").querySelector(".chartbox");if(!box||box.dataset.done)return;const x=G.find(g=>g.n==box.dataset.n);if(!x)return;
+  const all=await series(x.n);if(box.isConnected&&!box.dataset.done){box.dataset.done="1";KCDChart.draw(box,{label:x.label,points:all})}}
 // the story of one good, in words
 function story(x,f){const s=[],v=W.slice(back(st.w,5),st.w+1).map(e=>{const r=e.g[x.n];return r&&r[A]}).filter(y=>y!=null),wd=words(st.w),per=wd.d?"in "+wd.cur:"this week";
   if(f.a==null)return f.r[OS]?"None sold "+per+", though "+fmt(f.r[OS])+" are on sale.":"No trade "+per+".";
@@ -235,7 +237,7 @@ function explore(){const t=st.s&&SIGS.find(s=>s[0]==st.s)[2];
 <td class="n av">${fmt(f.a)}</td><td class="n ch ${f.ch==null?"flat":cls(f.ch)}">${f.ch==null?"–":pct(f.ch)}</td><td class="n ce">${fmt(f.r[C])}</td><td class="n so">${fmt(f.sold)}</td><td class="n st">${f.stock==null?"–":(f.stock<.1?"<0.1":fmt(f.stock))+" wk"}</td><td class="sig ${f.sc}">${esc(f.sig)}</td></tr>`+(open?detail(o):"")}).join(""):'<tr><td colspan="8" class="s">Nothing matches. Try another group or clear the search.</td></tr>';
   if(st.open)fillChart()}
 function detail(o){const f=o.f,r=f.r,id=o.x.id,u=id?KP.USED[id]||0:0;
-  return`<tr class="det"><td colspan="8"><div class="dw"><div class="chartbox" data-n="${esc(o.x.n)}"><p class="s">Loading every update for ${esc(o.x.label)}…</p></div><div><div class="dstats"><div><b>On sale</b>${fmt(r[OS])}${f.p?` <small class="s">(${fmt(f.p[OS])})</small>`:""}</div><div><b>Sold, 7 days</b>${fmt(r[SO])}${f.p?` <small class="s">(${fmt(f.p[SO])})</small>`:""}</div><div><b>Cheapest</b>${fmt(r[C])}</div><div><b>Wanted at</b>${fmt(r[WA])}</div><div><b>Instant sale</b>${fmt(r[IN])}</div><div><b>Houses</b>${fmt(r[HO])}</div></div>
+  return`<tr class="det"><td colspan="8"><div class="dw"><div class="chartbox" data-n="${esc(o.x.n)}"><p class="s">Loading every update for ${esc(o.x.label)}…</p></div><div class="dinfo"><div class="dstats"><div><b>On sale</b>${fmt(r[OS])}${f.p?` <small class="s">(${fmt(f.p[OS])})</small>`:""}</div><div><b>Sold, 7 days</b>${fmt(r[SO])}${f.p?` <small class="s">(${fmt(f.p[SO])})</small>`:""}</div><div><b>Cheapest</b>${fmt(r[C])}</div><div><b>Wanted at</b>${fmt(r[WA])}</div><div><b>Instant sale</b>${fmt(r[IN])}</div><div><b>Houses</b>${fmt(r[HO])}</div></div>
 <p class="story">${esc(story(o.x,f))}</p>`+(id?`<p class="s" style="margin:0 0 8px">${u?"Used in "+u+" crafted piece"+(u>1?"s":"")+". ":""}${KP.ov(id)?"Your price: "+fmt(+KP.P[id])+".":"The calculators use "+fmt(KP.unit(id))+"."}</p><a class="btn" href="prices.html?q=${encodeURIComponent(KP.name(id))}">Set my price on the Prices page →</a>`:"")+`</div></div></td></tr>`}
 const redraw=()=>{rail();report();explore()};
 $("rmode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b||b.disabled||st.m==b.dataset.m)return;st.m=b.dataset.m;W=day()?DY:WK;st.w=W.length-1;redraw()};
@@ -246,8 +248,7 @@ $("grp").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;st.g=b.da
 $("sig").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;st.s=st.s==b.dataset.s?"":b.dataset.s;rail();explore();toEx()};
 let qt;$("xq").oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=e.target.value.trim().toLowerCase();explore()},150)};
 $("xs").onchange=e=>{st.sort=e.target.value;explore()};
-$("gb").onclick=e=>{const rb=e.target.closest("[data-range]");if(rb){st.range=rb.dataset.range;fillChart();return}
-  const tr=e.target.closest("tr.r");if(!tr||e.target.closest("a"))return;const n=tr.dataset.n;st.open=st.open==n?null:n;explore();const b=$("gb").querySelector(`tr.r[data-n="${CSS.escape(n)}"] .nmb`);if(b)b.focus({preventScroll:true})};
+$("gb").onclick=e=>{const tr=e.target.closest("tr.r");if(!tr||e.target.closest("a"))return;const n=tr.dataset.n;st.open=st.open==n?null:n;explore();const b=$("gb").querySelector(`tr.r[data-n="${CSS.escape(n)}"] .nmb`);if(b)b.focus({preventScroll:true})};
 {const U=new URLSearchParams(location.search),q=(U.get("q")||"").trim(),m=U.get("view");if(q){st.q=q.toLowerCase();$("xq").value=q}if(m=="week"&&WK.length){st.m="week";W=WK;st.w=W.length-1}}
 // how fresh the prices are: the job normally updates them every 6 hours
 {const t=Date.parse(IX.latest),h=(Date.now()-t)/36e5,e=$("fresh");
