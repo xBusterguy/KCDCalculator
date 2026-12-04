@@ -73,11 +73,9 @@ window.KCDChart = (function () {
       if (span > 75) { const d = new Date(st.v0); d.setUTCDate(1); d.setUTCHours(0, 0, 0, 0); for (d.setUTCMonth(d.getUTCMonth() + 1); d.getTime() <= st.v1; d.setUTCMonth(d.getUTCMonth() + 1)) tt.push([d.getTime(), dlab(d.getTime(), d.getUTCMonth() ? { month: "short" } : { month: "short", year: "numeric" })]); }
       else { const step = [1, 2, 7, 14].find(n => pw / (span / n) >= 58) || 14, d0 = Math.ceil(st.v0 / DAY); for (let k = d0; k * DAY <= st.v1; k++) if ((k - d0) % step == 0) tt.push([k * DAY, dlab(k * DAY + DAY / 2)]); }
       s += tt.map(([t, n]) => `<line x1="${X(t).toFixed(1)}" x2="${X(t).toFixed(1)}" y1="${T - 4}" y2="${T + ph}" class="mc-grid"/><text x="${X(t).toFixed(1)}" y="${T - 9}" class="mc-ax" text-anchor="middle">${esc(n)}</text>`).join("");
-      // Donchian channel: one band per stretch of consecutive days
+      // Donchian channel: one band joined across any days without data
       if (show("dc") && vis.length) {
-        const runs = []; let run = [];
-        vis.forEach((d, i) => { if (i && d.k - vis[i - 1].k > 3) { runs.push(run); run = []; } run.push(d); }); runs.push(run);
-        for (const r of runs) {
+        for (const r of [vis]) {
           const up = r.map((d, i) => `${i ? "L" : "M"}${(X(d.t) - (i ? 0 : dw / 2)).toFixed(1)},${Y(d.dhi).toFixed(1)}`).join("") + `L${(X(r[r.length - 1].t) + dw / 2).toFixed(1)},${Y(r[r.length - 1].dhi).toFixed(1)}`;
           const dn = `L${(X(r[r.length - 1].t) + dw / 2).toFixed(1)},${Y(r[r.length - 1].dlo).toFixed(1)}` + r.slice().reverse().map(d => `L${X(d.t).toFixed(1)},${Y(d.dlo).toFixed(1)}`).join("") + `L${(X(r[0].t) - dw / 2).toFixed(1)},${Y(r[0].dlo).toFixed(1)}Z`;
           s += `<path d="${up + dn}" class="mc-dc"/>`;
@@ -87,8 +85,8 @@ window.KCDChart = (function () {
       if (show("vol")) { const bw = Math.max(1.5, Math.min(16, dw * .72)); s += vis.filter(d => d.v).map(d => `<rect x="${(X(d.t) - bw / 2).toFixed(1)}" y="${VY(d.v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(T + ph - VY(d.v)).toFixed(1)}" class="mc-vol"/>`).join(""); }
       // low-high whiskers
       if (show("mm")) s += vis.map(d => `<line x1="${X(d.t).toFixed(1)}" x2="${X(d.t).toFixed(1)}" y1="${Y(d.lo).toFixed(1)}" y2="${Y(d.hi).toFixed(1)}" class="mc-mm"/>`).join("");
-      // moving averages: a line through the days, broken where the data has a gap of more than 3 days
-      const path = k => { let p = "", prev = null; for (const d of vis) { if (d[k] == null) { prev = null; continue; } p += (prev && d.k - prev.k <= 3 ? "L" : "M") + X(d.t).toFixed(1) + "," + Y(d[k]).toFixed(1); prev = d; } return p; };
+      // moving averages: one line through every day that has data, joined straight across any days without
+      const path = k => { let p = ""; for (const d of vis) { if (d[k] == null) continue; p += (p ? "L" : "M") + X(d.t).toFixed(1) + "," + Y(d[k]).toFixed(1); } return p; };
       if (show("ma20")) s += `<path d="${path("ma20")}" class="mc-ma20"/>`;
       if (show("ma5")) s += `<path d="${path("ma5")}" class="mc-ma5"/>`;
       if (show("dot")) { const r = Math.max(2, Math.min(3.6, dw * .3)); s += vis.filter(d => d.p != null).map(d => `<circle cx="${X(d.t).toFixed(1)}" cy="${Y(d.p).toFixed(1)}" r="${r.toFixed(1)}" class="mc-dot"/>`).join(""); }
