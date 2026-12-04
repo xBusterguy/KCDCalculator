@@ -53,11 +53,11 @@ Everything runs in your browser. There is no account and nothing is sent anywher
 
 ![Market page](docs/screenshots/market.png)
 
-- **Today**: the latest prices, updated every morning, compared with the last weekly report, with a note saying when the prices were last updated. Each good's chart shows its weekly averages and a daily line for the last four weeks.
+- Prices are collected every 6 hours and every snapshot is kept. Reports can be read **by day** (each day compared with the day before, with a date picker for any earlier day) or **by week**, and a note by the title says when the prices were last updated.
+- Each good's chart shows every snapshot ever taken: the 7-day average and the cheapest listing, over the last 7 days, 30 days or everything.
 - A weekly report from the Kuttenberg auction houses: pieces sold and value traded, the biggest risers and fallers, bargains, goods running low, and observations written from the numbers (including how the week's prices changed recipe costs).
 - Every good on the market below it: search, filter by group or by signal, sort, and click a good for its price over the weeks and what is happening to it.
-- Each week's auction house table is kept in `assets/market-history.js`, so the trends grow with every update.
-- A GitHub Action (`.github/workflows/market-sync.yml`) can refresh the prices every day and add each week by itself, from the server's public realm data; see [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-week-of-market-prices).
+- A GitHub Action (`.github/workflows/market-sync.yml`) collects the data from the server's public realm data; how it is stored is in [CONTRIBUTING.md](CONTRIBUTING.md#market-data).
 
 ## Everywhere
 
@@ -112,8 +112,8 @@ assets/search.js    quick search (Ctrl K) on every page
 assets/site.js      shared behaviour: light/dark, backup and restore, loading feedback, offline copy and updates
 assets/recipes.js   every crafting recipe (edit recipes here only)
 assets/market.js   suggested material prices from the auction houses (dated snapshot)
-assets/market-history.js  every weekly auction house snapshot (the Market page reads it)
-assets/market-days.js     the last 28 daily snapshots (the Market page's Today view and daily lines)
+assets/market-trend.js    weekly averages per material for the trend lines on Crafting and Prices
+data/market/        the market archive (one file per month, every 6-hourly snapshot) and the daily and weekly reports
 assets/pricing.js  shared price logic: groups, your price vs market, worked-out parts, trend lines (used by Prices, Crafting, Farming and the price line)
 assets/categories.js   how the crafting page groups pieces into types (Swords, Helmets, Furniture...)
 assets/tour.js         the guided tour (one list of steps, edit the text there)
@@ -121,7 +121,7 @@ changelog.json     the list shown by the What's new button (add new entries at t
 sw.js               saves the site in the browser for fast repeat visits and offline use
 assets/social.png   picture shown when a link is shared in Discord or chat
 robots.txt, sitemap.xml   help search engines find the pages
-scripts/            recipe checker, site checker, wiki sync and add-market-week
+scripts/            recipe checker, site checker, wiki sync and market-update
 docs/screenshots/   images used in this README
 .github/            workflows, issue forms and pull request template
 CONTRIBUTING.md     how to fix a recipe

@@ -4,19 +4,29 @@
 // changed it saves the new copies and tells the open page, which reloads itself (or offers a
 // Refresh button if you are in the middle of typing). Nothing here touches localStorage, so saved
 // prices, loadouts, favourites, orders and settings are never cleared by an update.
-const CACHE = "kcd-tools-v14";
+const CACHE = "kcd-tools-v15";
 const FILES = ["./", "index.html", "crafting.html", "farming.html", "loadouts.html", "prices.html", "market.html", "404.html",
-  "assets/site.css", "assets/site.js", "assets/recipes.js", "assets/market.js", "assets/pricing.js", "assets/market-history.js", "assets/market-days.js", "assets/categories.js", "assets/tour.js", "assets/changelog.js", "assets/search.js", "changelog.json",
+  "assets/site.css", "assets/site.js", "assets/recipes.js", "assets/market.js", "assets/pricing.js", "assets/market-trend.js", "assets/categories.js", "assets/tour.js", "assets/changelog.js", "assets/search.js", "changelog.json",
   "assets/fonts/inter-400.woff", "assets/fonts/inter-500.woff", "assets/fonts/inter-600.woff", "assets/fonts/kcd-serif.woff"];
 const fresh = f => new Request(f, { cache: "no-cache" }); // always ask the server, never the browser's own cache
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" }))).then(() => saveMarketData(c))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   // drop every older copy of the site (old cache names), keep only the current one
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
+
+// The small market data files the Market page opens with, so it works offline even if it was never visited.
+// The monthly archive files are saved only once a chart has loaded them. Best effort: never blocks the install.
+async function saveMarketData(c) {
+  try {
+    const base = new URL("data/market/", self.registration.scope).href, ix = await (await fetch(base + "index.json", { cache: "no-cache" })).json();
+    const files = ["index.json", "latest.json", "weekly.json"].concat((ix.years || []).slice(-2).map(y => "daily-" + y + ".json"));
+    await Promise.all(files.map(async f => { const res = await fetch(base + f, { cache: "no-cache" }); if (res.ok) await c.put(base + f, res); }));
+  } catch (x) {}
+}
 
 let last = 0, running = null;
 // Fetch every site file again; resolves true when at least one differs from the saved copy.
@@ -44,6 +54,15 @@ function refreshAll() {
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin) return;
+  // market data (data/…) changes every few hours: always ask the network first, and use the saved copy only offline
+  if (/\/data\//.test(u.pathname)) {
+    const key = u.origin + u.pathname;
+    e.respondWith(caches.open(CACHE).then(async c => {
+      try { const res = await fetch(key, { cache: "no-cache" }); if (res.ok && res.type === "basic") c.put(key, res.clone()); return res; }
+      catch (x) { return (await c.match(key)) || Response.error(); }
+    }));
+    return;
+  }
   e.respondWith(caches.open(CACHE).then(async c => {
     const hit = await c.match(r, { ignoreSearch: true });
     if (r.mode === "navigate" && Date.now() - last > 30000) {

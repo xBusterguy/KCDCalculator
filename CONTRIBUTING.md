@@ -210,24 +210,40 @@ If you add, rename or remove a file the pages load, update the `FILES` list in `
 
 The button in the top bar reads `changelog.json`. Add a new object at the top of `entries` (newest first) with a `date` (`YYYY-MM-DD`), a short `title` and a `changes` list in plain language. Do it in the same pull request as the change. The small dot on the button appears for visitors whenever the top entry is new to them.
 
-## Adding a week of market prices
+## Market data
 
-A GitHub Action, **Daily market prices** (`.github/workflows/market-sync.yml`), can do this for you. Every morning it downloads the server's realm data from `https://account.kcdroleplay.com/api/ucp/realm?world=voice&land=kutnohorsko` (no login needed) and refreshes the suggested prices and the Market page's **Today** view (`assets/market-days.js` keeps the last 28 daily snapshots). Once 7 days have passed since the latest week in the history, it also adds a new week to the Market page, so the history stays one entry per week and its week-on-week comparisons stay fair. It checks the site and publishes the change. If the download fails or the data looks wrong (fewer than 60 goods, for example), it publishes nothing and opens an issue called "Market prices need a look".
+A GitHub Action, **Market prices every 6 hours** (`.github/workflows/market-sync.yml`), keeps the market data up to date. At 00:17, 06:17, 12:17 and 18:17 UTC it downloads the server's realm data from `https://account.kcdroleplay.com/api/ucp/realm?world=voice&land=kutnohorsko` (no login needed) and runs `scripts/market-update.js`, then checks the site and publishes the change. If the download fails or the data looks wrong (fewer than 60 goods, for example), it publishes nothing and opens an issue called "Market prices need a look".
 
-- The schedule only runs when the repository variable `MARKET_SYNC` is `on` (Settings → Secrets and variables → Actions → Variables). The site's robots.txt asks bots to stay out of `/api/`, so turn it on only once the KCD Roleplay team is happy with a daily read.
+- The schedule only runs while the repository variable `MARKET_SYNC` is `on` (Settings → Secrets and variables → Actions → Variables). The site's robots.txt asks bots to stay out of `/api/`, so keep the KCD Roleplay team informed of how often it reads it.
 - **Run workflow** on the Actions tab runs it at any time. Tick the box to get a pull request to review instead of publishing straight away.
 
-To add a week by hand, save the realm data (open the address above in a browser and save the page as `realm.json`), or copy the whole **Prices** table from the Auction houses page of the account site into a text file, then run:
+### How the data is stored
+
+Everything is in `data/market/`, as plain JSON. Every table file has the same shape: the list of goods once, then one line per snapshot with its time and one row per good, `[cheapest now, 7-day average, sold in 7 days, on sale, auction houses, best buy order, instant sale]` (`null` when unknown, or the whole row `null` when the good was not listed). Sold and the average always cover the 7 days before the snapshot.
+
+| File | What it holds | Who reads it |
+|---|---|---|
+| `YYYY-MM.json` | **The archive**: every snapshot taken that month (UTC). Never deleted, never rewritten except to add. | Market page charts, loaded month by month when a chart opens |
+| `latest.json` | The newest snapshot | anything that wants the current prices |
+| `daily-YYYY.json` | One snapshot per day of that year (the last one taken that day) | Market page, "By day" reports (the last two years are loaded) |
+| `weekly.json` | One snapshot per weekly report (a new week starts 7 days after the previous one) | Market page, "By week" reports |
+| `index.json` | What exists, the newest time, the weekly report dates, and the name fixes `alias` and `ids` | Market page, `market-update.js` |
+
+Two small files outside it are rebuilt on every run too: `assets/market.js` (the suggested prices the calculators use: the newest 7-day averages, with wool capped at the hides price) and `assets/market-trend.js` (the weekly averages per material for the trend lines on Crafting and Prices). Every file except the archive can be rebuilt from the archive with `node scripts/market-update.js --rebuild`.
+
+A month of 6-hourly snapshots is about 350 KB (about 50 KB as downloaded, since GitHub Pages compresses it), so the archive grows by roughly 4 MB a year in the repository. The pages never load all of it: the Market page reads the index, the weekly reports and the last two years of daily reports when it opens, and a chart loads the month files only when you open it. The offline copy keeps the data files you have viewed, and always fetches fresh ones when online.
+
+### Adding a snapshot by hand
+
+Save the realm data (open the address above in a browser and save the page as `realm.json`), or copy the whole **Prices** table from the Auction houses page of the account site into a text file, then run:
 
 ```
-node scripts/add-market-week.js realm.json 2026-12-01
-node scripts/add-market-week.js week.txt 2026-12-01
+node scripts/market-update.js realm.json
+node scripts/market-update.js week.txt --time 2026-12-04T09:30Z
 ```
 
-Add `--prices-only` to refresh the suggested prices without adding a week, or `--daily` to do what the daily job does.
+`--time` is when the data was taken (UTC); without it the script uses the current time. Running it again with the same time replaces that snapshot, and an older time is filed in the right month without touching the suggested prices. It prints every suggested price that changed.
 
 Only `auction.items` is read from the realm data: `low` is the cheapest listing now, `avg` the 7-day average sale price, `sold` the number sold, `qty` the number on sale, `at` the number of auction houses, `order` the best buy order ("wanted at") and `instant` the instant sale price. Nothing else in that file (player names and so on) is stored.
 
-This stores the week in `assets/market-history.js` (the Market page's data; running it again for the same date replaces that week) and, when it is the newest week, refreshes the suggested prices in `assets/market.js` from the 7-day averages. It prints every price that changed so you can check them before committing.
-
-Odd names on the auction page (another language, for example `cibule` for onions) are fixed in the `alias` list at the top of `assets/market-history.js`; names that do not match a site material by name alone go in its `ids` list. Wool is capped at the hides price, because the game uses hides when you are short of wool. Prices a visitor types on the Prices page always override the suggestions, and a tick box there turns them off.
+Odd names on the auction page (another language, for example `cibule` for onions) are fixed in the `alias` list in `data/market/index.json`; names that do not match a site material by name alone go in its `ids` list. Prices a visitor types on the Prices page always override the suggestions, and a tick box there turns them off.

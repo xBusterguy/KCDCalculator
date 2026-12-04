@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Checks that the pages and the offline list agree, so a renamed or forgotten file is caught before it reaches the site.
 //   1. every file the service worker saves for offline use (FILES in sw.js) exists, and so does every
-//      font the stylesheet uses
+//      font the stylesheet uses, and every market data file data/market/index.json names
 //   2. every local script and stylesheet a page loads is in that list
 //   3. changelog.json is valid and newest-first
 // Run: node scripts/check-site.js
@@ -35,6 +35,20 @@ for (const p of pages) {
     const f = path.posix.join("assets", u);
     if (!fs.existsSync(path.join(root, f))) errors.push(`assets/site.css uses "${u}" but ${f} does not exist`);
     else if (!files.includes(f)) errors.push(`assets/site.css uses "${u}" but ${f} is not in the FILES list in sw.js`);
+  }
+}
+// market data (data/market/, written by scripts/market-update.js): every file the index names exists and reads
+{
+  const D = "data/market/", J = f => JSON.parse(read(D + f));
+  let ix = null;
+  try { ix = J("index.json"); } catch (x) { errors.push("data/market/index.json is missing or not valid JSON"); }
+  if (ix) {
+    const need = ["latest.json", "weekly.json"].concat((ix.months || []).map(m => m + ".json"), (ix.years || []).map(y => "daily-" + y + ".json"));
+    for (const f of need) {
+      let o; try { o = J(f); } catch (x) { errors.push(`data/market/${f} is missing or not valid JSON`); continue; }
+      if (!Array.isArray(o.goods) || !Array.isArray(o.snaps) || o.snaps.some(s => !s.t || !Array.isArray(s.v) || s.v.length !== o.goods.length)) errors.push(`data/market/${f}: every snapshot needs a time and one row per good`);
+    }
+    if (!ix.latest || !(ix.weeks || []).length) errors.push("data/market/index.json: needs the newest time and at least one weekly report");
   }
 }
 try {

@@ -1,6 +1,16 @@
 {
   "entries": [
     {
+      "date": "2026-12-04",
+      "title": "Market prices every 6 hours, and the full history",
+      "changes": [
+        "Market prices are now collected every 6 hours, and every update is kept.",
+        "Market reports can be read by day or by week: pick one with the switch in the left column, and pick any earlier day with the date box.",
+        "Each good’s chart now shows every update ever recorded, with the 7-day average and the cheapest listing. Switch between the last 7 days, 30 days or everything.",
+        "The note by the Market title now says how many hours ago the prices were updated."
+      ]
+    },
+    {
       "date": "2026-12-01",
       "title": "Market prices every day",
       "changes": [
