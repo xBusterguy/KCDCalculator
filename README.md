@@ -7,7 +7,7 @@ Calculators for **KCD Roleplay** (Kingdom Come: Deliverance II): work out what t
 
 ### 👉 [Open the site](https://xbusterguy.github.io/KCDCalculator/)
 
-Everything runs in your browser. There is no account and nothing is sent anywhere. Your prices and settings are saved on your own device. The site uses a Medieval ledger look, with a light and a dark mode in the settings menu (top right).
+Everything runs in your browser. There is no account and nothing is sent anywhere. Your prices and settings are saved on your own device. The look is taken from Kuttenberg's silver mint: limewash and ink by day, slate by night, with a light and a dark mode in the settings menu (top right).
 
 ![KCD Tools home page](docs/screenshots/home.png)
 
@@ -107,7 +107,7 @@ prices.html         the Prices page: every material price in one place
 market.html         the Market page: weekly report and every good on the auction houses
 404.html            page not found
 assets/site.css     the look shared by every page: colours, fonts, top bar, left rail, tables (edit styles here)
-assets/fonts/       Inter and KCD Serif (a cut of Lora), hosted here so they work offline; licence in LICENSE.txt
+assets/fonts/       Alegreya Sans and Grenze Gotisch, hosted here so they work offline; licence in LICENSE.txt
 assets/search.js    quick search (Ctrl K) on every page
 assets/site.js      shared behaviour: light/dark, backup and restore, loading feedback, offline copy and updates
 assets/recipes.js   every crafting recipe (edit recipes here only)
