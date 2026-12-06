@@ -99,7 +99,8 @@ function parseWiki(text) {
     const raw = cells[cols.name].replace(/\s+\d+ variants?$/i, "");
     const mk = raw.match(/^(.*?)\s*×\s*(\d+)$/), nm = nk(mk ? mk[1] : raw), y = mk ? +mk[2] : 1;
     let needs = cells[cols.needs], fee = 0;
-    const fm = needs.match(/(?:^|\s)\+\s*(\d+)\s*gr\.?$/i);
+    // the fee is "+ 1 gr." after the materials, or the whole cell ("2 gr.") when a piece needs no materials
+    const fm = needs.match(/(?:^\+?|\s\+)\s*(\d+)\s*gr\.?$/i);
     if (fm) { fee = +fm[1]; needs = needs.slice(0, fm.index).trim(); }
     // internal ids such as "jobtool:miner" are not real pieces, but the wiki still counts them
     if (/^\w+:\w+/.test(nm)) { cur.ids.push({ level: lv, name: nm }); continue; }
@@ -133,7 +134,7 @@ function compare(code, wp) {
   for (const [k, o] of A) if (!B.has(k)) removed.push(o);
   return { added, removed, changed };
 }
-const fmt = r => Object.entries(r).map(([k, q]) => q + " " + ((RAW[k] || RAW2[k] || (INT[k] && INT[k][0]) || k).toLowerCase())).join(", ") || "nothing";
+const fmt = r => Object.entries(r).map(([k, q]) => q + " " + ((RAW[k] || RAW2[k] || (INT[k] && INT[k][0]) || k).toLowerCase())).join(", ") || "no materials";
 const desc = p => `${p.name} (level ${p.level}): ${p.yield > 1 ? "makes " + p.yield + "; " : ""}${fmt(p.r)}${p.fee ? " + " + p.fee + " gr." : ""}`;
 
 (async () => {
