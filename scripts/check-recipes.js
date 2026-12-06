@@ -52,7 +52,7 @@ DATA.split("\n").forEach((line, i) => {
   if (!/^\d+$/.test(lv) || +lv < 1 || +lv > 10) err(`${at}: level must be 1 to 10`);
   if (!/^\d+$/.test(y) || +y < 1) err(`${at}: yield must be a whole number of at least 1`);
   if (!/^\d+$/.test(fee)) err(`${at}: bench fee must be a whole number of 0 or more`);
-  if (!ing) err(`${at}: no ingredients`);
+  if (!ing) { if (!(+fee > 0)) err(`${at}: no ingredients and no bench fee`); }   // a few pieces cost only the fee
   else {
     if (ing.replace(RX, "") !== "") err(`${at}: ingredients "${ing}" are not in the form letter+number or {word}number`);
     for (const m of ing.matchAll(RX)) {
