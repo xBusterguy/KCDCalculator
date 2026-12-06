@@ -2,7 +2,7 @@
 <html lang="en" data-skin="ledger"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark"><meta name="description" content="Weekly KCD Roleplay auction house report: price trends, bargains, goods running low, and a searchable list of every good.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="KCD Tools"><meta property="og:title" content="Market – KCD Tools"><meta property="og:description" content="Weekly KCD Roleplay auction house report: price trends, bargains, goods running low, and a searchable list of every good."><meta property="og:url" content="https://xbusterguy.github.io/KCDCalculator/market.html"><meta property="og:image" content="https://xbusterguy.github.io/KCDCalculator/assets/social.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#d8c59b">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KCD Tools"><meta property="og:title" content="Market – KCD Tools"><meta property="og:description" content="Weekly KCD Roleplay auction house report: price trends, bargains, goods running low, and a searchable list of every good."><meta property="og:url" content="https://xbusterguy.github.io/KCDCalculator/market.html"><meta property="og:image" content="https://xbusterguy.github.io/KCDCalculator/assets/social.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#eceeea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1f262b" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="assets/recipes.js" as="script">
 <title>Market – KCD Tools</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E⚒️%3C/text%3E%3C/svg%3E">
@@ -17,9 +17,9 @@
 .rpick[hidden]{display:none}.rpick{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:var(--mut);padding:8px 8px 0}
 .chartbox{min-height:150px}
 /* price chart (assets/market-chart.js) */
-.chartbox{--c-ma5:#23707f;--c-ma20:#9a6413;--c-vol:#2c6e7d;--c-band:color-mix(in srgb,var(--tx) 8%,transparent)}
-html[data-theme=dark] .chartbox{--c-ma5:#5fb3c7;--c-ma20:#d6993c;--c-vol:#3a7f90;--c-band:color-mix(in srgb,var(--tx) 9%,transparent)}
-@media (prefers-color-scheme:dark){html:not([data-theme=light]) .chartbox{--c-ma5:#5fb3c7;--c-ma20:#d6993c;--c-vol:#3a7f90;--c-band:color-mix(in srgb,var(--tx) 9%,transparent)}}
+.chartbox{--c-ma5:#2f6f62;--c-ma20:#a8362b;--c-vol:#8d989e;--c-band:color-mix(in srgb,var(--tx) 8%,transparent)}
+html[data-theme=dark] .chartbox{--c-ma5:#5fb3a0;--c-ma20:#ef8c7d;--c-vol:#6b777e;--c-band:color-mix(in srgb,var(--tx) 9%,transparent)}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .chartbox{--c-ma5:#5fb3a0;--c-ma20:#ef8c7d;--c-vol:#6b777e;--c-band:color-mix(in srgb,var(--tx) 9%,transparent)}}
 .mc-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 6px}
 .mc-leg{display:flex;flex-wrap:wrap;gap:2px 4px}.mc-li{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 6px;border-radius:6px;font-size:.78rem;color:var(--tx2);min-height:0}.mc-li:hover{background:var(--card2)}
 .mc-li i{display:inline-block;flex:none}.mc-li.off{opacity:.45;text-decoration:line-through}
@@ -31,13 +31,13 @@ html[data-theme=dark] .chartbox{--c-ma5:#5fb3c7;--c-ma20:#d6993c;--c-vol:#3a7f90
 .mc-grid{stroke:var(--ln);stroke-width:1}.mc-ax{fill:var(--mut);font-size:11.5px;font-variant-numeric:tabular-nums}
 .mc-dc{fill:var(--c-band)}.mc-vol{fill:var(--c-vol);opacity:.75}.mc-mm{stroke:var(--mut);stroke-width:1}
 .mc-ma5{fill:none;stroke:var(--c-ma5);stroke-width:2;stroke-linejoin:round}.mc-ma20{fill:none;stroke:var(--c-ma20);stroke-width:2;stroke-linejoin:round}
-.mc-dot{fill:var(--ac)}.mc-cross{stroke:var(--bdi);stroke-width:1;stroke-dasharray:3 3}.mc-hdot{fill:var(--card);stroke:var(--ac);stroke-width:2.5}
+.mc-dot{fill:var(--tx2)}.mc-cross{stroke:var(--bdi);stroke-width:1;stroke-dasharray:3 3}.mc-hdot{fill:var(--card);stroke:var(--ac);stroke-width:2.5}
 .mc-tip{position:absolute;top:28px;z-index:2;display:flex;flex-direction:column;gap:1px;min-width:170px;padding:8px 10px;background:var(--card);border:1px solid var(--bd);border-radius:8px;box-shadow:var(--shadow);font-size:.8rem;color:var(--tx2);pointer-events:none}.mc-tip[hidden]{display:none}.mc-tip b{color:var(--tx)}.mc-tip small{color:var(--mut)}
 .mc-nbg{fill:var(--card2)}.mc-narea{fill:color-mix(in srgb,var(--ac) 14%,transparent)}.mc-nline{fill:none;stroke:var(--ac);stroke-width:1.2;opacity:.8}
 .mc-win{fill:color-mix(in srgb,var(--ac) 12%,transparent);stroke:var(--ac);stroke-width:1.2}.mc-hdl{fill:var(--ac)}
 .mc-note{margin:6px 0 0;font-size:.78rem;color:var(--mut)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:0 0 14px}
-.kpi{margin:0;padding:12px 16px}.kpi .kl{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}.kpi .kv{font-size:1.6rem;line-height:1.2;margin-top:2px}.kpi .kv.sm{font-size:1.25rem}.kpi .kd{font-size:.85rem;color:var(--mut)}
+.kpi{margin:0;padding:12px 16px}.kpi .kl{font-size:.85rem;font-weight:700;color:var(--mut)}.kpi .kv{font-size:1.6rem;line-height:1.2;margin-top:2px}.kpi .kv.sm{font-size:1.25rem}.kpi .kd{font-size:.85rem;color:var(--mut)}
 .up{color:var(--ok)}.dn{color:var(--bad)}.flat{color:var(--mut)}.warn{color:#b9822c}html[data-theme=dark] .warn{color:#d9a44f}
 @media (prefers-color-scheme:dark){html:not([data-theme=light]) .warn{color:#d9a44f}}
 .msec{margin:0 0 14px;scroll-margin-top:12px}.msec>h2{margin:0 0 8px}
@@ -52,7 +52,7 @@ table.mv td,table.mv th,#gt td,#gt th{white-space:nowrap}table.mv td.nm,#gt td.n
 #gt tr.det td{white-space:normal;background:color-mix(in srgb,var(--bd) 18%,var(--card));padding:12px 14px}
 .dw{display:flex;flex-direction:column;gap:14px}.dinfo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 20px;align-items:start}.dinfo .dstats{grid-row:span 3}
 @media (max-width:760px){.dinfo{grid-template-columns:1fr}}
-.dstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}.dstats div{border:1px solid var(--bd);padding:6px 8px;font-size:.95rem}.dstats b{display:block;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.dstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}.dstats div{border:1px solid var(--bd);padding:6px 8px;font-size:.95rem}.dstats b{display:block;font-size:.85rem;font-weight:700;color:var(--mut)}
 .story{margin:0 0 8px;line-height:1.45}
 #mrail .ri.on small{opacity:1}
 .note{margin:6px 0 0}

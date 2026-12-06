@@ -54,7 +54,7 @@
 
   var css = document.createElement("style");
   css.textContent =
-    ".tour-hl{position:fixed;z-index:1000;pointer-events:none;border-radius:10px;box-shadow:0 0 0 9999px rgba(20,12,4,.62),0 0 0 3px var(--ac)}" +
+    ".tour-hl{position:fixed;z-index:1000;pointer-events:none;border-radius:10px;box-shadow:0 0 0 9999px rgba(14,22,27,.62),0 0 0 3px var(--ac)}" +
     ".tour-bk{position:fixed;z-index:1000;background:transparent}" +
     ".tour-card{position:fixed;z-index:1002;width:min(360px,calc(100vw - 24px));box-sizing:border-box;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);font-size:.95rem;line-height:1.5}" +
     ".tour-card h2{margin:0 0 6px;font-size:1.25rem;color:var(--tx)}" +

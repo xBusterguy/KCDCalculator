@@ -2,7 +2,7 @@
 <html lang="en" data-skin="ledger"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark"><meta name="description" content="Build armour and weapon loadouts for KCD Roleplay, see what they cost to craft, and share them as text or a picture.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="KCD Tools"><meta property="og:title" content="Loadout Builder – KCD Tools"><meta property="og:description" content="Build armour and weapon loadouts for KCD Roleplay, see what they cost to craft, and share them as text or a picture."><meta property="og:url" content="https://xbusterguy.github.io/KCDCalculator/loadouts.html"><meta property="og:image" content="https://xbusterguy.github.io/KCDCalculator/assets/social.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#d8c59b">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KCD Tools"><meta property="og:title" content="Loadout Builder – KCD Tools"><meta property="og:description" content="Build armour and weapon loadouts for KCD Roleplay, see what they cost to craft, and share them as text or a picture."><meta property="og:url" content="https://xbusterguy.github.io/KCDCalculator/loadouts.html"><meta property="og:image" content="https://xbusterguy.github.io/KCDCalculator/assets/social.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#eceeea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1f262b" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="assets/recipes.js" as="script">
 <link rel="preload" href="assets/market.js" as="script">
 <title>Loadout Builder – KCD Tools</title>
@@ -18,7 +18,7 @@
 .nm{font-weight:bold;font-size:1.05rem;color:var(--ac);min-width:0;flex:1}
 .sel{width:100%;max-width:260px;text-overflow:ellipsis}
 table{min-width:0}th,td{padding:4px 6px}td:first-child{white-space:nowrap;color:var(--mut);font-size:.85rem}
-tr.grp td{background:transparent;color:var(--ac);font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:12px 6px 4px}
+tr.grp td{background:transparent;color:var(--tx2);font-weight:700;font-size:.9rem;padding:12px 6px 4px}
 tr.tot td{font-weight:bold;border-top:2px solid var(--bd);color:var(--tx)}
 .btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.btns button{font-size:.8rem;padding:3px 8px}
 .top{display:flex;gap:8px;align-items:center}
@@ -50,7 +50,7 @@ tr.tot td{font-weight:bold;border-top:2px solid var(--bd);color:var(--tx)}
 <script src="assets/market.js"></script>
 <script src="assets/pricing.js"></script>
 <script>
-if(typeof DATA==="undefined"){document.body.insertAdjacentHTML("afterbegin",'<p style="margin:16px;padding:12px;border:1px solid #b03a2e;border-radius:8px">Recipe data (assets/recipes.js) failed to load. Upload the whole website folder, including the assets folder, next to this page.</p>');throw new Error("recipes.js missing")}
+if(typeof DATA==="undefined"){document.body.insertAdjacentHTML("afterbegin",'<p style="margin:16px;padding:12px;border:1px solid #a8362b;border-radius:8px">Recipe data (assets/recipes.js) failed to load. Upload the whole website folder, including the assets folder, next to this page.</p>');throw new Error("recipes.js missing")}
 {const e=document.getElementById("ru");if(e)e.textContent=RECIPES_UPDATED}
 const RX=/\{(\w+)\}(\d+)|([A-Za-z])(\d+)/g;
 const SLOTS=[["head_cap","Head – Cap or helmet"],["head_coif","Head – Coif or padded coif"],["head_hood","Head – Hood"],["head_collar","Head – Collar"],["body_plate","Body – Plate"],["body_tunic","Body – Tunic or gambeson"],["body_mail","Body – Chainmail"],["hands_gloves","Hands – Gloves or gauntlets"],["hands_sleeves","Hands – Sleeves"],["legs_hose","Legs – Hose or padded hose"],["legs_cuisses","Legs – Cuisses"],["legs_shoes","Legs – Shoes"],["weapon","Weapon – Main weapon"],["shield","Weapon – Shield"]];

@@ -1,6 +1,16 @@
 {
   "entries": [
     {
+      "date": "2026-12-06",
+      "title": "A new look: the Kuttenberg mint",
+      "changes": [
+        "New colours taken from Kuttenberg's silver mint: limewash and ink by day, slate by night. Green (verdigris) marks profit and the main buttons, red (cinnabar) marks losses and rising prices.",
+        "Page titles use a gothic typeface, Grenze Gotisch, and everything else uses Alegreya Sans, with numbers that line up in columns.",
+        "Groschen totals on a piece's cost breakdown carry a small silver coin mark.",
+        "Small labels are no longer in capitals, and the dark mode was rechecked so every colour is easy to read."
+      ]
+    },
+    {
       "date": "2026-12-04",
       "title": "New market charts",
       "changes": [
