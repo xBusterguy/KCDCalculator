@@ -2,6 +2,17 @@
   "entries": [
     {
       "date": "2026-12-10",
+      "title": "A tidier Market page",
+      "changes": [
+        "The report picker is now at the top of the page: By day or By week, with arrows to step through the days and a list to jump to one. The left column is gone, so the page uses the full width.",
+        "Find a good, at the top: type a name to open that good straight away.",
+        "Clicking a good opens its chart and numbers in a panel at the side (from the bottom on phones), so you keep your place in the list.",
+        "The group and signal filters now sit right above All goods. Goods with no sales are hidden unless you tick the box, and the table heading stays in view as you scroll.",
+        "The summary cards now count the bargains and the goods running low, and take you to their lists. On phones, every good fits on one line."
+      ]
+    },
+    {
+      "date": "2026-12-10",
       "title": "Faster Market page",
       "changes": [
         "Pages no longer reload themselves once after every 6-hourly price update. The new prices are picked up quietly in the background instead.",
