@@ -200,6 +200,10 @@ Every page shares one stylesheet and one script: `assets/site.css` (colours, top
 
 Every page uses the same skeleton: a title bar (`<div class="tbar">`), then `<div class="layout">` holding an optional rail (`class="card rail"`) and the working area (`<div class="mc">`). On a phone the rail becomes a normal card above the content.
 
+### The pictures
+
+The woodcut-style pictures (the Home banner, a scene for each craft and each page, the Home card emblems and the craft icons) are drawn in code by `scripts/make-art.js`, which writes them all to `assets/art.svg`. To change one, edit the script and run `node scripts/make-art.js`. `site.js` puts that file into every page, and a page shows a picture with `<svg class="tart" aria-hidden="true"><use href="#art-smith"></use></svg>` (the names are listed at the top of the script). Lines are drawn in `currentColor` and panels in `var(--paper)`, so the colours come from `--ink` and `--paper` in `site.css` and follow the light and dark themes. The pictures are decoration: keep them `aria-hidden` and keep the words on the page doing the work.
+
 If you add, rename or remove a file the pages load, update the `FILES` list in `sw.js` too. Run `node scripts/check-site.js` to confirm the pages, the offline list and `changelog.json` agree. GitHub runs it automatically.
 
 ## Automatic wiki check

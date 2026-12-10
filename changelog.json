@@ -2,6 +2,15 @@
   "entries": [
     {
       "date": "2026-12-10",
+      "title": "Woodcut pictures",
+      "changes": [
+        "Every page now has a picture in the style of an old woodcut: Kuttenberg's mines, St Barbara's and the mint across the top of Home, a craftsman at work for each craft on Crafting, and a scene for Farming, Loadouts, Prices and Market. They turn silver in dark mode.",
+        "Each craft in the Crafting list has its own icon, and the Home cards have engraved emblems.",
+        "A small stamp marks the piece with the most profit in each level, when there's a clear winner."
+      ]
+    },
+    {
+      "date": "2026-12-10",
       "title": "Market fix and a new link preview",
       "changes": [
         "Fixed goods going missing from the Market page. When the auction house showed a good's name in another player's language (for example Russian for iron ore, or Turkish for logs), the site filed it as a new good. Goods are now matched by their game id, and the earlier prices are put back under the right goods.",

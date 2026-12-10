@@ -10,12 +10,12 @@
 /* colours: limewash (light) and slate (dark); the device setting decides unless you pick one in Settings */
 :root{--sans:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:"Grenze Gotisch","Palatino Linotype",Georgia,serif;
  --bg:#eceeea;--sf:#f4f5f2;--card:#fafbf9;--card2:#e2e6e3;--tx:#1e2327;--tx2:#38424a;--mut:#56606a;--ac:#2f6f62;--ac2:#245a4f;--tint:#d9e8e3;--act:#23574c;--on:#f7faf8;
- --bd:#c3cacd;--bdi:#8a959b;--ln:#d2d8da;--ln2:#e0e4e5;--ok:#2f6f62;--okt:#d9e8e3;--bad:#a8362b;--bar:#9aa5ab;--coin:#8d989e;--shadow:0 8px 24px rgba(20,32,38,.16);
+ --bd:#c3cacd;--bdi:#8a959b;--ln:#d2d8da;--ln2:#e0e4e5;--ok:#2f6f62;--okt:#d9e8e3;--bad:#a8362b;--bar:#9aa5ab;--coin:#8d989e;--ink:#1e2327;--paper:#e2e6e3;--shadow:0 8px 24px rgba(20,32,38,.16);
  color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f262b;--sf:#232b31;--card:#283137;--card2:#313b42;--tx:#e4e8ea;--tx2:#c6cdd1;--mut:#9aa5ab;--ac:#5fb3a0;--ac2:#7cc6b4;--tint:#24403a;--act:#8fd3c2;--on:#0f231f;
- --bd:#46525a;--bdi:#6b777e;--ln:#3a454c;--ln2:#313b42;--ok:#5fb3a0;--okt:#23403a;--bad:#ef8c7d;--bar:#6b777e;--coin:#b8c2c7;--shadow:0 8px 24px rgba(0,0,0,.45);color-scheme:dark}}
+ --bd:#46525a;--bdi:#6b777e;--ln:#3a454c;--ln2:#313b42;--ok:#5fb3a0;--okt:#23403a;--bad:#ef8c7d;--bar:#6b777e;--coin:#b8c2c7;--ink:#c6cdd1;--paper:#283137;--shadow:0 8px 24px rgba(0,0,0,.45);color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#1f262b;--sf:#232b31;--card:#283137;--card2:#313b42;--tx:#e4e8ea;--tx2:#c6cdd1;--mut:#9aa5ab;--ac:#5fb3a0;--ac2:#7cc6b4;--tint:#24403a;--act:#8fd3c2;--on:#0f231f;
- --bd:#46525a;--bdi:#6b777e;--ln:#3a454c;--ln2:#313b42;--ok:#5fb3a0;--okt:#23403a;--bad:#ef8c7d;--bar:#6b777e;--coin:#b8c2c7;--shadow:0 8px 24px rgba(0,0,0,.45);color-scheme:dark}
+ --bd:#46525a;--bdi:#6b777e;--ln:#3a454c;--ln2:#313b42;--ok:#5fb3a0;--okt:#23403a;--bad:#ef8c7d;--bar:#6b777e;--coin:#b8c2c7;--ink:#c6cdd1;--paper:#283137;--shadow:0 8px 24px rgba(0,0,0,.45);color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px);accent-color:var(--ac);-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);font:16px/1.5 var(--sans);font-size-adjust:.5;font-variant-numeric:lining-nums tabular-nums;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:20}
@@ -198,3 +198,16 @@ main:focus{outline:none}
 /* the coin mark: a small struck-silver groschen after money totals */
 .gr::after{content:"";content:""/" groschen";display:inline-block;width:.7em;height:.7em;margin-left:.3em;border-radius:50%;vertical-align:-.03em;background:radial-gradient(circle closest-side,var(--coin) 0 58%,transparent 60% 74%,var(--coin) 76% 97%,transparent 100%)}
 @media (forced-colors:active){.gr::after{border-color:CanvasText}}
+
+/* woodcut pictures: assets/art.svg (drawn by scripts/make-art.js), put into each page by site.js.
+   Lines take --ink and panels --paper, so the same pictures work in light and dark. */
+.artdefs{position:absolute;width:0;height:0;overflow:hidden;color:var(--ink)}
+svg[hidden]{display:none}
+.tart{display:block;flex:none;width:210px;height:140px;color:var(--ink)}
+.tbar.art{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center}
+.tbar.art>*{grid-column:1;justify-self:start}.tbar.art>.tart{grid-column:2;grid-row:1}.tbar.mh.art>.tart{grid-row:1/span 3}
+@media (max-width:760px){.tart{width:120px;height:80px}.tbar.art{column-gap:12px}}
+/* a coin's milled edge, used as a rule between sections */
+.rule{height:8px;border-block:1px solid var(--coin);background:repeating-linear-gradient(90deg,var(--coin) 0 2px,transparent 2px 6px);box-sizing:border-box}
+/* the hallmark stamp: the piece with the most profit in its level */
+.hm{display:inline-block;margin-left:8px;padding:0 7px;border:3px double var(--coin);border-radius:4px;font-size:.78rem;font-weight:700;line-height:1.45;color:var(--tx2);white-space:nowrap;vertical-align:1px}
