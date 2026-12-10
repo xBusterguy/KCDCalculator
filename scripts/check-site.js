@@ -49,7 +49,7 @@ for (const p of pages) {
   let ix = null;
   try { ix = J("index.json"); } catch (x) { errors.push("data/market/index.json is missing or not valid JSON"); }
   if (ix) {
-    const need = ["latest.json", "weekly.json"].concat((ix.months || []).map(m => m + ".json"), (ix.years || []).map(y => "daily-" + y + ".json"));
+    const need = ["latest.json", "weekly.json"].concat(fs.existsSync(path.join(root, D, "recent.json")) ? ["recent.json"] : []).concat((ix.months || []).map(m => m + ".json"), (ix.years || []).map(y => "daily-" + y + ".json"));
     for (const f of need) {
       let o; try { o = J(f); } catch (x) { errors.push(`data/market/${f} is missing or not valid JSON`); continue; }
       if (!Array.isArray(o.goods) || !Array.isArray(o.snaps) || o.snaps.some(s => !s.t || !Array.isArray(s.v) || s.v.length !== o.goods.length)) errors.push(`data/market/${f}: every snapshot needs a time and one row per good`);

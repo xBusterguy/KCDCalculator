@@ -16,6 +16,7 @@
 //   YYYY-MM.json      the archive: every snapshot taken that month (UTC). Never deleted.
 //   latest.json       the newest snapshot
 //   daily-YYYY.json   one snapshot per day of that year: the last one taken that day
+//   recent.json       the same, for the last 60 days only: the Market page opens with this small file
 //   weekly.json       one snapshot per weekly report (the dates are in index.json "weeks"; a new week
 //                     starts on the first snapshot 7 or more days after the previous one)
 //   index.json        what exists (months, years, weeks, first and newest time, how many snapshots)
@@ -172,6 +173,9 @@ const byDay = new Map(); for (const s of all) byDay.set(s.t.slice(0, 10), s);
 const days = [...byDay.values()];
 const years = [...new Set(days.map(s => s.t.slice(0, 4)))];
 for (const y of years) write(`daily-${y}.json`, pack(days.filter(s => s.t.startsWith(y)), LAND));
+// the last 60 days, so the Market page does not have to download a whole year of days to open
+const RECENT = 60, cut = new Date(Date.parse(days[days.length - 1].t.slice(0, 10) + "T00:00:00Z") - RECENT * 864e5).toISOString().slice(0, 10);
+write("recent.json", pack(days.filter(s => s.t.slice(0, 10) > cut), LAND));
 // weekly reports: the dates are kept in index.json; a new one starts 7 days after the previous
 const weeks = (index.weeks || []).filter(d => byDay.has(d));
 if (!weeks.length) weeks.push(days[0].t.slice(0, 10));

@@ -2,6 +2,15 @@
   "entries": [
     {
       "date": "2026-12-10",
+      "title": "Faster Market page",
+      "changes": [
+        "Pages no longer reload themselves once after every 6-hourly price update. The new prices are picked up quietly in the background instead.",
+        "The Market page starts downloading its data straight away, and opens with only the last 60 days. Older days load when you pick one.",
+        "On a slow connection, the Market page shows your last saved prices after 3 seconds instead of waiting, and saves the fresh ones for next time."
+      ]
+    },
+    {
+      "date": "2026-12-10",
       "title": "Woodcut pictures",
       "changes": [
         "Every page now has a picture in the style of an old woodcut: Kuttenberg's mines, St Barbara's and the mint across the top of Home, a craftsman at work for each craft on Crafting, and a scene for Farming, Loadouts, Prices and Market. They turn silver in dark mode.",

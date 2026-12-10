@@ -4,10 +4,14 @@
 // changed it saves the new copies and tells the open page, which reloads itself (or offers a
 // Refresh button if you are in the middle of typing). Nothing here touches localStorage, so saved
 // prices, loadouts, favourites, orders and settings are never cleared by an update.
-const CACHE = "kcd-tools-v19";
+const CACHE = "kcd-tools-v20";
 const FILES = ["./", "index.html", "crafting.html", "farming.html", "loadouts.html", "prices.html", "market.html", "404.html",
   "assets/site.css", "assets/site.js", "assets/recipes.js", "assets/market.js", "assets/pricing.js", "assets/market-trend.js", "assets/market-chart.js", "assets/categories.js", "assets/tour.js", "assets/changelog.js", "assets/search.js", "changelog.json",
   "assets/fonts/alegreya-sans-400.woff", "assets/fonts/alegreya-sans-500.woff", "assets/fonts/alegreya-sans-700.woff", "assets/fonts/grenze-gotisch.woff", "assets/art.svg"];
+// Files the market job rewrites every 6 hours. They are kept for offline use but never count as a site update
+// (that made every page reload itself once after each market update); they are served from the saved copy at
+// once and refreshed in the background, so the next page you open has the new prices.
+const LIVE = ["assets/market.js", "assets/market-trend.js"];
 const fresh = f => new Request(f, { cache: "no-cache" }); // always ask the server, never the browser's own cache
 
 self.addEventListener("install", e => {
@@ -19,11 +23,11 @@ self.addEventListener("activate", e => {
 });
 
 // The small market data files the Market page opens with, so it works offline even if it was never visited.
+// (The daily files for whole years are saved once the page has needed them, like the monthly archive.)
 // The monthly archive files are saved only once a chart has loaded them. Best effort: never blocks the install.
 async function saveMarketData(c) {
   try {
-    const base = new URL("data/market/", self.registration.scope).href, ix = await (await fetch(base + "index.json", { cache: "no-cache" })).json();
-    const files = ["index.json", "latest.json", "weekly.json"].concat((ix.years || []).slice(-2).map(y => "daily-" + y + ".json"));
+    const base = new URL("data/market/", self.registration.scope).href, files = ["index.json", "latest.json", "weekly.json", "recent.json"];
     await Promise.all(files.map(async f => { const res = await fetch(base + f, { cache: "no-cache" }); if (res.ok) await c.put(base + f, res); }));
   } catch (x) {}
 }
@@ -35,7 +39,7 @@ function refreshAll() {
   running = (async () => {
     const c = await caches.open(CACHE);
     let changed = false;
-    const got = await Promise.all(FILES.map(async f => {
+    const got = await Promise.all(FILES.filter(f => !LIVE.includes(f)).map(async f => {
       try {
         const res = await fetch(fresh(f));
         if (!res.ok || res.type !== "basic") return null;
@@ -51,16 +55,29 @@ function refreshAll() {
   return running;
 }
 
+// Ask the network for key and save a good answer (kept alive until saved); also look up the saved copy.
+function netAndSaved(e, key) {
+  const c = caches.open(CACHE), net = fetch(key, { cache: "no-cache" });
+  e.waitUntil(net.then(async res => { if (res.ok && res.type === "basic") await (await c).put(key, res.clone()); }).catch(() => {}));
+  return { net, saved: c.then(cc => cc.match(key)) };
+}
+
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin) return;
-  // market data (data/…) changes every few hours: always ask the network first, and use the saved copy only offline
+  // market data (data/…) changes every few hours: ask the network first; use the saved copy offline, or when the
+  // network has not answered within 3 seconds (a slow phone connection), while the fresh copy is still saved for next time
   if (/\/data\//.test(u.pathname)) {
-    const key = u.origin + u.pathname;
-    e.respondWith(caches.open(CACHE).then(async c => {
-      try { const res = await fetch(key, { cache: "no-cache" }); if (res.ok && res.type === "basic") c.put(key, res.clone()); return res; }
-      catch (x) { return (await c.match(key)) || Response.error(); }
-    }));
+    const key = u.origin + u.pathname, { net, saved } = netAndSaved(e, key);
+    e.respondWith(saved.then(old => !old ? net.catch(() => Response.error())
+      : Promise.race([net.then(res => (res.ok ? res : old)).catch(() => old), new Promise(ok => setTimeout(() => ok(old), 3000))])));
+    return;
+  }
+  // the market job's two script files: the saved copy now, a fresh one saved for the next page
+  const live = LIVE.find(f => u.pathname.endsWith("/" + f));
+  if (live) {
+    const { net, saved } = netAndSaved(e, new URL(live, self.registration.scope).href);
+    e.respondWith(saved.then(old => old || net.catch(() => Response.error())));
     return;
   }
   e.respondWith(caches.open(CACHE).then(async c => {
