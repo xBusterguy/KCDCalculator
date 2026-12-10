@@ -3,7 +3,8 @@
 //   1. every file the service worker saves for offline use (FILES in sw.js) exists, and so does every
 //      font the stylesheet uses, and every market data file data/market/index.json names
 //   2. every local script and stylesheet a page loads is in that list
-//   3. changelog.json is valid and newest-first
+//   3. the link preview picture each page names exists
+//   4. changelog.json is valid and newest-first
 // Run: node scripts/check-site.js
 const fs = require("fs"), path = require("path"), root = path.join(__dirname, "..");
 const read = f => fs.readFileSync(path.join(root, f), "utf8");
@@ -22,6 +23,11 @@ for (const p of pages) {
     if (/^(https?:)?\/\//.test(u)) { errors.push(`${p} loads "${u}" from another site; keep everything local`); continue; }
     if (!fs.existsSync(path.join(root, u))) errors.push(`${p} loads "${u}" but that file does not exist`);
     else if (!files.includes(u)) errors.push(`${p} loads "${u}" but it is not in the FILES list in sw.js`);
+  }
+  // the link preview picture (og:image and twitter:image) must be a file in this repository
+  for (const t of html.matchAll(/<meta (?:property="og:image"|name="twitter:image") content="([^"]+)"/g)) {
+    const f = t[1].replace(/^https:\/\/xbusterguy\.github\.io\/KCDCalculator\//, "");
+    if (/^(https?:)?\/\//.test(f) || !fs.existsSync(path.join(root, f))) errors.push(`${p}: the link preview picture "${t[1]}" is not a file in this repository`);
   }
 }
 // fonts and images the stylesheet points to must exist and be saved for offline use too

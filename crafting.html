@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-skin="ledger"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark"><meta name="description" content="Crafting cost calculator for KCD Roleplay: materials, bench fees, markup and shopping lists.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="KCD Tools"><meta property="og:title" content="Crafting Cost Calculator – KCD Tools"><meta property="og:description" content="Crafting cost calculator for KCD Roleplay: materials, bench fees, markup and shopping lists."><meta property="og:url" content="https://xbusterguy.github.io/KCDCalculator/crafting.html"><meta property="og:image" content="https://xbusterguy.github.io/KCDCalculator/assets/social.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#eceeea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1f262b" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KCD Tools"><meta property="og:title" content="Crafting Cost Calculator – KCD Tools"><meta property="og:description" content="Crafting cost calculator for KCD Roleplay: materials, bench fees, markup and shopping lists."><meta property="og:url" content="https://xbusterguy.github.io/KCDCalculator/crafting.html"><meta property="og:image" content="https://xbusterguy.github.io/KCDCalculator/assets/social-2026-12.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="KCD Tools: what a Rustic chair costs to craft and sells for, and the latest Kuttenberg market prices"><meta name="twitter:image" content="https://xbusterguy.github.io/KCDCalculator/assets/social-2026-12.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#eceeea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1f262b" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="assets/recipes.js" as="script">
 <link rel="preload" href="assets/market.js" as="script">
 <title>Crafting Cost Calculator – KCD Tools</title>
@@ -39,7 +39,7 @@
 #fso{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}#fso label.f{margin:0;padding:0!important}
 }
 .hr1{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.hr1 h2{margin:0 6px 0 0;font-size:1.9rem;color:var(--tx)}
-.hr2{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}.hr2 .sq{margin-left:auto;min-width:200px;flex:0 1 260px}.hr3{margin:8px 0 0}
+.hr2{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}.hr2 .sq{margin-left:auto;min-width:200px;flex:0 1 260px}
 @media (min-width:900px){
  .hr2{align-items:flex-end}.hr2 .f:not(.sq){margin:0}
  .mc{padding-top:0}
@@ -80,7 +80,7 @@ button.star,th .sb{border:0;background:none;border-radius:4px}th .sb:hover,butto
  table.rt tr.lh td,table.rt tr:not(.r) td{display:block;border:0}
 }
 /* compact header, scroll hints, unpriced state, profit emphasis */
-html[data-skin=ledger] .top h1{font-size:1.45rem;margin:0 0 6px;padding-bottom:2px}
+.top h1{font-size:1.45rem;margin:0 0 6px;padding-bottom:2px}
 .top .bar{gap:8px 12px}.top .bar label.f:last-child{flex:none}
 #tabs.sl,.chips.sl{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px);mask-image:linear-gradient(to right,transparent 0,#000 26px)}
 #tabs.sr,.chips.sr{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent)}
@@ -88,7 +88,7 @@ html[data-skin=ledger] .top h1{font-size:1.45rem;margin:0 0 6px;padding-bottom:2
 td.pc{font-weight:600}td.sc b{font-weight:600}.pn{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:4px}.pn:hover{background:none;color:var(--ac)}
 table.np td.tc,table.np td.sc,table.np td.pc{color:var(--mut);font-weight:normal}
 #mq{width:100%;margin:2px 0 6px}label.f[hidden],.chips[hidden]{display:none}
-@media (max-width:700px){html[data-skin=ledger] .top h1{font-size:1.15rem}.top .bar label.f:last-child{padding-bottom:0!important}}
+@media (max-width:700px){.top h1{font-size:1.15rem}.top .bar label.f:last-child{padding-bottom:0!important}}
 #totop{display:none;position:fixed;right:14px;bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:20;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;padding:0;background:var(--ac);color:var(--on);border:0;box-shadow:0 3px 10px rgba(0,0,0,.35);font-size:1.2rem}/* order bar: pinned to the bottom of the screen while you have an order */
 .obar{position:sticky;bottom:16px;z-index:30;display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;margin:14px 0 0;padding:9px 10px 9px 18px;background:var(--card2);border:1px solid var(--bd);border-radius:12px;box-shadow:var(--shadow)}
 .obar[hidden]{display:none}.obar .ot{font-weight:600}.obar span{color:var(--tx2)}.obar b{color:var(--tx);font-weight:600}.obar .op b{color:var(--ok)}.obar .op.neg b{color:var(--bad)}
@@ -159,7 +159,7 @@ if(typeof DATA==="undefined"){document.body.insertAdjacentHTML("afterbegin",'<p 
 const RX=/\{(\w+)\}(\d+)|([A-Za-z])(\d+)/g;let K=0;
 const items=DATA.split("\n").flatMap(l=>{const [c,lv,ns,y,i,f]=l.split("|"),r={};i.replace(RX,(m,w,a,k,b)=>r[w||k]=+(a||b));return ns.split(";").map(n=>({k:K++,c:CR[c],l:+lv,n,y:+y,f:+f,r}))});
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let P={},custom=[],S={tab:"Smithing",cat:"",lv:0,mk:25,sg:true,q:"",hp:false,lim:100,sort:"lv",unp:false},open=new Set(),C={},PR={};
+let P={},custom=[],S={tab:"Smithing",cat:"",lv:0,mk:25,sg:true,q:"",hp:false,lim:100,sort:"lv",unp:false},C={},PR={};
 try{P=JSON.parse(localStorage.getItem("kcd-p")||"{}");custom=JSON.parse(localStorage.getItem("kcd-c")||"[]");const st=JSON.parse(localStorage.getItem("kcd-s")||"{}");if(st.mk!=null)S.mk=st.mk;if(st.tab)S.tab=st.tab;if(st.lv>=0&&st.lv<=10)S.lv=+st.lv||0;S.hp=!!st.hp;S.unp=!!st.unp;if(st.sg!=null)S.sg=!!st.sg;if(st.sort)S.sort=st.sort;if(typeof st.cat=="string")S.cat=st.cat;PR=JSON.parse(localStorage.getItem("kcd-presets")||"{}")}catch(e){}
 // Saved or restored data is untrusted: keep only plain, known values so nothing odd can reach the page.
 if(!P||typeof P!="object"||Array.isArray(P))P={};if(!PR||typeof PR!="object"||Array.isArray(PR))PR={};for(const n in PR)if(!PR[n]||typeof PR[n]!="object")delete PR[n];
@@ -190,18 +190,17 @@ $("lvs").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.lv=+b.dat
 
 // Prices are set on the Prices page; this line says where the numbers come from.
 function mats(){const t=KP.stats();$("pline").innerHTML=`<span class="plh">Prices</span><span><b>${t.yours}</b> of your own · <b>${t.market}</b> from the market (${esc(KP.marketDate())})${KP.sg?"":" — switched off"} · ${t.missing?`<a href="prices.html?show=missing" class="mi"><b>${t.missing}</b> with no price</a>`:"<b>0</b> with no price"}</span><a class="go" href="prices.html">Edit prices →</a>`}
-const ph=()=>{};
-let t,RW=[];const set=(el,v)=>{if(el.textContent!==v)el.textContent=v};
+let RW=[];const set=(el,v)=>{if(el.textContent!==v)el.textContent=v};
 // Update numbers in place instead of rebuilding the whole table
 function patch(){
-  if(open.size||S.hp||noPrices()!==LN){rows();return}
+  if(S.hp||noPrices()!==LN){rows();return}
   if(LN){shop();return}   // nothing priced yet: the table shows dashes, so there is nothing to update
   const m=+S.mk||0;
   for(const o of RW){const it=o.it,cost=(sum(it.r)+it.f)/it.y,sell=Math.ceil(cost*(1+m/100)),ms=[...missing(it.r)],tip=ms.length?"Unpriced: "+ms.join(", "):"";
     set(o.tc,f1(cost));set(o.sc,String(sell));set(o.pc,"+"+f1(sell-cost));set(o.w,ms.length?" ⚠":"");if(o.w.title!==tip)o.w.title=tip}
   const sf=SORTS[S.sort];if(sf&&/cost|profit/.test(S.sort)){RW.sort((a,b)=>sf(a.it,b.it));const fr=document.createDocumentFragment();RW.forEach(o=>fr.appendChild(o.tr));$("rows").insertBefore(fr,$("rows").firstChild)}
   shop();if(DK!=null)detail()}
-const upd=()=>{clearTimeout(t);t=setTimeout(()=>{C={};ph();patch()},150)};
+
 
 // Long lists are drawn LIM pieces at a time so a big craft opens quickly; the rest load as you scroll down.
 const LIM=100,more=()=>{S.lim+=LIM;rows();if(S.q)mats()};

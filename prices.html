@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-skin="ledger"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark"><meta name="description" content="Set the material prices used by every KCD Tools calculator: your own prices, filled in with auction house averages.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="KCD Tools"><meta property="og:title" content="Prices – KCD Tools"><meta property="og:description" content="Set the material prices used by every KCD Tools calculator: your own prices, filled in with auction house averages."><meta property="og:url" content="https://xbusterguy.github.io/KCDCalculator/prices.html"><meta property="og:image" content="https://xbusterguy.github.io/KCDCalculator/assets/social.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#eceeea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1f262b" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KCD Tools"><meta property="og:title" content="Prices – KCD Tools"><meta property="og:description" content="Set the material prices used by every KCD Tools calculator: your own prices, filled in with auction house averages."><meta property="og:url" content="https://xbusterguy.github.io/KCDCalculator/prices.html"><meta property="og:image" content="https://xbusterguy.github.io/KCDCalculator/assets/social-2026-12.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="KCD Tools: what a Rustic chair costs to craft and sells for, and the latest Kuttenberg market prices"><meta name="twitter:image" content="https://xbusterguy.github.io/KCDCalculator/assets/social-2026-12.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#eceeea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1f262b" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="assets/recipes.js" as="script">
 <title>Prices – KCD Tools</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E⚒️%3C/text%3E%3C/svg%3E">
@@ -83,8 +83,8 @@ function rail(){
   $("flt").innerHTML=FILTERS.map(([id,n])=>`<button type="button" class="ri${st.f==id?" on":""}" data-f="${id}" aria-pressed="${st.f==id}"><span>${n}</span><small>${KP.ids.filter(x=>inF(x,id)).length}</small></button>`).join("")}
 function useCell(id){const s=KP.source(id),v=KP.unit(id);return s=="missing"&&!INT[id]?'<span class="tag missing">missing</span>':`<b>${f1(v)}</b><span class="tag ${s.replace(" ","-")}">${s}</span>`}
 function table(){
-  let h="",last="",n=0;
-  sorted.forEach(id=>{if(!vis(id))return;n++;const g=KP.GROUP[id];if(st.g=="all"&&g!=last){last=g;h+=`<tr class="gh"><th colspan="5">${esc((KP.GROUPS.find(x=>x.id==g)||{}).name||"")}</th></tr>`}
+  let h="",last="";
+  sorted.forEach(id=>{if(!vis(id))return;const g=KP.GROUP[id];if(st.g=="all"&&g!=last){last=g;h+=`<tr class="gh"><th colspan="5">${esc((KP.GROUPS.find(x=>x.id==g)||{}).name||"")}</th></tr>`}
     const m=KP.mkt(id),u=KP.USED[id]||0,miss=KP.source(id)=="missing"&&!INT[id]&&(u||KP.FARMED[id]);
     const ph=INT[id]?"≈ "+f1(KP.unit(id)):KP.sug(id)?"≈ "+f1(KP.sug(id)):"";
     h+=`<tr class="r" data-id="${id}"><td class="nm">${esc(KP.name(id))}${KP.FARMED[id]?'<span class="farm" title="Also used as worth per load on Farming">farm</span>':""}</td>

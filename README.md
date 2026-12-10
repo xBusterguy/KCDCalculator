@@ -55,7 +55,7 @@ Everything runs in your browser. There is no account and nothing is sent anywher
 
 - Prices are collected every 6 hours and every snapshot is kept. Reports can be read **by day** (each day compared with the day before, with a date picker for any earlier day) or **by week**, and a note by the title says when the prices were last updated.
 - Each good has a full-history chart in the style of EVE Market Browser: a dot per day for the day's price with its low–high range, 5- and 20-day moving averages, a 5-day Donchian channel and sold-per-day bars. Drag the navigator underneath (or use 7 days, 30 days, 90 days, 1 year, All) to pick the time range, hover or tap a day for its numbers, and click a legend item to hide or show it (`assets/market-chart.js`).
-- A weekly report from the Kuttenberg auction houses: pieces sold and value traded, the biggest risers and fallers, bargains, goods running low, and observations written from the numbers (including how the week's prices changed recipe costs).
+- Reports by day or by week from the Kuttenberg auction houses, with prices collected every 6 hours and a chart of each good's full history: pieces sold and value traded, the biggest risers and fallers, bargains, goods running low, and observations written from the numbers (including how prices changed recipe costs).
 - Every good on the market below it: search, filter by group or by signal, sort, and click a good for its price over the weeks and what is happening to it.
 - A GitHub Action (`.github/workflows/market-sync.yml`) collects the data from the server's public realm data; how it is stored is in [CONTRIBUTING.md](CONTRIBUTING.md#market-data).
 
@@ -104,7 +104,7 @@ crafting.html       crafting cost calculator
 farming.html        farming efficiency
 loadouts.html       loadout builder
 prices.html         the Prices page: every material price in one place
-market.html         the Market page: weekly report and every good on the auction houses
+market.html         the Market page: daily and weekly reports, price charts, and every good on the auction houses
 404.html            page not found
 assets/site.css     the look shared by every page: colours, fonts, top bar, left rail, tables (edit styles here)
 assets/fonts/       Alegreya Sans and Grenze Gotisch, hosted here so they work offline; licence in LICENSE.txt
@@ -112,7 +112,7 @@ assets/search.js    quick search (Ctrl K) on every page
 assets/site.js      shared behaviour: light/dark, backup and restore, loading feedback, offline copy and updates
 assets/recipes.js   every crafting recipe (edit recipes here only)
 assets/market.js   suggested material prices from the auction houses (dated snapshot)
-assets/market-trend.js    weekly averages per material for the trend lines on Crafting and Prices
+assets/market-trend.js    recent weekly averages per material for the trend lines on Crafting and Prices
 assets/market-chart.js    the Market page's price chart
 data/market/        the market archive (one file per month, every 6-hourly snapshot) and the daily and weekly reports
 assets/pricing.js  shared price logic: groups, your price vs market, worked-out parts, trend lines (used by Prices, Crafting, Farming and the price line)
@@ -120,10 +120,11 @@ assets/categories.js   how the crafting page groups pieces into types (Swords, H
 assets/tour.js         the guided tour (one list of steps, edit the text there)
 changelog.json     the list shown by the What's new button (add new entries at the top)
 sw.js               saves the site in the browser for fast repeat visits and offline use
-assets/social.png   picture shown when a link is shared in Discord or chat
+assets/social-*.png the picture shown when a link is shared in Discord or chat (made from docs/social/card.html)
 robots.txt, sitemap.xml   help search engines find the pages
 scripts/            recipe checker, site checker, wiki sync and market-update
 docs/screenshots/   images used in this README
+docs/social/        the page the link preview picture is made from, and how to remake it
 .github/            workflows, issue forms and pull request template
 CONTRIBUTING.md     how to fix a recipe
 LICENSE             MIT licence

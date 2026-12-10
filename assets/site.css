@@ -79,11 +79,6 @@ nav.site .pop .ck{display:flex;align-items:center;gap:8px;font-size:.9rem;color:
 .cldot{position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:var(--ac);border:2px solid var(--sf)}
 nav.site .clpop,nav.site .tourpop{display:none}
 footer.site{max-width:1280px;margin:0 auto;padding:16px 14px 28px;color:var(--mut);font-size:.82rem;border-top:1px solid var(--ln)}
-/* home */
-.hero{padding:10px 0 4px}.hero p{max-width:60ch;color:var(--mut)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.tile{display:block;text-decoration:none;color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:16px;background:var(--card)}
-.tile:hover{border-color:var(--ac);color:var(--tx)}.tile h2{font-size:1.15rem}.tile p{margin:0;color:var(--mut)}
 .sig{margin-top:6px}.sig b{color:var(--tx)}.sig svg{width:1.3em;height:1.3em;vertical-align:-.3em;margin:0 .2em 0 .1em;fill:#5865F2}.sig a{color:var(--ac)}
 @media print{nav.site,footer.site{display:none}}
 
@@ -122,7 +117,6 @@ main:focus{outline:none}
 .chip.on,.tab.on,.chip.on:hover,.tab.on:hover{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}
 .chip small,.tab small{opacity:.75;font-size:.8em}
 .tag{font-size:.75rem;padding:1px 8px;border-radius:999px;background:var(--card2);color:var(--mut);white-space:nowrap}
-.pill{display:inline-block;font-weight:600;font-size:.85rem;padding:1px 8px;border-radius:999px;background:var(--okt);color:var(--ok)}
 /* -/+ quantity stepper: buttons either side of a small number box */
 .stp{display:inline-flex;align-items:center;border:1px solid var(--bd);border-radius:8px;overflow:hidden;background:var(--card)}
 .stp button{border:0;border-radius:0;background:transparent;width:30px;height:30px;padding:0;color:var(--tx2);font-size:1.05rem;line-height:1;min-height:0}

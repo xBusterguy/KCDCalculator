@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-skin="ledger"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark"><meta name="description" content="Compare KCD Roleplay crops by value per harvest, value per hour and time window.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="KCD Tools"><meta property="og:title" content="Farming Efficiency – KCD Tools"><meta property="og:description" content="Compare KCD Roleplay crops by value per harvest, value per hour and time window."><meta property="og:url" content="https://xbusterguy.github.io/KCDCalculator/farming.html"><meta property="og:image" content="https://xbusterguy.github.io/KCDCalculator/assets/social.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#eceeea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1f262b" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KCD Tools"><meta property="og:title" content="Farming Efficiency – KCD Tools"><meta property="og:description" content="Compare KCD Roleplay crops by value per harvest, value per hour and time window."><meta property="og:url" content="https://xbusterguy.github.io/KCDCalculator/farming.html"><meta property="og:image" content="https://xbusterguy.github.io/KCDCalculator/assets/social-2026-12.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="KCD Tools: what a Rustic chair costs to craft and sells for, and the latest Kuttenberg market prices"><meta name="twitter:image" content="https://xbusterguy.github.io/KCDCalculator/assets/social-2026-12.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#eceeea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1f262b" media="(prefers-color-scheme: dark)">
 <link rel="prefetch" href="assets/recipes.js">
 <title>Farming Efficiency – KCD Tools</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E⚒️%3C/text%3E%3C/svg%3E">
@@ -70,6 +70,10 @@ const CROPS=[["Cabbage",5,6,7],["Carrots",4,6,6],["Onions",6,7,7],["Barley",10,5
 const $=i=>document.getElementById(i);
 let S={lv:10,ww:true,st:1,win:24,rd:true,sort:"vph",ref:"best"};
 try{Object.assign(S,JSON.parse(localStorage.getItem("kcd-farm")||"{}"))}catch(e){}
+// saved settings (or a restored backup) are checked before use: numbers stay numbers, choices stay on the list
+{const D={lv:10,ww:true,st:1,win:24,rd:true,sort:"vph",ref:"best"},num=(v,lo,hi,d)=>Number.isFinite(+v)?Math.min(hi,Math.max(lo,+v)):d;
+ S.lv=Math.round(num(S.lv,1,10,D.lv));S.st=num(S.st,1,999,D.st);S.win=num(S.win,1,9999,D.win);S.ww=!!S.ww;S.rd=!!S.rd;
+ if(!["vph","vh","wv","time","name"].includes(S.sort))S.sort=D.sort;if(S.ref!=="best"&&!CROPS.some(c=>c[0]===S.ref))S.ref=D.ref}
 const save=()=>{try{localStorage.setItem("kcd-farm",JSON.stringify(S))}catch(e){}};
 // Worth per load is the shared price of the crop (Prices page): your price, else the market average, else a typical value.
 const cid=n=>KP.CROP[n],worthOf=(n,w0)=>{const id=cid(n);return id&&KP.ov(id)?Math.max(0,parseFloat(KP.P[id])||0):id&&KP.sug(id)?KP.sug(id):w0};

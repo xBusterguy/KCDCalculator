@@ -19,8 +19,14 @@
 //   weekly.json       one snapshot per weekly report (the dates are in index.json "weeks"; a new week
 //                     starts on the first snapshot 7 or more days after the previous one)
 //   index.json        what exists (months, years, weeks, first and newest time, how many snapshots)
-//                     and the name fixes: "alias" (odd names on the auction page) and "ids" (names
-//                     that do not match a site material by name alone)
+//                     and the name fixes: "alias" (odd names on the auction page), "items" (game item ids
+//                     seen since this list was made, and the name each one is kept under) and "ids"
+//                     (names that do not match a site material by name alone)
+//
+// Names: the auction page sometimes shows a good in another player's language ("железная руда" for iron ore).
+// Every good in the realm data also has a fixed game id ("good:ore"), so goods are filed under the English
+// name for their id (ITEM below, then index.json "items"). Names already in the archive in other languages
+// are mapped back by NAMES below, and any archive file that still holds one is rewritten under the English name.
 //   assets/market.js        suggested prices for the calculators: the 7-day averages of the newest snapshot
 //   assets/market-trend.js  the weekly averages per material for the small trend lines (the last 8 weeks
 //                           and the newest snapshot)
@@ -30,6 +36,58 @@ const DIR = path.join(root, "data/market"), MKT = path.join(root, "assets/market
 const COLS = ["low", "avg", "sold", "qty", "at", "order", "instant"], A = 1;
 const ARGS = process.argv.slice(2), FLAGS = new Set(ARGS.filter(a => a.startsWith("--"))), plain = ARGS.filter((a, i) => !a.startsWith("--") && ARGS[i - 1] !== "--time");
 const ti = ARGS.indexOf("--time"), TIME = ti >= 0 ? ARGS[ti + 1] : null;
+// game item id -> the name the good is kept under (from the realm data of 1 Dec 2026, when all names were English)
+const ITEM = {
+  "good:charcoal":"charcoal", "good:cobweb":"cobwebs", "good:logs":"logs", "good:feather":"owl feathers",
+  "good:resin":"pine resin", "good:coal":"coal", "good:copperore":"copper ore", "good:gold":"gold ore",
+  "good:ore":"iron ore", "good:nitre":"saltpetre", "good:silver":"silver ore", "good:sulphur":"sulphur",
+  "good:belladonna":"belladonna", "good:chamomile":"chamomile", "good:elderberry":"elderberry leaves",
+  "good:ginger":"ginger", "good:madder":"madder", "good:mandrake":"mandrake root", "good:nettle":"nettles",
+  "good:sage":"sage", "good:weld":"weld", "good:woad":"woad", "good:carp":"carp", "good:eel":"eel", "good:pike":"pike",
+  "good:roach":"roach", "good:antler":"antlers", "good:boarmeat":"boar meat", "good:tusk":"boar tusks",
+  "good:hare":"hare", "good:hide":"hides", "good:venison":"venison", "good:pelt":"wolf pelts",
+  "good:malt":"barley malt", "good:beeswax":"beeswax", "good:grapes":"grapes", "good:honey":"honey",
+  "good:hops":"hops", "good:plums":"plums", "good:barley":"barley", "good:seedbarley":"barley seed",
+  "81c21fdc-3d62-4d1f-854f-eb364db1bcff":"Beef", "good:cabbage":"cabbage",
+  "8d6964b1-b645-4aa1-adcc-db22646f3722":"Cabbage", "good:seedcabbage":"cabbage seed",
+  "b7ee311c-736b-4f7c-987b-8431ce3b5600":"Carrot", "good:seedcarrot":"carrot seed", "good:carrot":"carrots",
+  "good:seedchamomile":"chamomile seed", "18ff9093-2cc4-4ab3-9f34-7cb0dd7cd30a":"Chicken",
+  "7ae2e77b-bdae-46cb-b6ac-f532cf225748":"Egg", "good:flax":"flax", "good:seedflax":"flax seed", "good:hay":"hay",
+  "good:seedhay":"hay seed", "good:hempfibre":"hemp fibre", "good:seedhemp":"hemp seed",
+  "good:seedhops":"hop cuttings", "good:seedmadder":"madder seed", "51555071-7c55-4da1-9b61-ee3c14fde18b":"Milk",
+  "4a6fa310-067a-404d-9813-bd1761d1c70d":"Onion", "good:seedonion":"onion seed", "good:onion":"onions",
+  "good:seedplums":"plum saplings", "4446bc26-efff-4117-b4f5-19ee9045847d":"Pork", "good:seedsage":"sage seed",
+  "good:seedgrapes":"vine cuttings", "good:seedweld":"weld seed", "good:seedwoad":"woad seed", "good:wool":"wool",
+  "bsmt_acidumChloridum":"Acidum chloridum", "good:boot":"an old boot", "good:fat":"animal fat",
+  "good:bowstring":"bowstrings", "good:relicaxe":"Broken axe", "good:brokenrod":"broken crankshafts",
+  "good:relicdurandal":"Broken Durandal", "good:relicexcalibur":"Broken Excalibur",
+  "good:relicguildsword":"Broken guild longsword", "good:charcoalwater":"charcoal water",
+  "good:memorialcoin":"commemorative coins", "good:relicclaw":"Dragon claw", "good:ergot":"ergot rye",
+  "good:fieldkit":"field kits", "good:finesilver":"fine silver", "good:flyagaric":"fly agaric",
+  "good:foundhorseshoe":"found horseshoes", "good:ghosthorseshoe":"ghostly horseshoes", "good:haft":"hafts",
+  "good:noose":"hanged man's nooses", "good:hemp":"hemp", "good:henbane":"henbane", "good:holynail":"holy nails",
+  "good:poultice":"knitbone poultices", "good:leather":"leather", "good:linen":"linen",
+  "good:linenstrip":"linen strips", "good:lute":"lutes", "good:relicmagdalena":"Magdalena's broken axe",
+  "good:opium":"opium poppy", "good:padding":"padding", "good:pavise":"pavises",
+  "good:medsatchel":"physician's satchels", "good:revivekit":"restorative kits", "good:splint":"splints",
+  "good:steel":"steel", "good:suturekit":"suture kits", "good:toad":"toads", "good:relicstub":"Weapon stub",
+  "good:wolfsbane":"wolfsbane", "good:amber":"amber", "good:oldmandrake":"ancient mandrake",
+  "good:ancientseed":"ancient seeds", "good:yewstave":"ancient yew staves", "good:meteoric":"meteoric iron",
+  "good:heartwood":"oak heartwood", "good:silvernugget":"pure silver nuggets", "good:riverpearl":"river pearls",
+  "good:crystal":"rock crystals", "good:royalantler":"royal antlers", "good:whitepelt":"white wolf pelts"
+};
+// names in other languages found in the archive before goods were filed by id (checked: each one only ever
+// appears in snapshots where the English name is missing, at the same price)
+const NAMES = {
+  "Gerstensamen":"barley seed", "Kiefernharz":"pine resin", "Kohl":"cabbage", "Kohle":"coal",
+  "altın cevheri":"gold ore", "baykuş tüyü":"owl feathers", "bursztyn":"amber", "dziczyzna":"venison",
+  "eau au charbon":"charcoal water", "güherçile":"saltpetre", "herraduras recuperadas":"found horseshoes",
+  "karp":"carp", "keten şerit":"linen strips", "kütük":"logs", "meşe özü":"oak heartwood",
+  "nasiona cebuli":"onion seed", "płoć":"roach", "ruda złota":"gold ore", "saletra":"saltpetre", "saplar":"hafts",
+  "węgiel":"coal", "węgorz":"eel", "yaban domuzu dişi":"boar tusks", "çam reçinesi":"pine resin",
+  "kły dzika":"boar tusks", "виноград":"grapes", "древки":"hafts", "железная руда":"iron ore", "ромашка":"chamomile",
+  "самородки чистого серебра":"pure silver nuggets", "сосновая смола":"pine resin", "хмель":"hops", "шкуры":"hides"
+};
 const die = (msg, code = 1) => { console.error(msg); process.exit(code); };
 const say = (...a) => console.log(...a);
 if (!FLAGS.has("--rebuild") && !plain[0]) die("Usage: node scripts/market-update.js <realm.json | pasted-table.txt> [--time YYYY-MM-DDTHH:MMZ]\n       node scripts/market-update.js --rebuild");
@@ -37,7 +95,10 @@ if (!FLAGS.has("--rebuild") && !plain[0]) die("Usage: node scripts/market-update
 // ---------- reading and writing table files ----------
 const P = f => path.join(DIR, f);
 const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(P(f), "utf8")); } catch (e) { if (e.code === "ENOENT") return d; throw new Error(f + ": " + e.message); } };
-const unpack = o => (o && o.snaps || []).map(s => { const g = {}; o.goods.forEach((n, i) => { if (s.v[i]) g[n] = s.v[i]; }); return { t: s.t, g }; });
+// the English name for a name on the auction page; when two names meet in one snapshot, the busier row is kept
+const canon = n => NAMES[n] || index.alias[n] || n;
+const keep = (g, n, row) => { if (!g[n] || (g[n][2] || 0) < (row[2] || 0)) g[n] = row; };
+const unpack = o => (o && o.snaps || []).map(s => { const g = {}; o.goods.forEach((n, i) => { if (s.v[i]) keep(g, canon(n), s.v[i]); }); return { t: s.t, g }; });
 // one snapshot per line keeps the files easy to read and git's differences small
 function pack(snaps, land) {
   const goods = [];
@@ -49,6 +110,7 @@ function pack(snaps, land) {
 const write = (f, text) => { const p = P(f), old = fs.existsSync(p) ? fs.readFileSync(p, "utf8") : null; if (old !== text) fs.writeFileSync(p, text); return old !== text; };
 fs.mkdirSync(DIR, { recursive: true });
 const index = readJSON("index.json", { v: 1, land: "Kuttenberg", alias: {}, ids: {}, weeks: [] });
+index.alias = index.alias || {}; index.items = index.items || {}; index.ids = index.ids || {};
 const LAND = index.land;
 
 // ---------- a new snapshot ----------
@@ -58,7 +120,7 @@ if (!FLAGS.has("--rebuild")) {
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(t)) die("--time must look like 2026-12-04T12:17Z (UTC, to the minute).");
   const text = fs.readFileSync(plain[0], "utf8"), g = {};
   // the same good can appear under two names (for example a German one): keep the busier row
-  const put = (n0, row) => { const n = index.alias[n0] || n0; if (!g[n] || (g[n][2] || 0) < row[2]) g[n] = row; };
+  const put = (n, row) => keep(g, canon(n), row);
   if (/^\s*\{/.test(text)) {
     let d; try { d = JSON.parse(text); } catch (e) { die("The file starts like JSON but could not be read: " + e.message); }
     const items = d && d.auction && d.auction.items;
@@ -66,7 +128,15 @@ if (!FLAGS.has("--rebuild")) {
     if (d.landName && d.landName !== LAND) die(`This is ${d.landName}, but the site's data is for ${LAND}. Use land=kutnohorsko.`);
     const v = x => (typeof x === "number" && isFinite(x) ? x : null);
     // an instant sale of 0 means "none offered" (the page shows "-")
-    for (const it of items) if (it && typeof it.name === "string" && it.name.trim()) put(it.name.trim(), [v(it.low), v(it.avg), v(it.sold) || 0, v(it.qty) || 0, v(it.at) || 0, v(it.order), v(it.instant) || null]);
+    for (const it of items) {
+      if (!it || typeof it.name !== "string" || !it.name.trim()) continue;
+      const shown = it.name.trim(), id = typeof it.item === "string" ? it.item : "";
+      // file the good under the name for its game id; a new id keeps the name it first appears with
+      let n = id && (ITEM[id] || index.items[id]);
+      if (!n) { n = canon(shown); if (id) { index.items[id] = n; say(`New good on the market: ${n} (${id}).`); } }
+      if (shown !== n && canon(shown) !== n) say(`"${shown}" is ${n} (${id}).`);
+      keep(g, n, [v(it.low), v(it.avg), v(it.sold) || 0, v(it.qty) || 0, v(it.at) || 0, v(it.order), v(it.instant) || null]);
+    }
   } else {
     const num = x => { x = String(x || "").replace(/gr\.?/g, "").replace(/,/g, "").trim(); if (!x || x === "-") return null; const n = parseFloat(x); return isNaN(n) ? null : n; };
     for (const line of text.split(/\r?\n/)) {
@@ -89,7 +159,12 @@ if (!FLAGS.has("--rebuild")) {
 
 // ---------- everything else is rebuilt from the archive ----------
 const months = fs.readdirSync(DIR).filter(f => /^\d{4}-\d{2}\.json$/.test(f)).sort();
-const all = months.flatMap(f => unpack(readJSON(f))).sort((a, b) => a.t.localeCompare(b.t));
+const all = months.flatMap(f => {
+  const o = readJSON(f), snaps = unpack(o);
+  // an archive file that still holds a name in another language is rewritten under the English names
+  if (o.goods.some(n => canon(n) !== n) && write(f, pack(snaps, LAND))) say(`Filed the goods in data/market/${f} under their English names.`);
+  return snaps;
+}).sort((a, b) => a.t.localeCompare(b.t));
 if (!all.length) die("The archive is empty.");
 const newest = all[all.length - 1], isNewest = !added || added === newest.t;
 // the last snapshot of each day
