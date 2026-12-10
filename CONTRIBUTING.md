@@ -259,13 +259,14 @@ Everything is in `data/market/`, as plain JSON. Every table file has the same sh
 |---|---|---|
 | `YYYY-MM.json` | **The archive**: every snapshot taken that month (UTC). Never deleted, never rewritten except to add. | Market page charts, loaded month by month when a chart opens |
 | `latest.json` | The newest snapshot | anything that wants the current prices |
-| `daily-YYYY.json` | One snapshot per day of that year (the last one taken that day) | Market page, "By day" reports (the last two years are loaded) |
+| `daily-YYYY.json` | One snapshot per day of that year (the last one taken that day) | Market page, only when you pick a day older than `recent.json` holds |
+| `recent.json` | The same daily snapshots for the last 60 days | Market page: what it opens with |
 | `weekly.json` | One snapshot per weekly report (a new week starts 7 days after the previous one) | Market page, "By week" reports |
 | `index.json` | What exists, the newest time, the weekly report dates, and the name fixes `alias`, `items` and `ids` | Market page, `market-update.js` |
 
 Two small files outside it are rebuilt on every run too: `assets/market.js` (the suggested prices the calculators use: the newest 7-day averages, with wool capped at the hides price) and `assets/market-trend.js` (the weekly averages per material for the trend lines on Crafting and Prices). Every file except the archive can be rebuilt from the archive with `node scripts/market-update.js --rebuild`.
 
-A month of 6-hourly snapshots is about 350 KB (about 50 KB as downloaded, since GitHub Pages compresses it), so the archive grows by roughly 4 MB a year in the repository. The pages never load all of it: the Market page reads the index, the weekly reports and the last two years of daily reports when it opens, and a chart loads the month files only when you open it. The offline copy keeps the data files you have viewed, and always fetches fresh ones when online.
+A month of 6-hourly snapshots is about 350 KB (about 50 KB as downloaded, since GitHub Pages compresses it), so the archive grows by roughly 4 MB a year in the repository. The pages never load all of it: the Market page reads the index, the weekly reports and the last 60 days (`recent.json`) when it opens, a year of daily reports only when you pick an older day, and a chart loads the month files only when you open it. The offline copy keeps the data files you have viewed, and always fetches fresh ones when online.
 
 ### Adding a snapshot by hand
 

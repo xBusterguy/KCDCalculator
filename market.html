@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+// start downloading the market data straight away, alongside the page's scripts, instead of after them
+window.MKTDATA=(function(){var B="data/market/",get=function(f){return fetch(B+f,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(f);return r.json()})},o={get:get,files:{}};
+["index.json","weekly.json","recent.json"].forEach(function(f){o.files[f]=get(f);o.files[f].catch(function(){})});return o})();
+</script>
 <meta name="color-scheme" content="light dark"><meta name="description" content="KCD Roleplay auction house prices, updated every 6 hours: daily and weekly reports, price charts, bargains, goods running low, and every good.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KCD Tools"><meta property="og:title" content="Market – KCD Tools"><meta property="og:description" content="KCD Roleplay auction house prices, updated every 6 hours: daily and weekly reports, price charts, bargains, goods running low, and every good."><meta property="og:url" content="https://xbusterguy.github.io/KCDCalculator/market.html"><meta property="og:image" content="https://xbusterguy.github.io/KCDCalculator/assets/social-2026-12.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="KCD Tools: what a Rustic chair costs to craft and sells for, and the latest Kuttenberg market prices"><meta name="twitter:image" content="https://xbusterguy.github.io/KCDCalculator/assets/social-2026-12.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#eceeea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1f262b" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="assets/recipes.js" as="script">
@@ -116,10 +121,15 @@ const list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-
 // a row is [cheapest, average, sold, on sale, houses, wanted at, instant sale]; sold and average cover the 7 days before the snapshot
 const C=0,A=1,SO=2,OS=3,HO=4,WA=5,IN=6;
 // ---- data: data/market/ (written by scripts/market-update.js) ----
-const BASE="data/market/",get=f=>fetch(BASE+f,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(f);return r.json()});
+// files started in <head> are picked up here; anything else is fetched now
+const get=f=>window.MKTDATA.files[f]||window.MKTDATA.get(f);
 const un=o=>(o&&o.snaps||[]).map(s=>{const g={};o.goods.forEach((n,i)=>{if(s.v[i])g[n]=s.v[i]});return{t:s.t,date:s.t.slice(0,10),g}});
-let IX,WK,DY;
-try{IX=await get("index.json");const ys=(IX.years||[]).slice(-2),r=await Promise.all([get("weekly.json"),...ys.map(y=>get("daily-"+y+".json"))]);WK=un(r[0]);DY=r.slice(1).flatMap(un)}
+// the page opens with the last 60 days (recent.json); whole years of days are fetched only when you pick an older day
+let IX,WK,DY,DFULL=false;
+const dailyYears=async()=>(await Promise.all((IX.years||[]).map(y=>get("daily-"+y+".json")))).flatMap(un);
+try{const r=await Promise.all([get("index.json"),get("weekly.json"),get("recent.json").catch(()=>null)]);IX=r[0];WK=un(r[1]);
+ if(r[2]&&r[2].snaps&&r[2].snaps.length)DY=un(r[2]);else{DY=await dailyYears();DFULL=true}
+ if(!DY.length||DY[0].date<=String(IX.first||"").slice(0,10))DFULL=true}
 catch(e){$("sub").textContent="The market data could not be loaded. Check your connection, then reload the page.";return}
 if(!DY.length&&!WK.length){$("sub").textContent="No market data yet.";return}
 // reports: one per day (the last update of each day) or one per week
@@ -226,7 +236,7 @@ function rail(){const F=G.map(x=>({x,f:info(x)})).filter(o=>o.f),today=ymd(new D
   const show=day()?W.map((w,i)=>({w,i})).slice(-14):W.map((w,i)=>({w,i}));if(day()&&!show.some(o=>o.i==st.w))show.unshift({w:W[st.w],i:st.w});
   $("weeks").innerHTML=show.reverse().map(o=>{const lab=day()?(o.w.date==today?"Today":dshort(o.w.date)):"Week to "+dshort(o.w.date),sm=day()?(isLast(o.i)?"latest · "+hm(o.w.t):hm(o.w.t)):isLast(o.i)?"latest":"";
     return`<button type="button" class="ri${o.i==st.w?" on":""}" data-w="${o.i}" aria-pressed="${o.i==st.w}"><span>${esc(lab)}</span>${sm?"<small>"+esc(sm)+"</small>":""}</button>`}).join("");
-  const pk=$("dpick");pk.hidden=!day()||DY.length<=14;if(!pk.hidden){const inp=pk.querySelector("input");inp.min=DY[0].date;inp.max=DY[DY.length-1].date;inp.value=W[st.w].date}
+  const pk=$("dpick");pk.hidden=!day()||(DFULL&&DY.length<=14);if(!pk.hidden){const inp=pk.querySelector("input");inp.min=DFULL?DY[0].date:String(IX.first).slice(0,10);inp.max=DY[DY.length-1].date;inp.value=W[st.w].date}
   $("grp").innerHTML=[{id:"all",name:"All goods"}].concat(GROUPS).map(g=>`<button type="button" class="ri${st.g==g.id?" on":""}" data-g="${g.id}" aria-pressed="${st.g==g.id}"><span>${esc(g.name)}</span><small>${F.filter(o=>g.id=="all"||o.x.grp==g.id).length}</small></button>`).join("");
   $("sig").innerHTML=SIGS.map(([id,n,t])=>`<button type="button" class="ri${st.s==id?" on":""}" data-s="${id}" aria-pressed="${st.s==id}"><span>${n}</span><small>${F.filter(o=>t(o.f)).length}</small></button>`).join("")}
 function explore(){const t=st.s&&SIGS.find(s=>s[0]==st.s)[2];
@@ -242,7 +252,10 @@ function detail(o){const f=o.f,r=f.r,id=o.x.id,u=id?KP.USED[id]||0:0;
 const redraw=()=>{rail();report();explore()};
 $("rmode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b||b.disabled||st.m==b.dataset.m)return;st.m=b.dataset.m;W=day()?DY:WK;st.w=W.length-1;redraw()};
 $("weeks").onclick=e=>{const b=e.target.closest("[data-w]");if(!b)return;st.w=+b.dataset.w;redraw()};
-$("dpick").querySelector("input").onchange=e=>{const v=e.target.value;if(!v)return;let k=-1;DY.forEach((x,i)=>{if(x.date<=v)k=i});if(k<0)k=0;st.w=k;redraw()};
+$("dpick").querySelector("input").onchange=async e=>{const v=e.target.value;if(!v)return;
+  // an older day than the page opened with: fetch the whole years once, keeping the day you were on
+  if(!DFULL&&v<DY[0].date){const at=W[st.w]&&W[st.w].date;try{const all=await dailyYears();if(all.length){DY=all;DFULL=true;if(day()){W=DY;st.w=Math.max(0,DY.findIndex(x=>x.date===at))}}}catch(x){window.kcdToast&&window.kcdToast("Older days could not be loaded. Check your connection.");return}}
+  let k=-1;DY.forEach((x,i)=>{if(x.date<=v)k=i});if(k<0)k=0;st.w=k;redraw()};
 const toEx=()=>{const s=$("explore");if(s.getBoundingClientRect().top>innerHeight*.6||s.getBoundingClientRect().top<-20)s.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
 $("grp").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;st.g=b.dataset.g;rail();explore();toEx()};
 $("sig").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;st.s=st.s==b.dataset.s?"":b.dataset.s;rail();explore();toEx()};
