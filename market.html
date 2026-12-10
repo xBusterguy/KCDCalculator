@@ -18,8 +18,33 @@ window.MKTDATA=(function(){var B="data/market/",get=function(f){return fetch(B+f
 <style>
 .mh .tt{display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap}.mh .s{margin:0}
 .fresh{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:500;padding:2px 10px;border-radius:999px;background:var(--okt);color:var(--ok)}.fresh::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.fresh.old{background:var(--tint);color:var(--act)}
-.crng{display:flex;gap:6px;flex-wrap:wrap;padding:0 8px 8px}.crng .chip{min-height:32px}.crng .chip[disabled]{opacity:.45;cursor:default}
-.rpick[hidden]{display:none}.rpick{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:var(--mut);padding:8px 8px 0}
+/* the report picker and Find a good, in the title bar */
+.tbar.mh{flex-wrap:wrap}.tbar.mh .tt{flex:1 1 0;min-width:200px}
+.rbox{margin-left:auto;display:flex;flex-direction:column;gap:10px;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--card);min-width:0}
+.rrow{display:flex;flex-wrap:nowrap;align-items:center;gap:8px 10px}.rl{font-size:.9rem;font-weight:700;color:var(--tx2)}
+.crng{display:flex;gap:6px}.crng .chip{min-height:36px}.crng .chip[disabled]{opacity:.45;cursor:default}
+.rstep{display:flex;align-items:center;gap:4px;margin-left:auto}.rstep button{width:36px;height:36px;padding:0;font-size:1.2rem;line-height:1}.rstep button[disabled]{opacity:.4;cursor:default}.rstep select{height:36px;max-width:230px}
+.rpick[hidden]{display:none}.rpick{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--mut)}
+.rfind{margin:0}.rfind input{min-width:320px}
+@media (max-width:760px){.rrow{flex-wrap:wrap}.rbox{margin-left:0;flex:1 1 100%;padding:10px 12px}.rstep{margin-left:0;flex:1 1 100%}.rstep select{flex:1;max-width:none}.rstep button{width:44px;height:40px}.rstep select{height:40px}.rfind input{min-width:0;width:100%}}
+/* All goods: the group and signal filters sit with the table */
+.xf{display:flex;align-items:center;gap:6px 8px;margin:0 0 8px}.xl{flex:none;min-width:62px;font-size:.9rem;font-weight:700;color:var(--tx2)}
+.xchips{display:flex;flex-wrap:wrap;gap:6px}.xchips .chip small{margin-left:5px;opacity:.75;font-size:.8em}
+.xz{display:flex;align-items:center;gap:8px;min-height:40px;align-self:flex-end;font-size:.95rem;color:var(--tx2);cursor:pointer}.xz input{width:18px;height:18px;margin:0}
+@media (max-width:640px){.xf{display:block}.xl{display:block;margin:0 0 4px}.xchips{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:0 14px 2px}}
+/* the table heading stays in view while you scroll the list */
+@media (min-width:900px){.gwrap{overflow:visible}#gt thead th{position:sticky;top:0;z-index:2;background:var(--card);box-shadow:0 1px 0 var(--ln)}}
+/* one good: a panel on the right on wide screens, a sheet from the bottom on phones (as on Crafting) */
+.det{position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(420px,100vw);box-sizing:border-box;overflow-y:auto;background:var(--sf);border-left:1px solid var(--ln);box-shadow:var(--shadow);padding:20px 22px 24px;display:flex;flex-direction:column;gap:14px}
+.det[hidden],#gpbd[hidden]{display:none}
+.det .dh{display:flex;align-items:flex-start;gap:10px}.det .dh>div{flex:1;min-width:0}.det h2{font-family:var(--serif);font-size-adjust:none;font-weight:500;font-size:2.2rem;line-height:1.05;letter-spacing:.01em;margin:0}.det h2:focus{outline:none}.det .dh p{margin:2px 0 0}
+.det .dx{width:36px;height:36px;padding:0;font-size:1.3rem;line-height:1;flex:none}
+#gpb{display:flex;flex-direction:column;gap:14px;min-width:0}.det>*{min-width:0}#gpb .dstats{margin:0}#gpb .dstats div{min-width:0;overflow-wrap:anywhere}
+@media (min-width:1280px){body.detopen .layout,body.detopen .tbar{margin-right:420px}}
+@media (max-width:700px){.det{top:auto;left:0;width:auto;max-height:88vh;border-left:0;border-top:1px solid var(--bd);border-radius:16px 16px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+ .det::before{content:"";align-self:center;width:40px;height:4px;border-radius:2px;background:var(--bd);flex:none}
+ #gpbd:not([hidden]){display:block;position:fixed;inset:0;z-index:79;background:rgba(12,18,22,.5)}}
+a.kpi{display:block;color:inherit;text-decoration:none}a.kpi:hover{border-color:var(--ac)}.kpi .go{color:var(--ac);font-weight:700;white-space:nowrap}
 .chartbox{min-height:150px}
 /* price chart (assets/market-chart.js) */
 .chartbox{--c-ma5:#2f6f62;--c-ma20:#a8362b;--c-vol:#8d989e;--c-band:color-mix(in srgb,var(--tx) 8%,transparent)}
@@ -54,38 +79,26 @@ table.mv td,table.mv th,#gt td,#gt th{white-space:nowrap}table.mv td.nm,#gt td.n
 .xtools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:0 0 10px}.xtools .f{margin:0}
 #gt tr.r{cursor:pointer}#gt tr.r:hover td{background:color-mix(in srgb,var(--ac) 8%,transparent)}#gt tr.r.open td{background:color-mix(in srgb,var(--ac) 12%,transparent)}
 #gt td.sig{font-size:.85rem}#gt .nmb{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:24px}
-#gt tr.det td{white-space:normal;background:color-mix(in srgb,var(--bd) 18%,var(--card));padding:12px 14px}
-.dw{display:flex;flex-direction:column;gap:14px}.dinfo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 20px;align-items:start}.dinfo .dstats{grid-row:span 3}
-@media (max-width:760px){.dinfo{grid-template-columns:1fr}}
-.dstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}.dstats div{border:1px solid var(--bd);padding:6px 8px;font-size:.95rem}.dstats b{display:block;font-size:.85rem;font-weight:700;color:var(--mut)}
+.dstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}.dstats div{border:1px solid var(--bd);padding:6px 8px;font-size:.95rem}.dstats b{display:block;font-size:.85rem;font-weight:700;color:var(--mut)}
 .story{margin:0 0 8px;line-height:1.45}
-#mrail .ri.on small{opacity:1}
 .note{margin:6px 0 0}
-@media (max-width:899px){#mrail{padding:8px 10px}#mrail .crh{padding:0 2px 4px}#mrail .rlist{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:4px}#mrail .rlist+.crh{margin-top:6px}#mrail .ri{width:auto;flex:none;min-height:40px;border-color:var(--bd)}#mrail .ri small{margin-left:6px}.dw{grid-template-columns:1fr}}
 @media (max-width:640px){
  #gt thead{display:none}#gt,#gt tbody,#gt tr{display:block}
- #gt tr.r{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 2px;border-bottom:1px solid var(--bd)}
- #gt tr.r td{border:0;padding:0;text-align:left}#gt tr.r td.nm{grid-column:1}#gt tr.r td.sp{grid-column:2;grid-row:1}
- #gt tr.r td.av{grid-column:1;font-size:1.05rem}#gt tr.r td.ch{grid-column:2;text-align:right}
- #gt tr.r td.ce,#gt tr.r td.so,#gt tr.r td.st{display:inline;color:var(--mut);font-size:.82rem}
- #gt tr.r td.ce::before{content:"Cheapest "}#gt tr.r td.so::before{content:"Sold "}#gt tr.r td.st::before{content:"Stock "}
- #gt tr.r td.av::before{content:"Average "}#gt tr.r td.sig{grid-column:1/-1}
- #gt tr.det{display:block}#gt tr.det td{display:block}
+ #gt tr.r{display:grid;grid-template-columns:minmax(0,1fr) 66px 46px 64px;align-items:center;gap:8px;min-height:46px;padding:0 2px;border-bottom:1px solid var(--bd)}
+ #gt tr.r td{border:0;padding:0}#gt tr.r td.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gt tr.r td.nm .nmb{min-height:44px;width:100%;text-align:left;overflow:hidden;text-overflow:ellipsis}
+ #gt tr.r td.sp svg{width:66px;height:auto}#gt tr.r td.av,#gt tr.r td.ch{text-align:right}
+ #gt tr.r td.ce,#gt tr.r td.so,#gt tr.r td.st,#gt tr.r td.sig{display:none}
  table.mv th:nth-child(n+2):nth-last-child(n+4),table.mv td:nth-child(n+2):nth-last-child(n+4){display:none}
- .dstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{padding:10px 12px}.kpi .kv{font-size:1.35rem}
 }
 </style>
 </head><body><a class="skip" href="#main">Skip to content</a><nav class="site"><a class="brand" href="index.html" aria-label="KCD Tools home"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l9-9"/><path d="M11 6l3-3 7 7-3 3z"/></svg></span><span class="bt">KCD Tools</span></a><span class="nl"><a href="crafting.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l9-9"/><path d="M11 6l3-3 7 7-3 3z"/></svg><span>Crafting</span></a><a href="farming.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 15c0-3-2.5-6-7-6 0 3.5 2.5 6 7 6z"/></svg><span>Farming</span></a><a href="loadouts.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8.3-7 10-4-1.7-7-5-7-10V6z"/></svg><span>Loadouts</span></a><a href="prices.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Prices</span></a><a href="market.html" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Market</span></a></span><button type="button" class="srch" aria-haspopup="dialog" aria-label="Search pieces, materials and pages" title="Search (Ctrl K)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sl">Search pieces, materials…</span><kbd>Ctrl K</kbd></button><button type="button" class="clbtn" aria-haspopup="dialog" aria-expanded="false" title="What's new"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 11h7M9 15h7M9 7h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="tl">What’s new</span></button><button type="button" class="tourbtn" title="Take a guided tour of the site" aria-label="Take the guided tour"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.1" fill="currentColor"/></svg><span class="tl">Tour</span></button><details class="menu" id="menu"><summary aria-label="Settings: light or dark mode, backup" title="Light/dark mode and backup"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="mlabel">Settings</span></summary><div class="pop"><button id="theme" type="button" aria-label="Switch light or dark mode">Switch to dark</button><hr><button id="bk" type="button">Back up my data</button><button id="rsb" type="button">Restore from backup</button><input id="rs" aria-label="Choose a backup file" type="file" accept=".json,application/json" hidden><p class="s" id="bkmsg">Saves your prices, orders, favourites, loadouts and settings to a file.</p><hr><label class="ck"><input type="checkbox" id="dens"> Roomier tables</label><hr><a href="https://github.com/xBusterguy/KCDCalculator" target="_blank" rel="noopener noreferrer">Code and issues on GitHub ↗</a></div></details></nav>
-<main id="main" tabindex="-1"><div class="tbar mh art"><svg class="tart" aria-hidden="true" focusable="false"><use href="#art-stall"></use></svg><div class="tt"><h1>Market</h1><p class="s" id="sub"></p><span class="fresh" id="fresh" hidden></span></div></div>
-<div class="layout">
-<nav class="card rail" id="mrail" aria-label="Market">
-<div class="crh">On this page</div>
-<div class="rlist"><a class="ri" href="#summary"><span>Summary</span></a><a class="ri" href="#moves"><span>Biggest moves</span></a><a class="ri" href="#quick"><span>Bargains &amp; running low</span></a><a class="ri" href="#explore"><span>All goods</span></a></div>
-<div class="crh">Reports</div><div class="crng" id="rmode" role="group" aria-label="Show a report for each"></div><div class="rlist" id="weeks"></div><label class="rpick" id="dpick" hidden>Another day<input type="date"></label>
-<div class="crh">All goods: groups</div><div class="rlist" id="grp"></div>
-<div class="crh">All goods: signals</div><div class="rlist" id="sig"></div>
-</nav>
-<div class="mc">
+<main id="main" tabindex="-1"><div class="tbar mh art"><svg class="tart" aria-hidden="true" focusable="false"><use href="#art-stall"></use></svg><div class="tt"><h1>Market</h1><p class="s" id="sub"></p><span class="fresh" id="fresh" hidden></span></div>
+<div class="rbox" id="rbox"><div class="rrow"><span class="rl">Report</span><div class="crng" id="rmode" role="group" aria-label="Show a report for each"></div>
+<div class="rstep"><button type="button" id="rprev" aria-label="Earlier report">‹</button><select id="rsel" aria-label="Which report"></select><button type="button" id="rnext" aria-label="Later report">›</button></div></div>
+<label class="rpick" id="dpick" hidden>Another day<input type="date"></label>
+<label class="f rfind">Find a good<input id="fq" type="search" list="fql" placeholder="iron ore, hides, saltpetre" autocomplete="off"><datalist id="fql"></datalist></label></div></div>
+<div class="layout norail"><div class="mc">
 <section class="msec" id="summary" aria-labelledby="h-sum"><h2 id="h-sum" class="vh">Summary</h2>
 <div class="kpis" id="kpis"></div>
 <div class="card"><h2 style="margin-top:0" id="h-ob">What we see this week</h2><ol class="obs" id="obs"></ol></div>
@@ -99,13 +112,18 @@ table.mv td,table.mv th,#gt td,#gt th{white-space:nowrap}table.mv td.nm,#gt td.n
 <section class="msec" id="explore" aria-labelledby="h-ex"><h2 id="h-ex">All goods</h2>
 <div class="xtools"><label class="f">Find a good<input id="xq" type="search" placeholder="e.g. hides" autocomplete="off"></label>
 <label class="f">Sort by<select id="xs"><option value="name">Name</option><option value="chg">Biggest change</option><option value="sold">Most sold</option><option value="avg">Highest price</option><option value="stock">Least stock</option></select></label>
+<label class="xz"><input type="checkbox" id="xz"><span id="xzl">Show goods with no sales</span></label>
 <p class="s" id="xn" aria-live="polite" style="margin:0 0 6px"></p></div>
-<div class="card wrap"><table id="gt"><thead><tr><th>Good</th><th>Trend</th><th class="n">Average</th><th class="n" id="chh">vs last week</th><th class="n">Cheapest</th><th class="n">Sold</th><th class="n">Stock</th><th>Signal</th></tr></thead><tbody id="gb"></tbody></table></div>
-<p class="s note">Average = 7-day average sale price, in groschen. Stock = how many weeks the goods on sale would last at the week’s selling rate. Click a good for its full story. Suggestions are rules of thumb from these numbers, not predictions.</p>
+<div class="xf"><span class="xl" id="xgl">Groups</span><div class="xchips" id="grp" role="group" aria-labelledby="xgl"></div></div>
+<div class="xf"><span class="xl" id="xsl">Signals</span><div class="xchips" id="sig" role="group" aria-labelledby="xsl"></div></div>
+<div class="card wrap gwrap"><table id="gt"><thead><tr><th>Good</th><th>Trend</th><th class="n">Average</th><th class="n" id="chh">vs last week</th><th class="n">Cheapest</th><th class="n">Sold</th><th class="n">Stock</th><th>Signal</th></tr></thead><tbody id="gb"></tbody></table></div>
+<p class="s note">Average = 7-day average sale price, in groschen. Stock = how many weeks the goods on sale would last at the week’s selling rate. Click a good to open its price chart and full story. Suggestions are rules of thumb from these numbers, not predictions.</p>
 </section>
 </div></div>
 </main>
 <footer class="site">Unofficial fan tool. Recipes and crops from <a href="https://wiki.kcdroleplay.com/recipes/">wiki.kcdroleplay.com</a>. Prices and settings are saved in your browser only.<span class="credit"> Pictures drawn for this site in the style of old woodcuts.</span><div class="sig">Made by <b>Busterguy</b> · Found a bug or have an issue? Contact me on <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord.</div><div class="sig">Open source: <a href="https://github.com/xBusterguy/KCDCalculator" target="_blank" rel="noopener noreferrer">view the repo</a> or <a href="https://github.com/xBusterguy/KCDCalculator/issues/new/choose" target="_blank" rel="noopener noreferrer">report an issue</a> on GitHub.</div></footer>
+<div id="gpbd" hidden></div>
+<aside class="det" id="gp" aria-labelledby="gpt" hidden><div class="dh"><div><h2 id="gpt" tabindex="-1"></h2><p class="s" id="gpm"></p></div><button type="button" class="dx" id="gpx" aria-label="Close">×</button></div><div id="gpb"></div></aside>
 <script src="assets/recipes.js"></script><script src="assets/market.js"></script><script src="assets/pricing.js"></script><script src="assets/market-chart.js"></script>
 <script>
 (async function(){
@@ -133,7 +151,7 @@ try{const r=await Promise.all([get("index.json"),get("weekly.json"),get("recent.
 catch(e){$("sub").textContent="The market data could not be loaded. Check your connection, then reload the page.";return}
 if(!DY.length&&!WK.length){$("sub").textContent="No market data yet.";return}
 // reports: one per day (the last update of each day) or one per week
-const st={m:DY.length?"day":"week",w:0,g:"all",s:"",q:"",sort:"name",open:null};
+const st={m:DY.length?"day":"week",w:0,g:"all",s:"",q:"",sort:"name",open:null,z:false};
 let W=st.m=="day"?DY:WK;st.w=W.length-1;
 const day=()=>st.m=="day",isLast=i=>i==W.length-1;
 // the earliest report within n days before report i (by day) or n reports back (by week), so "day after day" only uses recent days
@@ -172,7 +190,7 @@ function spark(x,w,h){const k0=Math.max(0,st.w-11),v=W.slice(k0,st.w+1).map((_,k
 // ---- the full history of one good: every snapshot in the archive, loaded month by month when a chart opens ----
 const MON={},month=m=>MON[m]||(MON[m]=get(m+".json").then(un).catch(()=>{delete MON[m];return[]}));
 async function series(n){const ms=await Promise.all((IX.months||[]).map(month));return ms.flat().filter(s=>s.g[n]).map(s=>({t:Date.parse(s.t),a:s.g[n][A],c:s.g[n][C],s:s.g[n][SO]})).sort((p,q)=>p.t-q.t)}
-async function fillChart(){const box=$("gb").querySelector(".chartbox");if(!box||box.dataset.done)return;const x=G.find(g=>g.n==box.dataset.n);if(!x)return;
+async function fillChart(){const box=$("gpb").querySelector(".chartbox");if(!box||box.dataset.done)return;const x=G.find(g=>g.n==box.dataset.n);if(!x)return;
   const all=await series(x.n);if(box.isConnected&&!box.dataset.done){box.dataset.done="1";KCDChart.draw(box,{label:x.label,points:all})}}
 // the story of one good, in words
 function story(x,f){const s=[],v=W.slice(back(st.w,5),st.w+1).map(e=>{const r=e.g[x.n];return r&&r[A]}).filter(y=>y!=null),wd=words(st.w),per=wd.d?"in "+wd.cur:"this week";
@@ -195,12 +213,12 @@ function report(){const i=st.w,e=W[i],pw=W[i-1],wd=words(i),d=wd.d;
   $("sub").textContent=IX.land+" auction houses · "+(d?(isLast(i)?"latest update, "+dshort(e.date)+" at "+hm(e.t):dshort(e.date)+", last update of the day ("+hm(e.t)+")")+". Sales and averages cover the 7 days before it.":"week to "+dshort(e.date)+(isLast(i)?"":" (an older report)"));
   const tot=k=>{let s=0,v=0;for(const n in W[k].g){const r=W[k].g[n];s+=r[SO]||0;if(r[A]!=null)v+=(r[SO]||0)*r[A]}return[s,v]};
   const [s,v]=tot(i),[ps,pv]=pw?tot(i-1):[0,0],F=G.map(x=>({x,f:info(x)})).filter(o=>o.f);
-  const rel=F.filter(o=>o.f.ok&&o.f.ch!=null&&Math.max(o.f.a,o.f.p[A])>=5).sort((a,b)=>b.f.ch-a.f.ch),top=rel[0],bot=rel[rel.length-1];
+  const rel=F.filter(o=>o.f.ok&&o.f.ch!=null&&Math.max(o.f.a,o.f.p[A])>=5).sort((a,b)=>b.f.ch-a.f.ch),top=rel[0];
   const kd=(a,b)=>!b?"the first "+(d?"day":"week")+" recorded":Math.abs(a/b-1)<.005?"about the same as "+wd.prev:`<span class="${cls(a/b-1)}">${pct(a/b-1)}</span> on ${wd.prev}`;
   $("kpis").innerHTML=`<div class="card kpi"><div class="kl">${d?"Sold in "+wd.cur:"Sold this week"}</div><div class="kv">${s.toLocaleString("en-GB")}</div><div class="kd">${kd(s,ps)}</div></div>
 <div class="card kpi"><div class="kl">Value traded${d?", 7 days":""}</div><div class="kv">${big(v)} gr.</div><div class="kd">${kd(v,pv)}</div></div>`+
-  (top&&top.f.ch>0?`<div class="card kpi"><div class="kl">Biggest riser${d?" since "+wd.pd:""}</div><div class="kv sm">${esc(top.x.label)}</div><div class="kd up">▲ ${fmt(top.f.p[A])} → ${fmt(top.f.a)} gr.</div></div>`:"")+
-  (bot&&bot.f.ch<0?`<div class="card kpi"><div class="kl">Biggest faller${d?" since "+wd.pd:""}</div><div class="kv sm">${esc(bot.x.label)}</div><div class="kd dn">▼ ${fmt(bot.f.p[A])} → ${fmt(bot.f.a)} gr.</div></div>`:"");
+  `<a class="card kpi" href="#quick"><div class="kl">${d?"Bargains now":"Bargains this week"}</div><div class="kv">${F.filter(o=>o.f.bargain).length}</div><div class="kd">cheapest listing well under the average · <span class="go">See the list ›</span></div></a>
+<a class="card kpi" href="#quick"><div class="kl">Running low</div><div class="kv">${F.filter(o=>o.f.low).length}</div><div class="kd">little on sale for how fast it sells · <span class="go">See the list ›</span></div></a>`;
   // observations, worked out from the numbers
   const ob=[];
   if(i>=1){const k0=Math.min(i-1,back(i,3)),s0=tot(k0)[0],c=s/s0-1,piles=F.filter(o=>o.f.stock!=null&&o.f.sold>=50).sort((a,b)=>b.f.r[OS]-a.f.r[OS]).slice(0,2);
@@ -231,27 +249,44 @@ function report(){const i=st.w,e=W[i],pw=W[i-1],wd=words(i),d=wd.d;
   $("lol").innerHTML=lo.length?lo.map(o=>`<li><span>${esc(o.x.label)}</span><span><b>${fmt(o.f.r[OS])}</b> on sale <small>· ${fmt(o.f.sold)} sold in 7 days</small></span></li>`).join(""):'<li class="s">Nothing is close to selling out.</li>'}
 // ---- explorer
 const SIGS=[["up","▲ Rising",f=>f.ch!=null&&f.ch>=.1&&!f.few],["dn","▼ Falling",f=>f.ch!=null&&f.ch<=-.1&&!f.few],["bargain","Bargain right now",f=>f.bargain],["low","Running low",f=>f.low],["orders","Buy orders above cheapest",f=>f.orders],["few","Too few sales to trust",f=>f.few]];
-function rail(){const F=G.map(x=>({x,f:info(x)})).filter(o=>o.f),today=ymd(new Date());
+const shown=o=>st.z||o.f.sold>0;   // goods with no sales are hidden unless you ask for them
+function rail(){const F=G.map(x=>({x,f:info(x)})).filter(o=>o.f),V=F.filter(shown),today=ymd(new Date());
   $("rmode").innerHTML=[["day","By day",DY.length],["week","By week",WK.length]].map(([m,n,c])=>`<button type="button" class="chip${st.m==m?" on":""}" data-m="${m}" aria-pressed="${st.m==m}"${c?"":" disabled"}>${n}</button>`).join("");
-  const show=day()?W.map((w,i)=>({w,i})).slice(-14):W.map((w,i)=>({w,i}));if(day()&&!show.some(o=>o.i==st.w))show.unshift({w:W[st.w],i:st.w});
-  $("weeks").innerHTML=show.reverse().map(o=>{const lab=day()?(o.w.date==today?"Today":dshort(o.w.date)):"Week to "+dshort(o.w.date),sm=day()?(isLast(o.i)?"latest · "+hm(o.w.t):hm(o.w.t)):isLast(o.i)?"latest":"";
-    return`<button type="button" class="ri${o.i==st.w?" on":""}" data-w="${o.i}" aria-pressed="${o.i==st.w}"><span>${esc(lab)}</span>${sm?"<small>"+esc(sm)+"</small>":""}</button>`}).join("");
+  // the report list: the last 14 days (and the chosen one if older), or every week
+  const opts=day()?W.map((w,i)=>({w,i})).slice(-14):W.map((w,i)=>({w,i}));if(day()&&!opts.some(o=>o.i==st.w))opts.unshift({w:W[st.w],i:st.w});
+  $("rsel").innerHTML=opts.reverse().map(o=>{const lab=day()?(o.w.date==today?"Today":dshort(o.w.date))+", "+hm(o.w.t)+(isLast(o.i)?" (latest)":""):"Week to "+dshort(o.w.date)+(isLast(o.i)?" (latest)":"");
+    return`<option value="${o.i}"${o.i==st.w?" selected":""}>${esc(lab)}</option>`}).join("");
+  $("rprev").disabled=st.w<=0;$("rnext").disabled=isLast(st.w);
+  $("rprev").setAttribute("aria-label",day()?"The day before":"The week before");$("rnext").setAttribute("aria-label",day()?"The day after":"The week after");
   const pk=$("dpick");pk.hidden=!day()||(DFULL&&DY.length<=14);if(!pk.hidden){const inp=pk.querySelector("input");inp.min=DFULL?DY[0].date:String(IX.first).slice(0,10);inp.max=DY[DY.length-1].date;inp.value=W[st.w].date}
-  $("grp").innerHTML=[{id:"all",name:"All goods"}].concat(GROUPS).map(g=>`<button type="button" class="ri${st.g==g.id?" on":""}" data-g="${g.id}" aria-pressed="${st.g==g.id}"><span>${esc(g.name)}</span><small>${F.filter(o=>g.id=="all"||o.x.grp==g.id).length}</small></button>`).join("");
-  $("sig").innerHTML=SIGS.map(([id,n,t])=>`<button type="button" class="ri${st.s==id?" on":""}" data-s="${id}" aria-pressed="${st.s==id}"><span>${n}</span><small>${F.filter(o=>t(o.f)).length}</small></button>`).join("")}
+  $("grp").innerHTML=[{id:"all",name:"All goods"}].concat(GROUPS).map(g=>`<button type="button" class="chip${st.g==g.id?" on":""}" data-g="${g.id}" aria-pressed="${st.g==g.id}">${esc(g.name)}<small>${V.filter(o=>g.id=="all"||o.x.grp==g.id).length}</small></button>`).join("");
+  $("sig").innerHTML=SIGS.map(([id,n,t])=>`<button type="button" class="chip${st.s==id?" on":""}" data-s="${id}" aria-pressed="${st.s==id}">${n}<small>${V.filter(o=>t(o.f)).length}</small></button>`).join("");
+  const nz=F.length-V.length+(st.z?F.filter(o=>!o.f.sold).length:0);$("xzl").textContent="Show the "+nz+" good"+(nz==1?"":"s")+" with no sales";$("xz").checked=st.z}
 function explore(){const t=st.s&&SIGS.find(s=>s[0]==st.s)[2];
-  let F=G.map(x=>({x,f:info(x)})).filter(o=>o.f&&(st.g=="all"||o.x.grp==st.g)&&(!t||t(o.f))&&(!st.q||o.x.label.toLowerCase().includes(st.q)||o.x.n.toLowerCase().includes(st.q)));
+  let F=G.map(x=>({x,f:info(x)})).filter(o=>o.f&&shown(o)&&(st.g=="all"||o.x.grp==st.g)&&(!t||t(o.f))&&(!st.q||o.x.label.toLowerCase().includes(st.q)||o.x.n.toLowerCase().includes(st.q)));
   const by={name:(a,b)=>a.x.label.localeCompare(b.x.label),chg:(a,b)=>Math.abs(b.f.ch||0)-Math.abs(a.f.ch||0),sold:(a,b)=>b.f.sold-a.f.sold,avg:(a,b)=>(b.f.a||0)-(a.f.a||0),stock:(a,b)=>(a.f.stock==null?1e9:a.f.stock)-(b.f.stock==null?1e9:b.f.stock)};
   F.sort(by[st.sort]||by.name);$("xn").textContent=F.length+" good"+(F.length==1?"":"s");
-  $("gb").innerHTML=F.length?F.map(o=>{const f=o.f,open=st.open==o.x.n;return`<tr class="r${open?" open":""}" data-n="${esc(o.x.n)}"><td class="nm"><button type="button" class="nmb" aria-expanded="${open}">${esc(o.x.label)}</button></td><td class="sp">${spark(o.x,80,24)}</td>
-<td class="n av">${fmt(f.a)}</td><td class="n ch ${f.ch==null?"flat":cls(f.ch)}">${f.ch==null?"–":pct(f.ch)}</td><td class="n ce">${fmt(f.r[C])}</td><td class="n so">${fmt(f.sold)}</td><td class="n st">${f.stock==null?"–":(f.stock<.1?"<0.1":fmt(f.stock))+" wk"}</td><td class="sig ${f.sc}">${esc(f.sig)}</td></tr>`+(open?detail(o):"")}).join(""):'<tr><td colspan="8" class="s">Nothing matches. Try another group or clear the search.</td></tr>';
-  if(st.open)fillChart()}
-function detail(o){const f=o.f,r=f.r,id=o.x.id,u=id?KP.USED[id]||0:0;
-  return`<tr class="det"><td colspan="8"><div class="dw"><div class="chartbox" data-n="${esc(o.x.n)}"><p class="s">Loading every update for ${esc(o.x.label)}…</p></div><div class="dinfo"><div class="dstats"><div><b>On sale</b>${fmt(r[OS])}${f.p?` <small class="s">(${fmt(f.p[OS])})</small>`:""}</div><div><b>Sold, 7 days</b>${fmt(r[SO])}${f.p?` <small class="s">(${fmt(f.p[SO])})</small>`:""}</div><div><b>Cheapest</b>${fmt(r[C])}</div><div><b>Wanted at</b>${fmt(r[WA])}</div><div><b>Instant sale</b>${fmt(r[IN])}</div><div><b>Houses</b>${fmt(r[HO])}</div></div>
-<p class="story">${esc(story(o.x,f))}</p>`+(id?`<p class="s" style="margin:0 0 8px">${u?"Used in "+u+" crafted piece"+(u>1?"s":"")+". ":""}${KP.ov(id)?"Your price: "+fmt(+KP.P[id])+".":"The calculators use "+fmt(KP.unit(id))+"."}</p><a class="btn" href="prices.html?q=${encodeURIComponent(KP.name(id))}">Set my price on the Prices page →</a>`:"")+`</div></div></td></tr>`}
+  $("gb").innerHTML=F.length?F.map(o=>{const f=o.f,open=st.open==o.x.n;return`<tr class="r${open?" open":""}" data-n="${esc(o.x.n)}"><td class="nm"><button type="button" class="nmb" aria-haspopup="dialog">${esc(o.x.label)}</button></td><td class="sp">${spark(o.x,80,24)}</td>
+<td class="n av">${fmt(f.a)}</td><td class="n ch ${f.ch==null?"flat":cls(f.ch)}">${f.ch==null?"–":pct(f.ch)}</td><td class="n ce">${fmt(f.r[C])}</td><td class="n so">${fmt(f.sold)}</td><td class="n st">${f.stock==null?"–":(f.stock<.1?"<0.1":fmt(f.stock))+" wk"}</td><td class="sig ${f.sc}">${esc(f.sig)}</td></tr>`}).join(""):'<tr><td colspan="8" class="s">Nothing matches. Try another group or clear the search.</td></tr>';
+  if(st.open)panel()}
+// ---- one good in the side panel (a sheet from the bottom on phones)
+const mqs=matchMedia("(max-width:700px)");let gret=null;
+function panel(){const x=G.find(g=>g.n==st.open);if(!x){closeGood();return}const f=info(x),id=x.id,u=id?KP.USED[id]||0:0,grp=(GROUPS.find(g=>g.id==x.grp)||{}).name||"";
+  $("gpt").textContent=x.label;$("gpm").textContent=grp+(f?". Signal: "+f.sig.toLowerCase():"");
+  if(!f){$("gpb").innerHTML=`<p class="s">Not on the market in this report.</p>`;return}
+  const r=f.r,pv=k=>f.p&&f.p[k]!=null?` <small class="s">(${fmt(f.p[k])})</small>`:"";
+  $("gpb").innerHTML=`<div class="dstats"><div><b>7-day average</b>${fmt(f.a)}${pv(A)}</div><div><b>Cheapest now</b>${fmt(r[C])}</div><div><b>Sold, 7 days</b>${fmt(r[SO])}${pv(SO)}</div><div><b>On sale</b>${fmt(r[OS])}${r[HO]?` <small class="s">in ${fmt(r[HO])} house${r[HO]==1?"":"s"}</small>`:""}</div><div><b>Best buy order</b>${fmt(r[WA])}</div><div><b>Instant sale</b>${fmt(r[IN])}</div></div>
+<div class="chartbox" data-n="${esc(x.n)}"><p class="s">Loading every update for ${esc(x.label)}…</p></div>
+<p class="story">${esc(story(x,f))}</p>`+(id?`<p class="s" style="margin:0">${u?"Used in "+u+" crafted piece"+(u>1?"s":"")+". ":""}${KP.ov(id)?"Your price: "+fmt(+KP.P[id])+".":"The calculators use "+fmt(KP.unit(id))+"."}</p><a class="btn" href="prices.html?q=${encodeURIComponent(KP.name(id))}">Set my price on the Prices page →</a>`:"");
+  fillChart()}
+function openGood(n,from){st.open=n;gret=from||document.activeElement;panel();$("gp").hidden=false;$("gpbd").hidden=!mqs.matches;document.body.classList.add("detopen");if(mqs.matches)document.body.style.overflow="hidden";
+  document.querySelectorAll("#gb tr.r").forEach(t=>t.classList.toggle("open",t.dataset.n==n));$("gpt").focus({preventScroll:true})}
+function closeGood(){if(!st.open)return;st.open=null;$("gp").hidden=$("gpbd").hidden=true;document.body.classList.remove("detopen");document.body.style.overflow="";
+  document.querySelectorAll("#gb tr.r.open").forEach(t=>t.classList.remove("open"));const b=gret;gret=null;if(b&&b.isConnected&&b.focus)b.focus({preventScroll:true})}
 const redraw=()=>{rail();report();explore()};
 $("rmode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b||b.disabled||st.m==b.dataset.m)return;st.m=b.dataset.m;W=day()?DY:WK;st.w=W.length-1;redraw()};
-$("weeks").onclick=e=>{const b=e.target.closest("[data-w]");if(!b)return;st.w=+b.dataset.w;redraw()};
+$("rsel").onchange=e=>{st.w=+e.target.value;redraw()};
+$("rprev").onclick=()=>{if(st.w>0){st.w--;redraw()}};$("rnext").onclick=()=>{if(!isLast(st.w)){st.w++;redraw()}};
 $("dpick").querySelector("input").onchange=async e=>{const v=e.target.value;if(!v)return;
   // an older day than the page opened with: fetch the whole years once, keeping the day you were on
   if(!DFULL&&v<DY[0].date){const at=W[st.w]&&W[st.w].date;try{const all=await dailyYears();if(all.length){DY=all;DFULL=true;if(day()){W=DY;st.w=Math.max(0,DY.findIndex(x=>x.date===at))}}}catch(x){window.kcdToast&&window.kcdToast("Older days could not be loaded. Check your connection.");return}}
@@ -261,7 +296,15 @@ $("grp").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;st.g=b.da
 $("sig").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;st.s=st.s==b.dataset.s?"":b.dataset.s;rail();explore();toEx()};
 let qt;$("xq").oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=e.target.value.trim().toLowerCase();explore()},150)};
 $("xs").onchange=e=>{st.sort=e.target.value;explore()};
-$("gb").onclick=e=>{const tr=e.target.closest("tr.r");if(!tr||e.target.closest("a"))return;const n=tr.dataset.n;st.open=st.open==n?null:n;explore();const b=$("gb").querySelector(`tr.r[data-n="${CSS.escape(n)}"] .nmb`);if(b)b.focus({preventScroll:true})};
+$("xz").onchange=e=>{st.z=e.target.checked;rail();explore()};
+$("gb").onclick=e=>{const tr=e.target.closest("tr.r");if(!tr||e.target.closest("a"))return;const n=tr.dataset.n;if(st.open==n)closeGood();else openGood(n,tr.querySelector(".nmb"))};
+$("gpx").onclick=$("gpbd").onclick=closeGood;
+addEventListener("keydown",e=>{if(e.key=="Escape"&&st.open){e.preventDefault();closeGood()}});
+// Find a good (top of the page): a name from the list opens it; anything else filters All goods
+$("fql").innerHTML=G.map(x=>x.label).sort((a,b)=>a.localeCompare(b)).map(l=>`<option value="${esc(l)}"></option>`).join("");
+const findGood=()=>{const v=$("fq").value.trim();if(!v)return;const x=G.find(g=>g.label.toLowerCase()==v.toLowerCase());
+  if(x){openGood(x.n,$("fq"));return}st.q=v.toLowerCase();st.g="all";st.s="";$("xq").value=v;rail();explore();toEx()};
+$("fq").addEventListener("change",findGood);$("fq").addEventListener("keydown",e=>{if(e.key=="Enter"){e.preventDefault();findGood()}});
 {const U=new URLSearchParams(location.search),q=(U.get("q")||"").trim(),m=U.get("view");if(q){st.q=q.toLowerCase();$("xq").value=q}if(m=="week"&&WK.length){st.m="week";W=WK;st.w=W.length-1}}
 // how fresh the prices are: the job normally updates them every 6 hours
 {const t=Date.parse(IX.latest),h=(Date.now()-t)/36e5,e=$("fresh");
