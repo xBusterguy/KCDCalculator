@@ -31,14 +31,14 @@
 .fsh{display:flex;justify-content:space-between;align-items:center}.fsh b{font-size:1.1rem}.fsh button{border:0;background:transparent;color:var(--bad);text-decoration:underline;min-height:44px}
 .fsl{font-size:.85rem;font-weight:700;color:var(--mut)}
 #fsc #tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;margin:0}
-#fsc .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;min-height:52px;padding:2px 4px;white-space:normal;text-align:center}
+#fsc .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;min-height:52px;padding:2px 4px;white-space:normal;text-align:center}.tab .tl{flex-direction:column;gap:2px}
 #fsc .tab[data-c="★"]{grid-column:1/-1;flex-direction:row;gap:6px;min-height:40px}
 #fsheet .chips{flex-wrap:wrap;overflow:visible;gap:6px;font-size:.9rem}
 #fsheet #lvs{gap:6px}#fsheet #lvs .chip,#fsheet #cats .chip{min-height:40px;padding:0 12px;border-radius:8px;margin:0}#fsheet #lvs .chip{min-width:44px}
 #fok{min-height:48px;font-size:1rem}
 #fso{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}#fso label.f{margin:0;padding:0!important}
 }
-.hr1{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.hr1 h2{margin:0 6px 0 0;font-size:1.9rem;color:var(--tx)}
+.hr1{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .hr2{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}.hr2 .sq{margin-left:auto;min-width:200px;flex:0 1 260px}
 @media (min-width:900px){
  .hr2{align-items:flex-end}.hr2 .f:not(.sq){margin:0}
@@ -46,7 +46,7 @@
  /* the three price panels sit side by side while closed, and take the full width as soon as one is open */
  .top{padding:14px 0 10px}
 }
-@media (max-width:899px){.hr1 h2{display:none}.hr2 .sq{margin-left:0;flex:1 1 100%}}
+@media (max-width:899px){.hr2 .sq{margin-left:0;flex:1 1 100%}}
 
 
 .card{padding:10px 12px;margin-bottom:12px}
@@ -56,6 +56,10 @@ table.ot{min-width:0}table.ot th,table.ot td{padding:5px 6px;position:static}tab
 @media (max-width:480px){table.ot{font-size:.82rem}table.ot th,table.ot td{padding:4px 3px}table.ot th{font-size:.68rem;letter-spacing:0}table.ot button{padding:0 5px}}
 tr.r{cursor:pointer}tr.r:hover td{background:color-mix(in srgb,var(--card2) 60%,transparent)}tr.r.in td{background:color-mix(in srgb,var(--ac) 7%,transparent)}tr.r.sel td{background:var(--tint)}
 tr.lh td{color:var(--tx2);font-weight:700;font-size:.9rem;padding-top:16px;border-bottom:1px solid var(--ln)}
+/* level headings carry a milled-edge rule; the craft's title and picture sit above the filters */
+tr.lh td{background:repeating-linear-gradient(90deg,var(--coin) 0 2px,transparent 2px 6px) right 0 bottom 7px/calc(100% - 5.2em) 6px no-repeat}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0 6px}.chead h2{margin:0;font-size:clamp(1.9rem,4.4vw,2.7rem);line-height:1.05}
+.tab .tl{display:flex;align-items:center;gap:9px}.ci{width:19px;height:19px;flex:none;color:var(--mut)}.tab.on .ci{color:var(--act)}
 
 .star{border:0;background:none;padding:0 6px 0 0;color:var(--mut);font-size:1.05rem;line-height:1;cursor:pointer;min-height:26px;min-width:26px}.star.on{color:#d9a21b}
 th .sb{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;min-height:24px;white-space:nowrap}
@@ -120,8 +124,9 @@ table.np td.tc,table.np td.sc,table.np td.pc{color:var(--mut);font-weight:normal
 <div class="layout">
 <nav class="card rail" id="crafts" aria-label="Crafts"><div class="crh">Crafts</div><div id="tabs"></div></nav>
 
-<div class="mc"><header class="top" id="top"><button type="button" class="fsum" id="fsum" aria-haspopup="dialog" aria-expanded="false" aria-controls="fsheet"></button>
-<div class="hr1" id="hr1"><h2 id="cname" class="ttl"></h2><div class="chips" id="cats" role="group" aria-label="Type of piece"></div></div>
+<div class="mc"><div class="chead"><h2 id="cname" class="ttl"></h2><svg class="tart" id="cart" aria-hidden="true" focusable="false" hidden><use href=""></use></svg></div>
+<header class="top" id="top"><button type="button" class="fsum" id="fsum" aria-haspopup="dialog" aria-expanded="false" aria-controls="fsheet"></button>
+<div class="hr1" id="hr1"><div class="chips" id="cats" role="group" aria-label="Type of piece"></div></div>
 <div class="hr2" id="hr2"><div class="chips" id="lvs"></div><label class="f">Markup %<input id="mk" type="number" min="0" step="1" style="width:80px"></label><label class="f">Sort by<select id="srt"><option value="lv">Level</option><option value="name">Name A–Z</option><option value="cost">Cost: low to high</option><option value="costd">Cost: high to low</option><option value="profitd">Profit: high to low</option><option value="profit">Profit: low to high</option><option value="fee">Bench fee: high to low</option></select></label><label class="f" style="flex-direction:row;align-items:center;gap:6px;padding-bottom:6px"><input id="hp" type="checkbox"> Fully priced only</label><label class="f sq">Search all crafts<input id="q" type="search" placeholder="e.g. cuirass (2+ letters)"></label></div>
 </header>
 <section><p class="card pline" id="pline"></p>
@@ -139,7 +144,7 @@ table.np td.tc,table.np td.sc,table.np td.pc{color:var(--mut);font-weight:normal
 <label class="f" style="flex:1;min-width:220px">Ingredients (e.g. steel 5, coal 9, 2 logs)<textarea id="ci" rows="2"></textarea></label>
 <button class="pri" id="add">Add</button></div><p class="s" id="msg" style="margin:6px 0 0"></p><div id="cl"></div></details></div></section></div></div>
 </main>
-<button id="totop" type="button" aria-label="Back to filters">↑</button><footer class="site">Unofficial fan tool. Recipes and crops from <a href="https://wiki.kcdroleplay.com/recipes/">wiki.kcdroleplay.com</a>. Recipe data updated <span id="ru"></span>. Prices and settings are saved in your browser only.<div class="sig">Made by <b>Busterguy</b> · Found a bug or have an issue? Contact me on <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord.</div><div class="sig">Open source: <a href="https://github.com/xBusterguy/KCDCalculator" target="_blank" rel="noopener noreferrer">view the repo</a> or <a href="https://github.com/xBusterguy/KCDCalculator/issues/new/choose" target="_blank" rel="noopener noreferrer">report an issue</a> on GitHub.</div></footer>
+<button id="totop" type="button" aria-label="Back to filters">↑</button><footer class="site">Unofficial fan tool. Recipes and crops from <a href="https://wiki.kcdroleplay.com/recipes/">wiki.kcdroleplay.com</a>. Recipe data updated <span id="ru"></span>. Prices and settings are saved in your browser only.<span class="credit"> Pictures drawn for this site in the style of old woodcuts.</span><div class="sig">Made by <b>Busterguy</b> · Found a bug or have an issue? Contact me on <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord.</div><div class="sig">Open source: <a href="https://github.com/xBusterguy/KCDCalculator" target="_blank" rel="noopener noreferrer">view the repo</a> or <a href="https://github.com/xBusterguy/KCDCalculator/issues/new/choose" target="_blank" rel="noopener noreferrer">report an issue</a> on GitHub.</div></footer>
 <div id="fbd" hidden></div>
 <div id="detbd" hidden></div>
 <aside class="det" id="det" aria-labelledby="dett" hidden><div class="dh"><div><h2 id="dett" tabindex="-1"></h2><p class="s" id="detm"></p></div><button type="button" class="dx" id="detx" aria-label="Close details">×</button></div><div id="detb" style="display:flex;flex-direction:column;gap:16px"></div></aside>
@@ -183,7 +188,7 @@ const noPrices=()=>!Object.keys(P).some(k=>ov(k)&&+P[k]>0)&&!(S.sg&&Object.keys(
 function banner(){$("ban").hidden=!noPrices()}
 function vis(){let L=base();if(S.lv)L=L.filter(i=>i.l==S.lv);if(S.hp)L=L.filter(i=>!missing(i.r).size);if(SORTS[S.sort])return L.sort(SORTS[S.sort]);return S.q?L:L.sort(S.tab=="★"?(a,b)=>a.c.localeCompare(b.c)||a.l-b.l:(a,b)=>a.l-b.l)}
 
-function tabs(){const all_=all();$("tabs").innerHTML=`<button class="tab${S.tab=="★"&&!S.q?" on":""}" data-c="★">★ Favourites <small>${FAV.size}</small></button>`+[...new Set(all_.map(i=>i.c))].map(c=>`<button class="tab${c==S.tab&&!S.q?" on":""}" data-c="${esc(c)}">${esc(c)} <small>${all_.filter(i=>i.c==c).length}</small></button>`).join("")}
+function tabs(){const all_=all();$("tabs").innerHTML=`<button class="tab${S.tab=="★"&&!S.q?" on":""}" data-c="★"><span class="tl">${ico("fav")}Favourites</span> <small>${FAV.size}</small></button>`+[...new Set(all_.map(i=>i.c))].map(c=>`<button class="tab${c==S.tab&&!S.q?" on":""}" data-c="${esc(c)}"><span class="tl">${ico(ART[c])}${esc(c)}</span> <small>${all_.filter(i=>i.c==c).length}</small></button>`).join("")}
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.tab=b.dataset.c;S.cat="";S.q="";S.lim=LIM;$("q").value="";save();render()};
 $("lvs").innerHTML="Level "+["All",1,2,3,4,5,6,7,8,9,10].map(l=>`<button class="chip${(l=="All"?0:l)==S.lv?" on":""}" data-l="${l=="All"?0:l}">${l}</button>`).join("");
 $("lvs").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.lv=+b.dataset.l;$("lvs").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",+x.dataset.l==S.lv));save();rows();fsum()};
@@ -211,11 +216,13 @@ function rows(){
   const nolv=grp,th=(g,lab,cls="")=>`<th${cls?` class="${cls}"`:""}><button type="button" class="sb" data-s="${g}" title="Sort by ${lab}">${lab}${TG[g].includes(S.sort)?" "+IND[S.sort]:""}</button></th>`;
   $("th").innerHTML=`<tr>${th("name","Piece")}${wd?"<th>Craft</th>":""}${nolv?"":th("lv","Lv")}${th("fee","Bench fee","n")}${th("cost","Total cost","n")}<th class="n">Sell at</th>${th("profit","Profit","n")}<th style="text-align:center">Order</th></tr>`;
   $("srt").value=S.sort;banner();$("tbl").classList.toggle("np",NP);
+  // the hallmark stamp goes on the piece with the most profit in its level (fully priced, 3 or more to compare, at most 2 tied)
+  const best=new Set();if(grp&&!NP){const top={},n={};for(const it of L){if([...missing(it.r)].length)continue;const c=(sum(it.r)+it.f)/it.y,p=Math.ceil(c*(1+m/100))-c;n[it.l]=(n[it.l]||0)+1;const t=top[it.l];if(!t||p>t.p+1e-9)top[it.l]={p,ks:[it.k]};else if(Math.abs(p-t.p)<1e-9)t.ks.push(it.k)}for(const l in top)if(n[l]>=3&&top[l].p>0&&top[l].ks.length<=2)top[l].ks.forEach(k=>best.add(k))}
   for(const it of L){
     if(grp&&it.l!==last){h+=`<tr class="lh"><td colspan="${cols}">${it.l?"Level "+it.l:"Custom"}</td></tr>`;last=it.l}
     const batch=sum(it.r)+it.f,cost=batch/it.y,sell=Math.ceil(cost*(1+m/100)),ms=[...missing(it.r)];
     const q=ORD[kk(it)]||0;
-    h+=`<tr class="r${q?" in":""}${DK===it.k?" sel":""}" data-k="${it.k}"><td><button type="button" class="star${FAV.has(kk(it))?" on":""}" data-f="${esc(kk(it))}" aria-label="Toggle favourite">${FAV.has(kk(it))?"★":"☆"}</button><button type="button" class="pn" aria-haspopup="dialog">${esc(it.n)}${it.y>1?" (×"+it.y+")":""}</button><span class="w mw"${ms.length&&!NP?` title="Unpriced: ${esc(ms.join(", "))}"`:""}>${ms.length&&!NP?" ⚠":""}</span></td>${wd?`<td data-l="Craft" data-s="">${esc(it.c)}</td>`:""}${grp?"":`<td data-l="Level" data-s="Lv">${it.l||""}</td>`}<td class="n" data-l="Bench fee" data-s="Fee">${it.f?f1(it.f/it.y):"–"}</td><td class="n tc" data-l="Total cost" data-s="Cost"${NP?' title="Bench fee only. Enter material prices for the real cost."':""}>${f1(cost)}</td><td class="n sc" data-l="Sell at" data-s="Sells"><b>${NP?"–":sell}</b></td><td class="n p pc" data-l="Profit">${NP?"–":"+"+f1(sell-cost)}</td><td class="q" data-l="Qty">${stp(it,q)}</td></tr>`;
+    h+=`<tr class="r${q?" in":""}${DK===it.k?" sel":""}" data-k="${it.k}"><td><button type="button" class="star${FAV.has(kk(it))?" on":""}" data-f="${esc(kk(it))}" aria-label="Toggle favourite">${FAV.has(kk(it))?"★":"☆"}</button><button type="button" class="pn" aria-haspopup="dialog">${esc(it.n)}${it.y>1?" (×"+it.y+")":""}</button><span class="w mw"${ms.length&&!NP?` title="Unpriced: ${esc(ms.join(", "))}"`:""}>${ms.length&&!NP?" ⚠":""}</span>${best.has(it.k)?'<span class="hm" title="The most profit at this level">Most profit</span>':""}</td>${wd?`<td data-l="Craft" data-s="">${esc(it.c)}</td>`:""}${grp?"":`<td data-l="Level" data-s="Lv">${it.l||""}</td>`}<td class="n" data-l="Bench fee" data-s="Fee">${it.f?f1(it.f/it.y):"–"}</td><td class="n tc" data-l="Total cost" data-s="Cost"${NP?' title="Bench fee only. Enter material prices for the real cost."':""}>${f1(cost)}</td><td class="n sc" data-l="Sell at" data-s="Sells"><b>${NP?"–":sell}</b></td><td class="n p pc" data-l="Profit">${NP?"–":"+"+f1(sell-cost)}</td><td class="q" data-l="Qty">${stp(it,q)}</td></tr>`;
   }
   if(ALL.length>L.length)h+=`<tr><td colspan="${cols}"><button type="button" class="more">Show ${Math.min(LIM,ALL.length-L.length)} more (${L.length} of ${ALL.length} shown)</button></td></tr>`;
   $("rows").innerHTML=h||`<tr><td colspan="${cols}">${S.tab=="★"&&!S.q?"Tap the ☆ next to a piece to add it to your favourites.":"No pieces match."}</td></tr>`;
@@ -226,7 +233,9 @@ function rows(){
   if(DK!=null)detail()
 }
 $("rows").onclick=e=>{if(e.target.closest("input"))return;const dq=e.target.closest("button.dq");if(dq){step(dq.closest(".stp").querySelector(".qty").dataset.o,+dq.dataset.d);return}const sb=e.target.closest("button.star");if(sb){const k=sb.dataset.f;FAV.has(k)?FAV.delete(k):FAV.add(k);saveF();if(S.tab=="★"&&!S.q)render();else{sb.textContent=FAV.has(k)?"★":"☆";sb.classList.toggle("on",FAV.has(k));tabs()}return}if(e.target.closest("button.more")){more();return}const r=e.target.closest("tr.r");if(!r)return;openDet(+r.dataset.k)};
-const fsum=()=>{$("cname").textContent=S.q?"Search results":S.tab=="★"?"Favourites":S.tab;$("fsum").textContent=S.q?"Search: “"+S.q+"”":S.tab=="★"?"Favourites":S.tab+" · "+(S.cat||"All types")+" · "+(S.lv?"Level "+S.lv:"All levels")+(+S.mk!==25?" · "+S.mk+"%":"")};
+// each craft's picture and icon in assets/art.svg
+const ART={Smithing:"smith",Armouring:"armour",Tailoring:"tailor",Bowyery:"bow",Jewelling:"jewel",Alchemy:"alch",Brewing:"brew",Cooking:"cook",Carpentry:"carp"},ico=k=>k?`<svg class="ci" aria-hidden="true" focusable="false"><use href="#ic-${k}"></use></svg>`:"";
+const fsum=()=>{$("cname").textContent=S.q?"Search results":S.tab=="★"?"Favourites":S.tab;{const a=ART[S.tab],c=$("cart");c.toggleAttribute("hidden",!a||!!S.q);if(a)c.firstChild.setAttribute("href","#art-"+a)}$("fsum").textContent=S.q?"Search: “"+S.q+"”":S.tab=="★"?"Favourites":S.tab+" · "+(S.cat||"All types")+" · "+(S.lv?"Level "+S.lv:"All levels")+(+S.mk!==25?" · "+S.mk+"%":"")};
 const hh=()=>{fsum();document.documentElement.style.setProperty("--hh",$("top").offsetHeight+"px")};
 // phone: the craft list, type chips and level chips live in a bottom sheet; wide screen: back in their places
 const mq=matchMedia("(max-width:899px)");let fopen=false;

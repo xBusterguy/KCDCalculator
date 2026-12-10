@@ -108,6 +108,7 @@ market.html         the Market page: daily and weekly reports, price charts, and
 404.html            page not found
 assets/site.css     the look shared by every page: colours, fonts, top bar, left rail, tables (edit styles here)
 assets/fonts/       Alegreya Sans and Grenze Gotisch, hosted here so they work offline; licence in LICENSE.txt
+assets/art.svg      the woodcut-style pictures (made by scripts/make-art.js; edit that, not this file)
 assets/search.js    quick search (Ctrl K) on every page
 assets/site.js      shared behaviour: light/dark, backup and restore, loading feedback, offline copy and updates
 assets/recipes.js   every crafting recipe (edit recipes here only)
