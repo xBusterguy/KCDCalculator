@@ -6,7 +6,8 @@
       "changes": [
         "Pages no longer reload themselves once after every 6-hourly price update. The new prices are picked up quietly in the background instead.",
         "The Market page starts downloading its data straight away, and opens with only the last 60 days. Older days load when you pick one.",
-        "On a slow connection, the Market page shows your last saved prices after 3 seconds instead of waiting, and saves the fresh ones for next time."
+        "On a slow connection, the Market page shows your last saved prices after 3 seconds instead of waiting, and saves the fresh ones for next time.",
+        "Each page's title now sits beside its picture with a line on what the page is for, instead of the picture floating at the far right."
       ]
     },
     {
