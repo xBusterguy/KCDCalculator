@@ -5,7 +5,7 @@
   "use strict";
   var d = document, wrap, inp, list, res = [], sel = 0, opener = null, idx = null;
   var PAGES = [["Home", "index.html", "Start page"], ["Crafting", "crafting.html", "Costs, profit and orders"], ["Farming", "farming.html", "Crops and what a load is worth"],
-    ["Loadouts", "loadouts.html", "Kits and what they cost"], ["Prices", "prices.html", "Your material prices"], ["Market", "market.html", "Weekly auction house report"]];
+    ["Loadouts", "loadouts.html", "Kits and what they cost"], ["Prices", "prices.html", "Your material prices"], ["Market", "market.html", "Auction house prices and trends"]];
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   function recent() { try { var r = JSON.parse(localStorage.getItem("kcd-recent") || "[]"); return Array.isArray(r) ? r.filter(function (x) { return x && typeof x.n == "string" && typeof x.u == "string" && /^[a-z]+\.html(\?|$)/.test(x.u); }).slice(0, 5) : []; } catch (e) { return []; } }
   function remember(it) { var r = recent().filter(function (x) { return x.u !== it.u; }); r.unshift({ n: it.n, m: it.m, u: it.u, t: it.t }); try { localStorage.setItem("kcd-recent", JSON.stringify(r.slice(0, 5))); } catch (e) {} }

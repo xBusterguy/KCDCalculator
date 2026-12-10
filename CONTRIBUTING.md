@@ -257,7 +257,7 @@ Everything is in `data/market/`, as plain JSON. Every table file has the same sh
 | `latest.json` | The newest snapshot | anything that wants the current prices |
 | `daily-YYYY.json` | One snapshot per day of that year (the last one taken that day) | Market page, "By day" reports (the last two years are loaded) |
 | `weekly.json` | One snapshot per weekly report (a new week starts 7 days after the previous one) | Market page, "By week" reports |
-| `index.json` | What exists, the newest time, the weekly report dates, and the name fixes `alias` and `ids` | Market page, `market-update.js` |
+| `index.json` | What exists, the newest time, the weekly report dates, and the name fixes `alias`, `items` and `ids` | Market page, `market-update.js` |
 
 Two small files outside it are rebuilt on every run too: `assets/market.js` (the suggested prices the calculators use: the newest 7-day averages, with wool capped at the hides price) and `assets/market-trend.js` (the weekly averages per material for the trend lines on Crafting and Prices). Every file except the archive can be rebuilt from the archive with `node scripts/market-update.js --rebuild`.
 
@@ -276,4 +276,4 @@ node scripts/market-update.js week.txt --time 2026-12-04T09:30Z
 
 Only `auction.items` is read from the realm data: `low` is the cheapest listing now, `avg` the 7-day average sale price, `sold` the number sold, `qty` the number on sale, `at` the number of auction houses, `order` the best buy order ("wanted at") and `instant` the instant sale price. Nothing else in that file (player names and so on) is stored.
 
-Odd names on the auction page (another language, for example `cibule` for onions) are fixed in the `alias` list in `data/market/index.json`; names that do not match a site material by name alone go in its `ids` list. Prices a visitor types on the Prices page always override the suggestions, and a tick box there turns them off.
+The auction page sometimes shows a good in another player's language (`железная руда` for iron ore). The realm data also gives every good a fixed game id (`good:ore`), so `market-update.js` files each good under the English name for its id: the `ITEM` list at the top of the script, then the `items` list in `data/market/index.json` for goods that appeared later. Names in other languages already in the archive are mapped back by the script's `NAMES` list, and any archive file that still holds one is rewritten under the English name on the next run. Odd names from pasted tables are fixed in the `alias` list in `index.json`; names that do not match a site material by name alone go in its `ids` list. Prices a visitor types on the Prices page always override the suggestions, and a tick box there turns them off.

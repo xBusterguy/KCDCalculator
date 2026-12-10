@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2026-12-10",
+      "title": "Market fix and a new link preview",
+      "changes": [
+        "Fixed goods going missing from the Market page. When the auction house showed a good's name in another player's language (for example Russian for iron ore, or Turkish for logs), the site filed it as a new good. Goods are now matched by their game id, and the earlier prices are put back under the right goods.",
+        "Links to the site posted in Discord and other apps now show a new preview picture in the current look.",
+        "Smaller fixes: offline, a page that was never opened shows the “not found” page instead of a browser error, and Farming checks its saved settings before using them."
+      ]
+    },
+    {
       "date": "2026-12-06",
       "title": "A new look: the Kuttenberg mint",
       "changes": [

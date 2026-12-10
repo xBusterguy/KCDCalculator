@@ -4,7 +4,7 @@
 // changed it saves the new copies and tells the open page, which reloads itself (or offers a
 // Refresh button if you are in the middle of typing). Nothing here touches localStorage, so saved
 // prices, loadouts, favourites, orders and settings are never cleared by an update.
-const CACHE = "kcd-tools-v17";
+const CACHE = "kcd-tools-v18";
 const FILES = ["./", "index.html", "crafting.html", "farming.html", "loadouts.html", "prices.html", "market.html", "404.html",
   "assets/site.css", "assets/site.js", "assets/recipes.js", "assets/market.js", "assets/pricing.js", "assets/market-trend.js", "assets/market-chart.js", "assets/categories.js", "assets/tour.js", "assets/changelog.js", "assets/search.js", "changelog.json",
   "assets/fonts/alegreya-sans-400.woff", "assets/fonts/alegreya-sans-500.woff", "assets/fonts/alegreya-sans-700.woff", "assets/fonts/grenze-gotisch.woff"];
@@ -72,6 +72,8 @@ self.addEventListener("fetch", e => {
       }));
     }
     if (hit) return hit;
-    return fetch(r).then(res => { if (res.ok && res.type === "basic") c.put(r.url.split("#")[0].split("?")[0], res.clone()); return res }).catch(() => hit);
+    // not saved yet: fetch it, and keep a copy; offline, an unknown page gets the saved "not found" page
+    return fetch(r).then(res => { if (res.ok && res.type === "basic") c.put(r.url.split("#")[0].split("?")[0], res.clone()); return res })
+      .catch(async () => (r.mode === "navigate" && await c.match("404.html")) || Response.error());
   }));
 });

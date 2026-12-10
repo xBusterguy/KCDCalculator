@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-skin="ledger"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark"><meta name="description" content="Build armour and weapon loadouts for KCD Roleplay, see what they cost to craft, and share them as text or a picture.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="KCD Tools"><meta property="og:title" content="Loadout Builder – KCD Tools"><meta property="og:description" content="Build armour and weapon loadouts for KCD Roleplay, see what they cost to craft, and share them as text or a picture."><meta property="og:url" content="https://xbusterguy.github.io/KCDCalculator/loadouts.html"><meta property="og:image" content="https://xbusterguy.github.io/KCDCalculator/assets/social.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#eceeea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1f262b" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KCD Tools"><meta property="og:title" content="Loadout Builder – KCD Tools"><meta property="og:description" content="Build armour and weapon loadouts for KCD Roleplay, see what they cost to craft, and share them as text or a picture."><meta property="og:url" content="https://xbusterguy.github.io/KCDCalculator/loadouts.html"><meta property="og:image" content="https://xbusterguy.github.io/KCDCalculator/assets/social-2026-12.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="KCD Tools: what a Rustic chair costs to craft and sells for, and the latest Kuttenberg market prices"><meta name="twitter:image" content="https://xbusterguy.github.io/KCDCalculator/assets/social-2026-12.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#eceeea" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1f262b" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="assets/recipes.js" as="script">
 <link rel="preload" href="assets/market.js" as="script">
 <title>Loadout Builder – KCD Tools</title>
@@ -110,7 +110,6 @@ function render(){
   mats();patch();found()}
 // Prices are set on the Prices page; this line says where the numbers come from.
 function mats(){const t=KP.stats();$("pline").innerHTML=`<span class="plh">Prices</span><span><b>${t.yours}</b> of your own · <b>${t.market}</b> from the market (${esc(KP.marketDate())})${KP.sg?"":" — switched off"} · ${t.missing?`<a href="prices.html?show=missing" class="mi"><b>${t.missing}</b> with no price</a>`:"<b>0</b> with no price"}</span><a class="go" href="prices.html">Edit prices →</a>`}
-const ph=()=>{};
 const set=(el,v)=>{if(el.textContent!==v)el.textContent=v};
 function patch(){
   for(const lo of LO){const L=LR[lo.id];if(!L)continue;const c=calc(lo);
@@ -141,7 +140,7 @@ const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\
 const linkOf=lo=>{const o={n:lo.name,l:lo.lv,s:{}};for(const sl in lo.sel)if(byKey[lo.sel[sl]])o.s[sl]=lo.sel[sl];return location.href.split("#")[0]+"#lo="+b64(JSON.stringify(o))};
 let IMP="";(function(){const m=location.hash.match(/^#lo=([\w-]+)/);if(!m)return;try{const o=JSON.parse(unb64(m[1])),lo={id:"l"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:String(o.n||"Shared loadout").slice(0,60),lv:Math.min(10,Math.max(1,+o.l||1)),sel:{}};
   for(const sl in o.s||{}){const it=byKey[o.s[sl]];if(it&&it.sl==sl)lo.sel[sl]=it.key}IMP=snap();if(LO.length>=6)LO[5]=lo;else LO.push(lo);history.replaceState(null,"",location.pathname+location.search)}catch(e){}})();
-let t;const upd=()=>{clearTimeout(t);t=setTimeout(()=>{C={};ph();patch()},150)};
+
 $("los").onchange=e=>{const el=e.target,card=el.closest(".card"),lo=LO.find(x=>x.id==card.dataset.id);if(!lo)return;
   if(el.classList.contains("sel")){lo.sel[el.closest("tr").dataset.sl]=el.value;save();mats();patch()}
   else if(el.classList.contains("lv")){const before=snap();let n=0;lo.lv=+el.value;for(const s in lo.sel){const it=byKey[lo.sel[s]];if(it&&it.l>lo.lv){lo.sel[s]="";n++}}save();render();if(n)toast(n+" piece"+(n>1?"s":"")+" above level "+lo.lv+" removed from “"+lo.name+"”.",()=>restore(before))}};
