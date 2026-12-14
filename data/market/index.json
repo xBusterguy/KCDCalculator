@@ -39,10 +39,13 @@
   "2026"
  ],
  "first": "2026-11-09T12:00Z",
- "latest": "2026-12-14T06:01Z",
- "count": 62,
+ "latest": "2026-12-14T12:01Z",
+ "count": 63,
  "items": {
   "carrot": "Carrot",
-  "special_pigSkin": "Pig skin"
+  "special_pigSkin": "Pig skin",
+  "poustevnik_brokenSwordAmbroz": "Ambrose's broken sword",
+  "kovaniSymbolSermirny_brokenGuildSword": "Broken guild longsword",
+  "bsmt_guardSpecial": "Horned sword guard"
  }
 }
