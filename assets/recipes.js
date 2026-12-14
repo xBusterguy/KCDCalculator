@@ -1,5 +1,5 @@
 // Single source of truth for every recipe. Used by crafting.html and loadouts.html.
-const RECIPES_UPDATED="6 Dec 2026";
+const RECIPES_UPDATED="13 Dec 2026";
 const RAW={O:"Iron ore",C:"Coal",K:"Copper ore",A:"Silver ore",G:"Gold ore",L:"Logs",H:"Hides",N:"Nettles",R:"Pine resin",W:"Owl feathers",F:"Wolf pelts",V:"White wolf pelts",P:"River pearls",U:"Pure silver nuggets",M:"Meteoric iron",D:"Sulphur",E:"Saltpetre",T:"Antlers",X:"Exotic wood",Z:"Tincal",Q:"Dogfish skin",J:"Jasper",u:"Dragon claw",v:"Weapon stub"};
 // code:[name, yield, ingredients, coin fee]
 const INT={x:["Scrap metal",3,{O:1,C:1},0],i:["Iron",3,{O:2,C:1},1],s:["Steel",2,{O:3,C:2},0],l:["Leather",2,{H:1},0],p:["Padding",2,{N:3,l:1},0],b:["Bowstrings",3,{H:1,R:1},0],h:["Hafts",2,{L:2,R:1},0],c:["Copper",1,{K:2,C:1},0],f:["Frankfurt steel",2,{s:2,C:2,L:1},0],t:["Toledo steel",2,{f:2,A:1,C:2},0],z:["Fastening material",5,{i:1,C:1},0],q:["Pig skin",1,{H:1},0],w:["Cow skin",1,{H:2},0],d:["Deer skin",1,{H:2,R:1},0],y:["Coin sword pommel",2,{i:1},0],g:["Sword guard (ordinary/straight)",1,{i:1,x:1},0],j:["Horned sword guard",2,{s:1,i:1},0],e:["Reinforced sword guard",2,{s:1,i:1},0],m:["Pear sword pommel",2,{i:1,c:1},0],n:["Eight-sided sword pommel",2,{i:1,c:1},0],a:["Antler shards",2,{T:1},0],o:["Decorated sword pommel",2,{c:1,S:2},0],k:["Sheet steel",2,{t:2,C:3},0],S:["Fine silver",2,{A:1,C:1},0],r:["Rock pitch",1,{R:3,C:2},0],B:["Enamel powder",3,{c:1,R:1,C:1},0],I:["Acidum chloridum",1,{N:2,belladonna:1,C:1},0],Y:["Coloured gold",2,{G:1,c:1,S:1},0],linen:["Linen",1,{flax:2},0],malt:["Barley malt",3,{barley:1},0],lcoal:["Leached coal",1,{charcoal:2,N:1},0],salami:["Salami",2,{pork:1,beef:1},0],cheese:["Cheese",1,{milk:1},0],hlongsword:["Henry’s longsword",1,{K:1,s:8,C:12,L:4,H:1,l:1},50]};
@@ -35,7 +35,7 @@ S|2|Bearded axe|1|x1s1C9L2|8
 S|2|Falchion|1|i1f3y1|5
 S|2|Light mace|1|O5C6L1|15
 S|2|Morgenstern|1|O6C7L1|26
-S|2|daggerHunting;daggerKnight|1|C2|1
+S|2|Hunting Knife;Knights Dagger|1|C2|1
 S|3|Heater shield|1|L3|1
 S|3|Billhook|1|O3C5|4
 S|3|Glaive|1|O4C5L1|4
@@ -111,6 +111,7 @@ A|3|Italian hauberk|1|O4C5H1|6
 A|3|Rusted plate;Rusted plate - dark|1|O7C10H1|24
 A|3|Mended cuirass|1|O8C10H1|32
 A|3|Mended cuirass - dark|1|O9C8H2|31
+A|3|Hounskull bascinet|1|O3C5|4
 A|4|Brunswick’s chainmail coif|1|s4C5|4
 A|4|Saxon bascinet (open-faced)|1|s3H1C5|7
 A|4|Grimey skullcap;Scaled skullcap;Steel skullcap|1|s5H2C6|11
@@ -157,6 +158,11 @@ A|7|Riding cuirass - blackened|1|K2s23H10C17p3|179
 A|7|Saxon plate legs|1|K4A1s22H10C16p3|461
 A|7|Saxon brigandine|1|K5A1s21H9C16p3|562
 A|7|Robber baron’s brigandine|1|K4A1s22H10C16p3|379
+A|7|Moravian Open Bascinet|1|K2s23H10C18p3|88
+A|7|Moravian Armplate;Tyrolian Armplates;Tyrolian Brigandine Sleeves|1|K2s23H10C18p3|185
+A|7|Tyrolian Brigandine|1|K5A1s21H9C16p3|522
+A|7|Jezhek’s Brigandine;Peter of Suchotlesky’s cuirass;Silesian Brigandine;Moravian Brigandine|1|K4A1s22H9C16p3|348
+A|7|Moravian Legplate|1|K4A1s22H9C17p3|428
 A|8|Tyrolian chanfron|1|A1s22p12H6U1|50
 A|8|Karachin’s chanfron|1|A1s22p12H6U1|52
 A|8|Mail collar with badge;Hauberk long (heavy)|1|s14p11H3U1|30
@@ -173,6 +179,15 @@ A|8|Noble brigandine legs (style 2)|1|A2s42p23H12U1|602
 A|8|Riding cuirass|1|A1s43p23H13U1|218
 A|8|Noble cuirass|1|A3s42p23H12U1|918
 A|8|Milanese plate leg armour|1|A2s42p23H12U1|662
+A|8|Nobles Chainmail|1|s14p11H3U1|30
+A|8|Adorned Gauntlets;Polish Armplate|1|A1s43p23H13U1|324
+A|8|Hounskull bascinet|1|A1s42p23H12U1|92
+A|8|Silesian Klappvisor;Grand Bascinet|1|A1s43p23H12U1|114
+A|8|Tyrolian Cuirass|1|A1s43p23H12U1|204
+A|8|Swabian Open Bascinet|1|A1s43p23H12U1|94
+A|8|Silesian Brigandine Legplate;Tyrolian Brigandine Legs;Tyrolian Legplate|1|A2s42p23H12U1|562
+A|8|Polish Legplate;Augsburg Decorated Legplate|1|A2s43p23H12U1|616
+A|8|Silesian Reinforced Brigandine Arms|1|A1s43p23H12U1|314
 A|9|Dragon chanfron|1|A1s45p24H13U2|99
 A|9|Italian bascinet (heavy);Nuremberg bascinet (visored)|1|A2G1s60p32H17U2|148
 A|9|Capon’s bascinet (heavy);Noble’s bascinet (visored);Saxon bascinet (heavy);Cuman helmet with a mask|1|A2G1s60p32H17U2|314
@@ -180,7 +195,11 @@ A|9|Kuttenberg layered cuirass|1|A4G2s58p31H17U2|796
 A|9|Noble laminar sleeves|1|A3G1s59p32H17U2|508
 A|9|Magdeburg cuirass|1|A5G2s54p34H18U2|1342
 A|9|Laminar knight legs|1|A4G2s58p32H17U2|1068
-A|9|Cuirass with falds|1|A5G2s52p35H18U2|1377
+A|9|Augsburg Klappvisier;Polish Tourney Bascinet|1|A2G1s60p32H18U2|138
+A|9|Swabian Hundsgugel|1|A2G1s60p32H17U2|260
+A|9|Tyrolian Gauntlets;Augsburg Decorated Armplate|1|A3G1s59p32H17U2|434
+A|9|Augsburg Cuirass;Swabian Shortend Cuirass|1|A5G2s56p32H17U2|1212
+A|9|Swabian Cuirass;Decorated Polish Cuirass;Cuirass with falds|1|A5G2s55p33H18U2|1237
 A|10|Mail hood with a coat of arms|1|A1G1s40p22H12U2M1|92
 A|10|Nuremberg gauntlets (heavy);Nuremberg plate sleeves|1|A3G2s60p34H18U2M1|1150
 A|10|Brigandine with plate;Miser’s cuirass|1|A5G3s45p45H19U2M1|1836
@@ -188,6 +207,10 @@ A|10|Kuttenberg plate legs;Noble’s plate legs;Noble’s plate legs - dark|1|A7
 A|10|Kuttenberg bascinet|1|A3G2s61p33H18U2M1|964
 A|10|Noble’s bascinet (heavy)|1|A5G3s45p45H19U2M1|1813
 A|10|Milanese cuirass|1|A7G3s42p42H23U2M1|2520
+A|10|CoifMail02_m05_B3|1|A1G1s40p21H12U2M1|92
+A|10|Swabian Gauntlets;Swabian Armplates|1|A3G2s61p33H18U2M1|1003
+A|10|Tyrolian Hundsgugel|1|A3G1s62p34H18U2M1|862
+A|10|Swabian Legplate|1|A7G3s43p43H22U2M1|2278
 T|1|Hunter’s belt|1|l1|1
 T|1|Knight’s belt;Soft leather bridle;Noseband bridle|1|l4|2
 T|1|Bridle with plating|1|l5|3
@@ -200,6 +223,7 @@ T|1|Fastened caftan|1|N7{hempf}1|2
 T|1|Padded coif - black (plain)|1|N4{linen}1|2
 T|1|Cuman caftan|1|N8{linen}1|4
 T|1|Unicorn chanfron|1|N8l1{linen}1|65
+T|1|Beggar’s Hood - Fishbone;Jupon overcoat|1|N1l1|1
 T|2|Mainz breeching;Prague saddle|1|l5|4
 T|2|Wielun breeching|1|l6|4
 T|2|Executioner’s caparison simple|1|N11l1|3
@@ -211,6 +235,8 @@ T|2|Vagrant’s gambeson|1|N4{hempf}1|2
 T|2|Lavish caftan|1|N13{linen}1{hempf}1|21
 T|2|Riding caftan|1|N13{linen}1{hempf}1|24
 T|2|Quilted caftan - black|1|N12{linen}1{hempf}1|62
+T|2|Vagrant’s Boots - Black|1|N2l1|1
+T|2|Lavish Caftan - Black;Caftan02_rg_test;Inner Caftan - Aulitz White;Outer Caftan - Aulitz White|1|N12{linen}1{hempf}1|62
 T|3|Leather gloves|1|N6l1|2
 T|3|Noble’s belt|1|l7|4
 T|3|Caparison á la peytral simple|1|N7l4|5
@@ -218,7 +244,7 @@ T|3|Executioner’s caparison quilted|1|N8l5|4
 T|3|Caparison á la crupper simple|1|N9l5|5
 T|3|Mitts|1|l1N8|2
 T|3|Riding gloves (light)|1|l1N7|2
-T|3|Short butcher apron;Innkeeper’s shirt;Pickpocket’s tunic;Loose hose (Musa);Short tunic (style 3);Round cap;Pointy cap;Miner’s cap;Silesian cap;Miner’s hat;Burgher coat (Bergov);Burgher coat (Hans);Burgher coat (Hanush);Burgher coat (Jobst Poncho);Burgher coat (Musa);Burgher coat (Oderin);Burgher coat (Ruthard);Burgher coat (Sigismund);Burgher coat (Vavak);Pickpocket’s hose;Simple hood;Miner’s hood|1|{hempf}1N1|1
+T|3|Short butcher apron;Innkeeper’s shirt;Pickpocket’s tunic;Short tunic (style 3);Round cap;Pointy cap;Miner’s cap;Silesian cap;Miner’s hat;Burgher coat (Bergov);Burgher coat (Hans);Burgher coat (Hanush);Burgher coat (Jobst Poncho);Burgher coat (Musa);Burgher coat (Oderin);Burgher coat (Ruthard);Burgher coat (Sigismund);Burgher coat (Vavak);Pickpocket’s hose;Simple hood;Miner’s hood|1|{hempf}1N1|1
 T|3|Working boots;Work boots;Firm boots|1|N3l1|1
 T|3|Vagrant’s hat (style 2);Travel dress;Noblewoman’s cotehardie|1|N1{hempf}1|1
 T|3|Jewish veil;Chaperon;Embroidered shirt;Frilled dress;Festive dress;Women’s straw hat (style 2);Women’s straw hat (style 3);Work dress (style 3);Women’s hood (heavy);Frilled dress (style 2)|1|N2{hempf}1|1
@@ -235,6 +261,7 @@ T|3|Padded coif - black (reinforced)|1|N6{hempf}1{linen}1|4
 T|3|Kastenbrust (light)|1|l4N15{linen}1|30
 T|3|Quilted caftan|1|{linen}2N13{hempf}4|46
 T|3|Riding gloves (heavy)|1|l4N13{linen}1|74
+T|3|Musa Coat - Blue|1|{hempf}1N1|1
 T|4|Cuman boots;Simple shoes|1|N5l1|2
 T|4|Halved caparison crenellated|1|N11l6|6
 T|4|Hague breeching|1|l10O1|7
@@ -248,6 +275,8 @@ T|4|Embroidered chaperon|1|N5{hempf}1|2
 T|4|Noblewoman’s cotehardie (style 2);Frilled cap;Burgundian hat;Ordinary coat;Gambeson worn;Worn gambeson;Riding boots - high|1|N2{linen}1|2
 T|4|Mended padded leggings|1|N7{hempf}1|2
 T|4|Long gambeson - black|1|{linen}1N9{hempf}2|5
+T|4|Miner’s Hood - Fishbone|1|N3{hempf}1|2
+T|4|Riding Boots - Black|1|l1N5|2
 T|5|Caparison á la crupper decorated|1|K1N16l5s1|10
 T|5|Zamur’s bridle|1|K1O2l8H1s1|10
 T|5|Bridle of the Holy Roman Empire|1|K1O2l8H1s1|11
@@ -264,6 +293,9 @@ T|5|Plain troubadours’ hose;Teutonic lay brothers’s surcoat;Teutonic surcoat
 T|5|Tournament gambeson;Long gambeson (heavy);Gambeson long;Long gambeson (reinforced)|1|{hempf}3N10|14
 T|5|Short gambeson;Gambeson short|1|{hempf}4N11|14
 T|5|Noble’s quilted hose (style 2)|1|{hempf}1N1S1|10
+T|5|Cleric’s Hood - Fishbone|1|{hempf}1N5|10
+T|5|Cuman Boots - Black|1|l2{hempf}3|4
+T|5|Cross Cleric’s Hood - Fishbone|1|{hempf}1N7|11
 T|6|Executioner’s caparison decorated|1|K1p7l6F1s1|14
 T|6|Quilted caparison with breeching|1|K1p8l6F1s1|15
 T|6|Halved caparison decorated|1|K1p9l6F1s1|16
@@ -283,6 +315,9 @@ T|6|Noble boots|1|l1{wool}1p1{linen}1S1|3
 T|6|Broad battle coif - black|1|{wool}1|10
 T|6|Old gambeson;Long pourpoint|1|l4{wool}6p2{linen}1|10
 T|6|Capon’s gambeson;Robber baron’s aketon|1|{wool}7p3{linen}1|18
+T|6|BootsAnkle02_og_01|1|l2{wool}1p1{linen}1|4
+T|6|Hood11_m13_C;Hood11_m14_C;Hood11_m15_C;Wanderer’s Hood - Fishbone|1|{wool}2p1{linen}1|12
+T|6|Courtier’s Boots - Black|1|l2{wool}2p1{linen}1|5
 T|7|Caparison decorated|1|K1p10l11F2W1s2|25
 T|7|Tournament caparison decorated;Executioner’s caparison with breeching|1|K1p11l12F2W1s2|27
 T|7|Tournament caparison quilted|1|K1p15l13F2W1s2|30
@@ -296,30 +331,21 @@ T|7|Courtier’s boots|1|l3{wool}1p2{linen}1S1|9
 T|7|Embroidered hood|1|{wool}1p2{linen}1S1|26
 T|7|Pointed shoes;Burgher’s shoes (light)|1|l4{wool}4p2{linen}1|8
 T|7|Pointed shoes (plain);Master huntsman’s boots|1|l4{wool}5p2{linen}1|9
-T|7|Plague hood;Tied jester’s hose;Quilted coat;Gartered hose (plain);Teutonic lay brother’s waffenrock|1|{wool}6p3{linen}1|17
+T|7|Plague hood;Tied jester’s hose;Quilted coat;Gartered hose (plain)|1|{wool}6p3{linen}1|17
 T|7|Noble quilted trousers;Noble’s quilted hose (plain)|1|{wool}1p1{linen}1S1|16
 T|7|Short aketon;Short aketon (Komar);Short aketon (Kubyenka);Short aketon (Lichtenstein);Short aketon (Samuel)|1|{wool}10p5F1{linen}1|24
 T|7|Short aketon (Istvan)|1|l7{wool}10p4{linen}1|16
 T|7|Burgher coat (Zachary)|1|K2{wool}26p19F3{linen}2W2|120
 T|7|Long gambeson (style 4);Long pourpoint - black|1|{wool}10p5F1{linen}1|23
-T|7|Cleric habit;Cleric habit (Rabi)|1|A1G1{woad}2{wool}23p18F5{linen}2W2P2V1|72
-T|7|Lord’s overcoat;Legate’s robe;Cleric habit (style 4);Cleric habit (style 6)|1|A1G1{madder}2{wool}23p18F5{linen}2W2P2V1|72
-T|7|Cleric habit (style 2);Cleric habit (style 5)|1|A1G1{weld}2{wool}23p18F5{linen}2W2P2V1|72
-T|7|Riding waffenrock;Simple waffenrock|1|{wool}2p1{linen}1|12
-T|7|Tournament waffenrock;Riding waffenrock (style 2);Riding waffenrock (style 3);Riding waffenrock (style 4);Riding waffenrock (style 5);Riding waffenrock (style 6)|1|{wool}2p1{linen}1|13
-T|7|Riding waffenrock (style 7)|1|{wool}2p1{linen}1|14
-T|7|House of Polner waffenrock|1|{weld}2{wool}3p3{linen}1S1P1|21
-T|7|Praguers’ hemmed waffenrock|1|{weld}1{wool}8p3{linen}1P1|20
-T|7|Knight’s waffenrock|1|{woad}2{wool}6p4{linen}1S1P1|24
-T|7|Crusaders of the Red Star waffenrock (style 2)|1|{madder}1{wool}11p4{linen}1P1|22
-T|7|Waffenrock of the Lords of Garbow|1|{weld}2{wool}4p4F1{linen}1S1P1|25
-T|7|Praguers’ riding waffenrock|1|{madder}1{wool}12p6F1{linen}1P1V1|28
-T|7|Waffenrock of Henry’s Forge|1|{woad}1{wool}12p6F1{linen}1P1V1|28
-T|7|Teutonic waffenrock|1|{woad}1{wool}11p6F2{linen}1P1V1|29
-T|7|Fastened waffenrock|1|{weld}1{wool}12p8F2{linen}1W1P1V1|32
-T|7|Ornate waffenrock|1|{weld}2{wool}8p7F2{linen}1W1S1P1V1|33
-T|7|Praguers’ waffenrock with buttons|1|{weld}2{wool}9p8F2{linen}1W1S1P1V1|36
-T|7|Halved Teutonic waffenrock|1|{weld}1{wool}17p9F2{linen}1W1P1V1|36
+T|7|Servant’s Hood - Black;Hemmed Hood - Fishbone|1|{wool}4p2{linen}1|16
+T|7|Servant’s Hood - Badge Fishbone|1|{wool}5p2{linen}1|16
+T|7|Radzig Gloves - Black;Hanush Gloves - Black;Master Huntsman’s Gloves - Black|1|l3{wool}5p2{linen}1|8
+T|7|Capon Hose - Black;Master Huntsman’s Hood - Fishbone|1|{wool}6p2{linen}1|16
+T|7|Simple Hood - Fishbone;Red Cross Waffenrock 1 - Black;Cross Waffenrock 1 - Black;Polner Waffenrock - Black;Garbow Waffenrock - Red;Waffenrock - Bosnia;Warhorse Waffenrock - Black;Knight’s waffenrock - Bohemia;Fastened waffenrock - Bohemia|1|{wool}6p3{linen}1|17
+T|7|Burgher’s Boots - Black;Master Huntsman’s Boots - Black|1|l4{wool}5p2{linen}1|9
+T|7|Lord’s Overcoat - Black|1|{wool}7p3{linen}1|18
+T|7|Cleric habit;Lord’s overcoat;Cleric habit (style 2);Legate’s robe;Cleric habit (Rabi);Riding waffenrock;Simple waffenrock;Tournament waffenrock;Riding waffenrock (style 2);Riding waffenrock (style 3);Riding waffenrock (style 4);Riding waffenrock (style 5);Riding waffenrock (style 6);Riding waffenrock (style 7);Cleric habit (style 4);Teutonic lay brother’s waffenrock;Praguers’ hemmed waffenrock;Crusaders of the Red Star waffenrock (style 2);Praguers’ riding waffenrock;Waffenrock of Henry’s Forge;Teutonic waffenrock;Cleric habit (style 5);Cleric habit (style 6);Fastened waffenrock;Halved Teutonic waffenrock|1|{wool}6p3{linen}1|16
+T|7|House of Polner waffenrock;Knight’s waffenrock;Waffenrock of the Lords of Garbow;Ornate waffenrock;Praguers’ waffenrock with buttons|1|{wool}2p3{linen}1S1|18
 T|8|Norman saddle|1|l26p12F1H3O6s3P1|37
 T|8|Moglen saddle|1|A1l24p14F2H4O8s4P1|50
 T|8|Thief’s hood|1|{weld}1{wool}8p4{linen}1P1|20
@@ -328,7 +354,6 @@ T|8|Nobleman’s hat|1|{madder}2{wool}4p3{linen}1S1P1|22
 T|8|Pickpocket’s hood;Quilted hose - dark|1|{woad}1{wool}9p4{linen}1P1|21
 T|8|Embroidered heater coat|1|{woad}2{wool}4p3{linen}1S1P1|23
 T|8|Thief’s hose|1|{weld}1{wool}9p4{linen}1P1|21
-T|8|Noble gloves|1|l6{wool}4p3{linen}1S1P1|15
 T|8|Courtier’s hood|1|{woad}2{wool}5p4{linen}1S1P1|23
 T|8|Hungarian spurs|1|l6{wool}6p4{linen}1s1P1|15
 T|8|Courtier’s hose;Courtier’s pourpoint|1|{woad}2{wool}6p4{linen}1S1P1|24
@@ -340,11 +365,15 @@ T|8|Semine’s hood;Sigismund’s hood|1|{weld}1{wool}11p4{linen}1P1|22
 T|8|Burgher’s hood|1|{woad}1{wool}8p4F1{linen}1P1|22
 T|8|Nimrod’s coat|1|{woad}1{wool}8p5F1{linen}1P1|23
 T|8|Long pourpoint (style 2);Erik’s pourpoint|1|{weld}1{wool}12p7F1{linen}1W1P1|30
+T|8|Noble Boots - Black|1|l5{wool}8p3{linen}1P1|12
+T|8|Semin’s Hood - Fishbone|1|{weld}1{wool}8p4{linen}1P1|20
+T|8|Embroidered Hood - Fishbone;Istvan’s Hood - Black|1|{woad}1{wool}8p4{linen}1P1|21
+T|8|Godwin’s Hood - Bags Fishbone|1|{madder}1{wool}10p4{linen}1P1|22
+T|8|Legate’s Hood - Black|1|{woad}1{wool}10p4{linen}1P1|22
+T|8|Sigismund’s Hood - Fishbone|1|{weld}1{wool}10p4{linen}1P1|22
+T|8|Liechtenstein’s Cap - Black|1|{madder}1{wool}8p5F1{linen}1P1|24
 T|9|Lovari saddle;Hungarian saddle|1|A1l42p23F3H6O13s5P1V1|77
 T|9|Transylvanian knight’s saddle|1|A1l50p26F4H7O14s5P1V1|179
-T|9|Waffenrock - Bosnia|1|{madder}1{wool}16p9F2{linen}1W1P1V1|36
-T|9|Knight’s waffenrock - Bohemia|1|{weld}1{wool}17p9F2{linen}1W1P1V1|36
-T|9|Fastened waffenrock - Bohemia|1|{woad}1{wool}15p9F3{linen}1W1P1V1|38
 T|9|Burgher coat (Injured Aulitz)|1|{woad}1{wool}12p7F2{linen}1P1V1|30
 T|9|Burgher coat (Jobst)|1|{madder}1{wool}12p7F2{linen}1P1V1|30
 T|9|Noblewoman’s cotehardie (style 3)|1|{weld}2{wool}8p7F2{linen}1S1P1V1|32
@@ -359,12 +388,17 @@ T|9|Short pourpoint - black|1|{woad}1{wool}18p10F3{linen}1W1P1V1|40
 T|9|Noble gambeson|1|{madder}2{wool}19p13F3{linen}1W1S1P1V1|48
 T|9|Reinforced tempered sleeves|1|A3G1l25{wool}42p34F3{linen}4P1V1|656
 T|9|Kastenbrust (heavy)|1|A4G2l24{wool}41p33F3{linen}4P1V1|944
+T|9|Brabant Coat - Blue;Fitted Coat - Black;Vavak Coat - Black|1|{woad}1{wool}13p6F1{linen}1P1V1|28
+T|9|Noble’s Hood - Fishbone|1|{madder}1{wool}13p6F1{linen}1P1V1|28
+T|9|Jobst’s Coat - Black|1|{weld}1{wool}12p7F2{linen}1P1V1|30
+T|9|Jobst’s Cap - Black|1|{madder}1{wool}13p7F2{linen}1P1V1|30
+T|9|Legate’s Cap - Chamberlain|1|{woad}1{wool}13p7F2{linen}1P1V1|30
+T|9|Embroidered Coat - Black|1|{weld}1{wool}15p9F2{linen}1W1P1V1|35
 T|10|Bridon saddle|1|A1G1l55p29F4H7O15s4P2V1|293
 T|10|Bravante saddle|1|A2G1l55p29F4H7O15s4P2V1|477
 T|10|Dragon saddle;Cracowian saddle|1|A2G1l55p29F4H7O15s4P2V1|586
 T|10|Henry’s blacksmith gloves;Thief’s gloves|1|A1l13{wool}23p18F1{linen}2P2V1|52
 T|10|Embroidered hood (heavy)|1|A1{woad}2{wool}19p16F4{linen}2W2P2V1|60
-T|10|Noble gloves (reinforced)|1|A3G2l26{wool}43p36F3{linen}4P2V1|1303
 T|10|Burgher coat|1|A6G3{weld}2{wool}28p47F14{linen}6W6S5P2V1|1736
 T|10|Painter Vojtiech’s cap|1|A6G3{madder}2{wool}28p47F14{linen}6W6S5P2V1|1736
 T|10|Padded hood|1|{madder}2{weld}1{wool}1p3F1{linen}1S1P2V1|14
@@ -382,6 +416,12 @@ T|10|Istvan’s chaperon|1|A1{madder}3{wool}12p16F4{linen}2W2S2P2V1|60
 T|10|Short pourpoint|1|A1{madder}3{wool}14p17F5{linen}2W2S2P2V1|65
 T|10|Noble’s spurs|1|A1G1l19{wool}23p26F2{linen}3s5P2V1|77
 T|10|Kastenbrust (reinforced)|1|A6G3l34{wool}20p39F4{linen}6S5P2V1|1890
+T|10|Burgher’s Hood - Fishbone|1|A1{woad}2{wool}13p11F3{linen}1W1P2V1|47
+T|10|Knight Gloves|1|A3G2l25{wool}43p36F3{linen}4P2V1|1160
+T|10|Brocade Hood - Fishbone|1|A1{woad}2{wool}18p15F4{linen}2W1P2V1|58
+T|10|Noble’s Spurs - Bergov|1|A1G1l19{wool}23p26F2{linen}3s5P2V1|77
+T|10|Inner Gambeson - Black|1|A1{woad}2{wool}20p17F5{linen}2W2P2V1|63
+T|10|Outer Gambeson - Black;Outer Pourpoint - Black|1|A1{weld}2{wool}20p17F5{linen}2W2P2V1|63
 B|1|Battle bolt;Tournament arrow;Battle arrow|10|L1|1
 B|1|Scattershot|10|L4D1E1|4
 B|1|Lead ball|10|L4D1E1|16
@@ -418,27 +458,30 @@ S|6|Raven Knights Falchion|1|K1s4C9L2H1l2|14
 S|6|Raven War Sword|1|K2s10C16L5H2l2|66
 S|6|Axe of Roses|1|K1s9C13L5H2h2|25
 S|6|Raven Knights Mace|1|K2s10C17L5H1h2|46
+S|6|Kuttenberg Shortsword|1|K2s10C16L5H2l2|66
 S|7|Lion’s roar Kilij|1|Y2B1J2I1X1Q2t2K1l1|0
 S|7|Ravens Battleaxe|1|K1s14C25L8H3h3|40
-S|7|Rose Knights Polehammer|1|s4C11L3H1h2|14
 S|7|Rosebud Mace|1|K1s14C27L8H2h3|58
 S|7|Ravens Warhammer|1|K1s14C24L8H3h3|40
 S|8|Rose Knights Warhammer|1|A1s29H4R7h6U1|60
 S|8|Rose Knights Longsword;Raven Longsword|1|A1s47H7l14R11U1|266
 S|9|Rose Kriegsmesser;Lys Gold longsword;Lys Gold longsword (boosted)|1|A2G1s65H9l19R15U2|372
+S|9|Garbow Longsword;Prague Guildsword|1|A2G1s65H9l19R15U2|372
 S|10|Dragon fang Axe|1|t2d1z2i2X2u1s36C26h11U2M1|93
 S|10|St. George’s sword|1|Y2r1B2X1g1o1t2A1s26l11C19U2M1|92
 S|10|Longsword of the Four Evangelists|1|v1f2i2I1B1s55l23C41U2M1|636
 S|10|Lingua belli longsword|1|I1Z2Y1j1n1t2k1A3G1s54l22C39U2M1|881
 S|10|Raven Knights Bardiche|1|A1G1s37H5R9h8U2M1|78
 S|10|Lys Gold sword;Lys Gold sword (boosted)|1|A2G1s69H9l20R17U2M1|382
+S|10|Rose Knights Polehammer|1|A1G1s37H5R9h8U2M1|78
+S|10|German Warhammer;Innsbruck Flanged Mace|1|A2G1s73H9R17h15U2M1|478
 B|6|Ornate Cuman bow|1|K1L18b6H1R3l2|18
 B|6|Miners’ crossbow|1|K1L16b9T1H1R3s2|40
 B|7|Decorated field crossbow|1|K2L21b13T1H3R5s3|153
-B|8|Cuman chief’s bow|1|A1s16b25L24{tusks}2T1{yew}1|66
-B|8|Heavy crossbow|1|A1s19b29L26{tusks}2T2{yew}1|254
-B|9|Reinforced heavy crossbow|1|A2G1s27b40L35{tusks}4T2{yew}2|283
-B|9|Elm longbow;Ash longbow|1|A1G1s24b36L32{tusks}4T2{yew}2|98
+B|8|Cuman chief’s bow|1|A1s16b25L24{tusks}2T1|66
+B|8|Heavy crossbow|1|A1s19b29L26{tusks}2T2|254
+B|9|Reinforced heavy crossbow|1|A2G1s27b40L35{tusks}4T2{yew}1|283
+B|9|Elm longbow;Ash longbow|1|A1G1s24b36L32{tusks}4T2{yew}1|98
 B|10|Pistole;Hook gun;Master’s handgonne|1|A2G1s28b42L38{tusks}3T2{yew}2{rantlers}1|630
 B|10|Marksman’s hook gun;Pushko’s Push’em|1|A2G1s28b43L37{tusks}4T2{yew}2{rantlers}1|688
 J|1|Parler’s spectacles;Cheap ring;Brass brooch with lettering;Silver brooch|1|K1|1
@@ -459,10 +502,14 @@ J|7|Silver cross with insignia|1|S4C2s1|13
 J|8|Gemstone ring|1|S5s1C6{rcrystal}1|16
 J|8|Scapular with insignia|1|S6s2C8{rcrystal}1|22
 J|8|Golden heraldic brooch|1|G6S3s9{rcrystal}1|42
+J|8|Noble gloves|1|S2H6s1{rcrystal}1|14
+J|8|Sigismund’s Neckchain - Brocade Gold|1|G5S2s6{rcrystal}1|32
 J|9|Pavlena’s necklace|1|{rantlers}1S6s2C7|20
 J|9|Golden initial brooch;Golden cross with garnets|1|G8S4s9{rcrystal}1P1|52
 J|9|Golden cross with pearls|1|P1G5S3s3|52
 J|10|Golden cross ring;Solid gold ring|1|G10S5s9{rcrystal}2P1|62
+J|10|Noble gloves (reinforced)|1|S45H51s22{rcrystal}2P1|884
+J|10|Jewellery Hands|1|S10H12s5{rcrystal}2P1|48
 W|1|Beer|6|{malt}1{hops}1|0
 W|1|Cheap wine|4|{grapes}2|0
 W|2|Troskowitz beer|6|{malt}2{hops}1|1
@@ -481,10 +528,10 @@ Y|1|Bandage|1|N5|0
 Y|1|Bandage (recipe 2)|2|{linen}1N1|0
 Y|1|Moonshine|4|{mint}2{wormwood}2|2
 Y|1|Weak Chamomile decoction|2|{chamomile}2{sage}1|1
-Y|1|Soap|4|{thistle}2{dandelion}1{charcoal}1|6
 Y|1|Leached coal|1|{charcoal}2N1|0
 Y|1|Weak Saviour Schnapps|2|N1{belladonna}2|1
 Y|1|Weak Cockerel|2|{valerian}1{mint}2|6
+Y|1|Soap|4|{thistle}2{dandelion}1{charcoal}1|2
 Y|2|Chamomile decoction|2|{chamomile}2{sage}1|1
 Y|2|Saviour Schnapps|2|N1{belladonna}2|1
 Y|2|Weak Hair o’ the Dog|2|{hops}1{wort}1{mint}1|4
@@ -502,7 +549,6 @@ Y|3|Embrocation|2|{eyebright}1{poppy}1{tusks}1|2
 Y|3|Strong Cockerel|3|{valerian}1{mint}2|14
 Y|3|Anti-inflammatory potion|4|N2{valerian}2{ginger}1|14
 Y|4|Enamel powder|3|c1R1C1|0
-Y|4|Weak Digestive potion|2|N1{thistle}2{charcoal}1|2
 Y|4|Mintha perfume|2|{dandelion}3{marigold}1{mint}1|6
 Y|4|Weak Aesop|2|{belladonna}1{tusks}1{comfrey}2|2
 Y|4|Bowman’s brew|2|{eyebright}2{wort}1T1|2
@@ -513,8 +559,8 @@ Y|4|Strong Hair o’ the Dog|3|{hops}1{wort}1{mint}1|13
 Y|4|Strong Embrocation|3|{eyebright}1{poppy}1{tusks}1|8
 Y|4|Strong Anti-inflammatory potion|5|N2{valerian}2{ginger}1|22
 Y|4|Henry’s Cockerel|3|{valerian}1{mint}2|20
+Y|4|Weak Digestive potion|2|N1{thistle}2{charcoal}1|1
 Y|5|Acidum chloridum|1|N2{belladonna}1C1|0
-Y|5|Digestive potion|2|N1{thistle}2{charcoal}1|4
 Y|5|Weak Marigold decoction|2|N1{marigold}2|4
 Y|5|Scattershot (Alchemy)|7|D1E1{lcoal}1|1
 Y|5|Weak Painkiller brew|2|{poppy}3{comfrey}1{marigold}1|7
@@ -526,20 +572,20 @@ Y|5|Strong Nighthawk|3|{eyebright}2{belladonna}1{chamomile}1|11
 Y|5|Henry’s Anti-inflammatory potion|6|N2{valerian}2{ginger}1|28
 Y|5|Henry’s Hair o’ the Dog|3|{hops}1{wort}1{mint}1|18
 Y|5|Henry’s Embrocation|3|{eyebright}1{poppy}1{tusks}1|13
-Y|6|Strong Digestive potion|3|N1{thistle}2{charcoal}1|9
+Y|5|Digestive potion|2|N1{thistle}2{charcoal}1|1
 Y|6|Weak Quickfinger potion|2|{eyebright}2{valerian}2{cobwebs}1|6
 Y|6|Marigold decoction|2|N1{marigold}2|7
 Y|6|Painkiller brew|2|{poppy}3{comfrey}1{marigold}1|9
-Y|6|Lead ball (Alchemy)|5|D1E1{charcoal}1|18
 Y|6|Strong Aesop|3|{belladonna}1{tusks}1{comfrey}2|6
 Y|6|Henry’s Mintha perfume|3|{dandelion}3{marigold}1{mint}1|18
 Y|6|Lion perfume|2|{sage}2{mint}2|10
 Y|6|Weak fragrant oil|2|{chamomile}3{sage}1{valerian}1|8
 Y|6|Henry’s Bowman’s brew|3|{eyebright}2{wort}1T1|10
 Y|6|Henry’s Nighthawk|3|{eyebright}2{belladonna}1{chamomile}1|16
+Y|6|Strong Digestive potion|3|N1{thistle}2{charcoal}1|2
+Y|6|Lead ball (Alchemy)|5|D1E1{charcoal}1|10
 Y|7|Fever tonic|1|{feverfew}3{ginger}2{elder}1|1
 Y|7|Quickfinger potion|2|{eyebright}2{valerian}2{cobwebs}1|8
-Y|7|Henry’s Digestive potion|3|N1{thistle}2{charcoal}1|14
 Y|7|Strong Marigold Decoction|3|N1{marigold}2|15
 Y|7|Weak Mandrake decoction|1|{mandrake}1{sage}2P1|1
 Y|7|Strong Painkiller brew|3|{poppy}3{comfrey}1{marigold}1|18
@@ -547,6 +593,7 @@ Y|7|Weak St. Roch’s potion|2|{wort}2{ginger}1{chamomile}2|6
 Y|7|Henry’s Aesop|3|{belladonna}1{tusks}1{comfrey}2|12
 Y|7|Strong Lion Perfume|3|{sage}2{mint}2|20
 Y|7|Fragrant oil|2|{chamomile}3{sage}1{valerian}1|10
+Y|7|Henry’s Digestive potion|3|N1{thistle}2{charcoal}1|7
 Y|8|Strong Quickfinger potion|3|{eyebright}2{valerian}2{cobwebs}1{amandrake}1|18
 Y|8|Henry’s Marigold Decoction|3|N1{marigold}2{amandrake}1|19
 Y|8|St. Roch’s potion|2|{wort}2{ginger}1{chamomile}2{amandrake}1|7
@@ -672,7 +719,6 @@ P|1|Straw bed|1|L17{hay}3|2
 P|1|Rough table;Plain chair;Log bench|1|L12|1
 P|1|Log stool|1|L8|1
 P|1|Basket of apples;Basket of bread;Cushion|1|L3|1
-P|1|Wash bucket|1||2
 P|1|Bed of boughs;Bedroll|1|L8H2p2|1
 P|1|Campfire|1|L8R3|2
 P|1|Candle|1|{honey}2|1
@@ -693,6 +739,7 @@ P|1|Pretzel|1|L2{malt}1|1
 P|1|Round loaf|1|L2{malt}2|1
 P|1|String of onions|1|L2{onions}2|1
 P|1|Plain shelf|1|L8O1|1
+P|1|Wash bucket|1|L3|1
 P|2|Small table;Rustic stool;Plain bench|1|L18R2|4
 P|2|Barrel;Crate|1|L18R2O2|4
 P|2|Wall shelf|1|L11R2O2|4
