@@ -16,7 +16,7 @@
     idx = PAGES.map(function (p) { return { t: "Pages", n: p[0], m: p[2], u: p[1] }; });
     if (typeof DATA === "undefined") return idx;
     var seen = {};
-    DATA.split("\n").forEach(function (l) {
+    DATA.split("\n").concat(typeof CONTRA === "string" ? CONTRA.split("\n") : []).forEach(function (l) {
       var p = l.split("|"); if (p.length < 5) return; var c = CR[p[0]];
       p[2].split(";").forEach(function (n) { var k = c + "|" + n; if (seen[k]) return; seen[k] = 1; idx.push({ t: "Pieces", n: n, m: c + " · level " + p[1], u: "crafting.html?q=" + encodeURIComponent(n) + "&open=1" }); });
     });

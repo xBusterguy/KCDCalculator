@@ -6,7 +6,7 @@ const fs = require("fs"), path = require("path"), vm = require("vm");
 const file = path.join(__dirname, "..", "assets", "recipes.js");
 const src = fs.readFileSync(file, "utf8");
 const catSrc = fs.readFileSync(path.join(__dirname, "..", "assets", "categories.js"), "utf8");
-const { RAW, INT, CR, DATA, CATS, catOf } = vm.runInNewContext(src + catSrc + ";({RAW,INT,CR,DATA,CATS,catOf})");
+const { RAW, INT, CR, DATA, CONTRA, CATS, catOf } = vm.runInNewContext(src + catSrc + ";({RAW,INT,CR,DATA,CONTRA:typeof CONTRA=='string'?CONTRA:'',CATS,catOf})");
 
 const errors = [], warnings = [];
 const err = m => errors.push(m);
@@ -73,6 +73,25 @@ DATA.split("\n").forEach((line, i) => {
   });
 });
 
+// 2a. Contraband (its own list, from the wiki's contraband page): Craft|Level|Piece|Yield|Ingredients|Fee|Where|Habit
+let contra = 0;
+CONTRA.split("\n").filter(Boolean).forEach((line, i) => {
+  const at = `Contraband line ${i + 1} (${line.slice(0, 50)}...)`, p = line.split("|");
+  if (p.length !== 8) return err(`${at}: expected 8 fields separated by |, found ${p.length}`);
+  const [c, lv, n, y, ing, fee, where, habit] = p;
+  if (!(c in CR)) err(`${at}: unknown craft code "${c}"`);
+  if (!/^\d+$/.test(lv) || +lv < 1 || +lv > 10) err(`${at}: level must be 1 to 10`);
+  if (!/^\d+$/.test(y) || +y < 1) err(`${at}: yield must be a whole number of at least 1`);
+  if (!/^\d+$/.test(fee)) err(`${at}: bench fee must be a whole number of 0 or more`);
+  if (!n.trim() || n.includes(";")) err(`${at}: one piece name per line`);
+  if (!where.trim()) err(`${at}: say where it is made`);
+  if (!["low", "medium", "high", "very high"].includes(habit)) err(`${at}: habit must be low, medium, high or very high`);
+  if (ing.replace(RX, "") !== "" || !ing) err(`${at}: ingredients "${ing}" are not in the form letter+number or {word}number`);
+  for (const m of ing.matchAll(RX)) { const id = m[1] || m[3]; used.add(id); if (!known(id)) err(`${at}: unknown material "${id}"`); }
+  if (seen.has(`${c}|${lv}|${n}`)) err(`${at}: "${n}" is also an ordinary recipe`);
+  contra++;
+});
+
 // 2b. Categories used by the crafting page (assets/categories.js)
 for (const k of noCats) err(`assets/categories.js has no categories for the craft "${k}"`);
 for (const k in fallback) if (fallback[k].length > 60) warnings.push(`${fallback[k].length} ${k} pieces fall in the catch-all category "${CATS[k][CATS[k].length - 1][0]}" (add a rule in assets/categories.js), e.g. ${fallback[k].slice(0, 4).join(", ")}`);
@@ -80,7 +99,7 @@ for (const k in fallback) if (fallback[k].length > 60) warnings.push(`${fallback
 // 3. Materials nobody uses (warning only)
 for (const id of [...Object.keys(RAW), ...Object.keys(INT)]) if (!used.has(id)) warnings.push(`Material "${id}" is defined but no recipe uses it`);
 
-console.log(`Checked ${pieces} pieces in ${Object.keys(counts).length} crafts:`);
+console.log(`Checked ${pieces} pieces in ${Object.keys(counts).length} crafts, and ${contra} contraband recipes:`);
 for (const [c, n] of Object.entries(counts)) console.log(`  ${c.padEnd(12)} ${n}`);
 warnings.forEach(w => console.log("Warning: " + w));
 if (errors.length) {

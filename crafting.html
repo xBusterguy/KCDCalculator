@@ -57,6 +57,7 @@ table.ot{min-width:0}table.ot th,table.ot td{padding:5px 6px;position:static}tab
 tr.r{cursor:pointer}tr.r:hover td{background:color-mix(in srgb,var(--card2) 60%,transparent)}tr.r.in td{background:color-mix(in srgb,var(--ac) 7%,transparent)}tr.r.sel td{background:var(--tint)}
 tr.lh td{color:var(--tx2);font-weight:700;font-size:.9rem;padding-top:16px;border-bottom:1px solid var(--ln)}
 /* level headings carry a milled-edge rule; the craft's title and picture sit above the filters */
+tr.lh.cx td{color:var(--bad)}tr.cxn td{font-size:.88rem;color:var(--mut);padding:2px 10px 8px;border:0;white-space:normal}.cxt{display:inline-block;margin-left:8px;font-size:.8rem;color:var(--mut);white-space:nowrap}
 tr.lh td{background:repeating-linear-gradient(90deg,var(--coin) 0 2px,transparent 2px 6px) right 0 bottom 7px/calc(100% - 5.2em) 6px no-repeat}
 .chead{display:flex;align-items:center;gap:20px;padding:14px 0 8px}.chead .tart{order:-1;width:150px;height:100px}@media (max-width:760px){.chead{gap:14px}.chead .tart{width:96px;height:64px}}.chead h2{margin:0;font-size:clamp(1.9rem,4.4vw,2.7rem);line-height:1.05}
 .tab .tl{display:flex;align-items:center;gap:9px}.ci{width:19px;height:19px;flex:none;color:var(--mut)}.tab.on .ci{color:var(--act)}
@@ -163,6 +164,8 @@ if(typeof DATA==="undefined"){document.body.insertAdjacentHTML("afterbegin",'<p 
 {const e=document.getElementById("ru");if(e)e.textContent=RECIPES_UPDATED}
 const RX=/\{(\w+)\}(\d+)|([A-Za-z])(\d+)/g;let K=0;
 const items=DATA.split("\n").flatMap(l=>{const [c,lv,ns,y,i,f]=l.split("|"),r={};i.replace(RX,(m,w,a,k,b)=>r[w||k]=+(a||b));return ns.split(";").map(n=>({k:K++,c:CR[c],l:+lv,n,y:+y,f:+f,r}))});
+// contraband (assets/recipes.js CONTRA): listed at the end of Alchemy and Brewing; merchants don't buy it, so it has no selling price
+if(typeof CONTRA=="string")CONTRA.split("\n").filter(Boolean).forEach(l=>{const [c,lv,n,y,i,f,wh,hb]=l.split("|"),r={};i.replace(RX,(m,w,a,k,b)=>r[w||k]=+(a||b));items.push({k:K++,c:CR[c],l:+lv,n,y:+y,f:+f,r,x:{wh,hb}})});
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let P={},custom=[],S={tab:"Smithing",cat:"",lv:0,mk:25,sg:true,q:"",hp:false,lim:100,sort:"lv",unp:false},C={},PR={};
 try{P=JSON.parse(localStorage.getItem("kcd-p")||"{}");custom=JSON.parse(localStorage.getItem("kcd-c")||"[]");const st=JSON.parse(localStorage.getItem("kcd-s")||"{}");if(st.mk!=null)S.mk=st.mk;if(st.tab)S.tab=st.tab;if(st.lv>=0&&st.lv<=10)S.lv=+st.lv||0;S.hp=!!st.hp;S.unp=!!st.unp;if(st.sg!=null)S.sg=!!st.sg;if(st.sort)S.sort=st.sort;if(typeof st.cat=="string")S.cat=st.cat;PR=JSON.parse(localStorage.getItem("kcd-presets")||"{}")}catch(e){}
@@ -180,13 +183,14 @@ const sgp=id=>S.sg&&MARKET.p[id]||0;
 const unit=id=>id in C?C[id]:(C[id]=ov(id)?Math.max(0,+P[id]||0):INT[id]?derived(id):sgp(id));
 function missing(r,s=new Set()){for(const k in r){if(ov(k))continue;if(INT[k])missing(INT[k][2],s);else if(!(+P[k]>0)&&!sgp(k))s.add(name(k))}return s}
 const f1=n=>(Math.round(n*10)/10).toLocaleString("en-GB");
-const base=()=>{const q=S.q.toLowerCase();return all().filter(i=>q?i.n.toLowerCase().includes(q):S.tab=="★"?FAV.has(kk(i)):i.c==S.tab&&(!S.cat||catOf(i.c,i.n)==S.cat))};
+const catx=i=>i.x?"Contraband":catOf(i.c,i.n),catsOf=c=>catList(c).concat(items.some(i=>i.x&&i.c==c)?["Contraband"]:[]);
+const base=()=>{const q=S.q.toLowerCase();return all().filter(i=>q?i.n.toLowerCase().includes(q):S.tab=="★"?FAV.has(kk(i)):i.c==S.tab&&(!S.cat||catx(i)==S.cat))};
 const cst=i=>(sum(i.r)+i.f)/i.y,prf=i=>{const c=cst(i);return Math.ceil(c*(1+(+S.mk||0)/100))-c};
-const SORTS={lv:null,name:(a,b)=>a.n.localeCompare(b.n),cost:(a,b)=>cst(a)-cst(b),costd:(a,b)=>cst(b)-cst(a),profit:(a,b)=>prf(a)-prf(b),profitd:(a,b)=>prf(b)-prf(a),fee:(a,b)=>b.f/b.y-a.f/a.y};
+const SORTS={lv:null,name:(a,b)=>a.n.localeCompare(b.n),cost:(a,b)=>cst(a)-cst(b),costd:(a,b)=>cst(b)-cst(a),profit:(a,b)=>(!!a.x-!!b.x)||prf(a)-prf(b),profitd:(a,b)=>(!!a.x-!!b.x)||prf(b)-prf(a),fee:(a,b)=>b.f/b.y-a.f/a.y};
 const TG={name:["name","name"],lv:["lv","lv"],fee:["fee","fee"],cost:["cost","costd"],profit:["profitd","profit"]},IND={lv:"▲",name:"▲",cost:"▲",costd:"▼",profit:"▲",profitd:"▼",fee:"▼"};
 const noPrices=()=>!Object.keys(P).some(k=>ov(k)&&+P[k]>0)&&!(S.sg&&Object.keys(MARKET.p).length);let LN=true;
 function banner(){$("ban").hidden=!noPrices()}
-function vis(){let L=base();if(S.lv)L=L.filter(i=>i.l==S.lv);if(S.hp)L=L.filter(i=>!missing(i.r).size);if(SORTS[S.sort])return L.sort(SORTS[S.sort]);return S.q?L:L.sort(S.tab=="★"?(a,b)=>a.c.localeCompare(b.c)||a.l-b.l:(a,b)=>a.l-b.l)}
+function vis(){let L=base();if(S.lv)L=L.filter(i=>i.l==S.lv);if(S.hp)L=L.filter(i=>!missing(i.r).size);if(SORTS[S.sort])return L.sort(SORTS[S.sort]);return S.q?L:L.sort(S.tab=="★"?(a,b)=>a.c.localeCompare(b.c)||(!!a.x-!!b.x)||a.l-b.l:(a,b)=>(!!a.x-!!b.x)||a.l-b.l)}
 
 function tabs(){const all_=all();$("tabs").innerHTML=`<button class="tab${S.tab=="★"&&!S.q?" on":""}" data-c="★"><span class="tl">${ico("fav")}Favourites</span> <small>${FAV.size}</small></button>`+[...new Set(all_.map(i=>i.c))].map(c=>`<button class="tab${c==S.tab&&!S.q?" on":""}" data-c="${esc(c)}"><span class="tl">${ico(ART[c])}${esc(c)}</span> <small>${all_.filter(i=>i.c==c).length}</small></button>`).join("")}
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.tab=b.dataset.c;S.cat="";S.q="";S.lim=LIM;$("q").value="";save();render()};
@@ -202,7 +206,7 @@ function patch(){
   if(LN){shop();return}   // nothing priced yet: the table shows dashes, so there is nothing to update
   const m=+S.mk||0;
   for(const o of RW){const it=o.it,cost=(sum(it.r)+it.f)/it.y,sell=Math.ceil(cost*(1+m/100)),ms=[...missing(it.r)],tip=ms.length?"Unpriced: "+ms.join(", "):"";
-    set(o.tc,f1(cost));set(o.sc,String(sell));set(o.pc,"+"+f1(sell-cost));set(o.w,ms.length?" ⚠":"");if(o.w.title!==tip)o.w.title=tip}
+    set(o.tc,f1(cost));if(!it.x){set(o.sc,String(sell));set(o.pc,"+"+f1(sell-cost))}set(o.w,ms.length?" ⚠":"");if(o.w.title!==tip)o.w.title=tip}
   const sf=SORTS[S.sort];if(sf&&/cost|profit/.test(S.sort)){RW.sort((a,b)=>sf(a.it,b.it));const fr=document.createDocumentFragment();RW.forEach(o=>fr.appendChild(o.tr));$("rows").insertBefore(fr,$("rows").firstChild)}
   shop();if(DK!=null)detail()}
 
@@ -217,12 +221,12 @@ function rows(){
   $("th").innerHTML=`<tr>${th("name","Piece")}${wd?"<th>Craft</th>":""}${nolv?"":th("lv","Lv")}${th("fee","Bench fee","n")}${th("cost","Total cost","n")}<th class="n">Sell at</th>${th("profit","Profit","n")}<th style="text-align:center">Order</th></tr>`;
   $("srt").value=S.sort;banner();$("tbl").classList.toggle("np",NP);
   // the hallmark stamp goes on the piece with the most profit in its level (fully priced, 3 or more to compare, at most 2 tied)
-  const best=new Set();if(grp&&!NP){const top={},n={};for(const it of L){if([...missing(it.r)].length)continue;const c=(sum(it.r)+it.f)/it.y,p=Math.ceil(c*(1+m/100))-c;n[it.l]=(n[it.l]||0)+1;const t=top[it.l];if(!t||p>t.p+1e-9)top[it.l]={p,ks:[it.k]};else if(Math.abs(p-t.p)<1e-9)t.ks.push(it.k)}for(const l in top)if(n[l]>=3&&top[l].p>0&&top[l].ks.length<=2)top[l].ks.forEach(k=>best.add(k))}
+  const best=new Set();if(grp&&!NP){const top={},n={};for(const it of L){if(it.x||[...missing(it.r)].length)continue;const c=(sum(it.r)+it.f)/it.y,p=Math.ceil(c*(1+m/100))-c;n[it.l]=(n[it.l]||0)+1;const t=top[it.l];if(!t||p>t.p+1e-9)top[it.l]={p,ks:[it.k]};else if(Math.abs(p-t.p)<1e-9)t.ks.push(it.k)}for(const l in top)if(n[l]>=3&&top[l].p>0&&top[l].ks.length<=2)top[l].ks.forEach(k=>best.add(k))}
   for(const it of L){
-    if(grp&&it.l!==last){h+=`<tr class="lh"><td colspan="${cols}">${it.l?"Level "+it.l:"Custom"}</td></tr>`;last=it.l}
+    const gk=it.x?"x":it.l;if(grp&&gk!==last){h+=`<tr class="lh${it.x?" cx":""}"><td colspan="${cols}">${it.x?"Contraband":it.l?"Level "+it.l:"Custom"}</td></tr>`+(it.x?`<tr class="cxn"><td colspan="${cols}">Made at a hidden still or vat. Merchants don't buy or sell it, so there is no selling price: it changes hands between players.</td></tr>`:"");last=gk}
     const batch=sum(it.r)+it.f,cost=batch/it.y,sell=Math.ceil(cost*(1+m/100)),ms=[...missing(it.r)];
     const q=ORD[kk(it)]||0;
-    h+=`<tr class="r${q?" in":""}${DK===it.k?" sel":""}" data-k="${it.k}"><td><button type="button" class="star${FAV.has(kk(it))?" on":""}" data-f="${esc(kk(it))}" aria-label="Toggle favourite">${FAV.has(kk(it))?"★":"☆"}</button><button type="button" class="pn" aria-haspopup="dialog">${esc(it.n)}${it.y>1?" (×"+it.y+")":""}</button><span class="w mw"${ms.length&&!NP?` title="Unpriced: ${esc(ms.join(", "))}"`:""}>${ms.length&&!NP?" ⚠":""}</span>${best.has(it.k)?'<span class="hm" title="The most profit at this level">Most profit</span>':""}</td>${wd?`<td data-l="Craft" data-s="">${esc(it.c)}</td>`:""}${grp?"":`<td data-l="Level" data-s="Lv">${it.l||""}</td>`}<td class="n" data-l="Bench fee" data-s="Fee">${it.f?f1(it.f/it.y):"–"}</td><td class="n tc" data-l="Total cost" data-s="Cost"${NP?' title="Bench fee only. Enter material prices for the real cost."':""}>${f1(cost)}</td><td class="n sc" data-l="Sell at" data-s="Sells"><b>${NP?"–":sell}</b></td><td class="n p pc" data-l="Profit">${NP?"–":"+"+f1(sell-cost)}</td><td class="q" data-l="Qty">${stp(it,q)}</td></tr>`;
+    h+=`<tr class="r${q?" in":""}${DK===it.k?" sel":""}" data-k="${it.k}"><td><button type="button" class="star${FAV.has(kk(it))?" on":""}" data-f="${esc(kk(it))}" aria-label="Toggle favourite">${FAV.has(kk(it))?"★":"☆"}</button><button type="button" class="pn" aria-haspopup="dialog">${esc(it.n)}${it.y>1?" (×"+it.y+")":""}</button><span class="w mw"${ms.length&&!NP?` title="Unpriced: ${esc(ms.join(", "))}"`:""}>${ms.length&&!NP?" ⚠":""}</span>${best.has(it.k)?'<span class="hm" title="The most profit at this level">Most profit</span>':""}${it.x?`<span class="cxt">${grp?"Level "+it.l+", ":""}habit ${esc(it.x.hb)}</span>`:""}</td>${wd?`<td data-l="Craft" data-s="">${esc(it.c)}</td>`:""}${grp?"":`<td data-l="Level" data-s="Lv">${it.l||""}</td>`}<td class="n" data-l="Bench fee" data-s="Fee">${it.f?f1(it.f/it.y):"–"}</td><td class="n tc" data-l="Total cost" data-s="Cost"${NP?' title="Bench fee only. Enter material prices for the real cost."':""}>${f1(cost)}</td><td class="n sc" data-l="Sell at" data-s="Sells"${it.x?' title="Merchants don\'t buy contraband"':""}><b>${NP||it.x?"–":sell}</b></td><td class="n p pc" data-l="Profit">${NP||it.x?"–":"+"+f1(sell-cost)}</td><td class="q" data-l="Qty">${stp(it,q)}</td></tr>`;
   }
   if(ALL.length>L.length)h+=`<tr><td colspan="${cols}"><button type="button" class="more">Show ${Math.min(LIM,ALL.length-L.length)} more (${L.length} of ${ALL.length} shown)</button></td></tr>`;
   $("rows").innerHTML=h||`<tr><td colspan="${cols}">${S.tab=="★"&&!S.q?"Tap the ☆ next to a piece to add it to your favourites.":"No pieces match."}</td></tr>`;
@@ -247,9 +251,9 @@ $("fclr").onclick=()=>{S.cat="";S.lv=0;S.lim=LIM;$("lvs").querySelectorAll(".chi
 addEventListener("keydown",e=>{if(e.key=="Escape"&&fopen)sheet(false)});
 (mq.addEventListener?mq.addEventListener("change",place):mq.addListener(place));
 // Type chips (Swords, Helmets, Furniture...) for the craft that is open
-function cats(){const el=$("cats"),L=S.q||S.tab=="★"?[]:catList(S.tab);
+function cats(){const el=$("cats"),L=S.q||S.tab=="★"?[]:catsOf(S.tab);
   if(!L.length){el.hidden=true;el.innerHTML="";return}
-  const n={};all().forEach(i=>{if(i.c==S.tab){const c=catOf(i.c,i.n);n[c]=(n[c]||0)+1}});
+  const n={};all().forEach(i=>{if(i.c==S.tab){const c=catx(i);n[c]=(n[c]||0)+1}});
   el.hidden=false;el.innerHTML="Type "+[["","All"],...L.filter(c=>n[c]).map(c=>[c,c])].map(([c,l])=>`<button type="button" class="chip${c==S.cat?" on":""}" data-t="${esc(c)}" aria-pressed="${c==S.cat}">${esc(l)}${c?` <small>${n[c]}</small>`:""}</button>`).join("")}
 $("cats").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.cat=b.dataset.t;S.lim=LIM;save();cats();mats();rows();hh();hints.forEach(f=>f())};
 const hint=el=>{const f=()=>{el.classList.toggle("sl",el.scrollLeft>4);el.classList.toggle("sr",el.scrollLeft+el.clientWidth<el.scrollWidth-4)};el.addEventListener("scroll",f,{passive:true});return f};
@@ -277,8 +281,8 @@ function shop(){
   const m=+S.mk||0,L=all().filter(i=>ORD[kk(i)]>0),B=$("ordb");
   if(!L.length){$("ords").textContent="Order & shopping list";TXT="";$("obar").hidden=true;B.innerHTML='<p class="s">Type a quantity in the Qty column of any piece to build an order. You get the combined materials to buy and the total cost.</p>';return}
   const dem={},crafted={};let fee=0,rev=0,pcs=0;const add=(id,q)=>dem[id]=(dem[id]||0)+q;
-  const prow=L.map(it=>{const q=ORD[kk(it)],n=Math.ceil(q/it.y),cost=(sum(it.r)+it.f)/it.y,sell=Math.ceil(cost*(1+m/100));fee+=n*it.f;rev+=q*sell;pcs+=q;for(const k in it.r)add(k,n*it.r[k]);
-    return`<tr><td>${esc(it.n)}</td><td class="n">${q}</td><td class="n">${n}</td><td class="n">${f1(cost)}</td><td class="n">${sell}</td><td><button data-rm="${esc(kk(it))}" title="Remove">×</button></td></tr>`}).join("");
+  const prow=L.map(it=>{const q=ORD[kk(it)],n=Math.ceil(q/it.y),cost=(sum(it.r)+it.f)/it.y,sell=it.x?cost:Math.ceil(cost*(1+m/100));fee+=n*it.f;rev+=q*sell;pcs+=q;for(const k in it.r)add(k,n*it.r[k]);
+    return`<tr><td>${esc(it.n)}</td><td class="n">${q}</td><td class="n">${n}</td><td class="n">${f1(cost)}</td><td class="n"${it.x?' title="Contraband: counted at cost, as merchants don\'t buy it"':""}>${it.x?"–":sell}</td><td><button data-rm="${esc(kk(it))}" title="Remove">×</button></td></tr>`}).join("");
   const seq=[],seen=new Set(),visit=id=>{if(seen.has(id)||!INT[id])return;seen.add(id);for(const k in INT[id][2])visit(k);seq.push(id)};
   Object.keys(INT).forEach(visit);seq.reverse();
   for(const id of seq){if(!dem[id]||ov(id))continue;const [,y,r,f]=INT[id],n=Math.ceil(dem[id]/y-1e-9);fee+=n*f;crafted[id]=n;for(const k in r)add(k,n*r[k]);delete dem[id]}
@@ -316,9 +320,10 @@ function closeDet(){if(DK==null)return;DK=null;$("det").hidden=$("detbd").hidden
   document.querySelectorAll("tr.r.sel").forEach(t=>t.classList.remove("sel"));const b=dret;dret=null;if(b&&b.isConnected&&b.focus)b.focus({preventScroll:true})}
 function detail(){const it=byK(DK);if(!it){closeDet();return}
   const m=+S.mk||0,cost=cst(it),sell=Math.ceil(cost*(1+m/100)),ms=[...missing(it.r)],NP=noPrices(),q=ORD[kk(it)]||0;
-  $("dett").textContent=it.n;$("detm").textContent=`${it.c}${it.l?" · level "+it.l:""} · bench fee ${f1(it.f)} gr.${it.y>1?` · one craft makes ${it.y}`:""}`;
+  $("dett").textContent=it.n;$("detm").textContent=`${it.x?"Contraband, "+it.c.toLowerCase():it.c}${it.l?" · level "+it.l:""} · bench fee ${f1(it.f)} gr.${it.y>1?` · one craft makes ${it.y}`:""}`;
   const parts=Object.keys(it.r).some(k=>INT[k]&&!ov(k)),{acc,fee}=rawOf(it),pl=k=>`<a href="prices.html?q=${encodeURIComponent(name(k))}" title="Set the price of ${esc(name(k))}">${esc(name(k))}</a>`;
-  let h=`<div class="dst"><div><small>Costs${it.y>1?" each":""}</small><b class="gr">${f1(cost)}</b></div><div><small>Sells at (${esc(String(m))}%)</small><b${NP?"":' class="gr"'}>${NP?"–":sell}</b></div><div><small>Profit</small><b class="p">${NP?"–":"+"+f1(sell-cost)}</b></div></div>`;
+  let h=`<div class="dst"><div><small>Costs${it.y>1?" each":""}</small><b class="gr">${f1(cost)}</b></div>`+(it.x?`<div><small>Habit</small><b>${esc(it.x.hb)}</b></div><div><small>Sells to merchants</small><b>No</b></div></div><p class="s" style="margin:0">Made at ${esc(it.x.wh)}. Merchants don't buy or sell contraband: it changes hands between players, so set your own price. Recipe from the <a href="https://wiki.kcdroleplay.com/contraband/" target="_blank" rel="noopener noreferrer">wiki's contraband page</a>.</p>`
+    :`<div><small>Sells at (${esc(String(m))}%)</small><b${NP?"":' class="gr"'}>${NP?"–":sell}</b></div><div><small>Profit</small><b class="p">${NP?"–":"+"+f1(sell-cost)}</b></div></div>`);
   if(ms.length&&!NP)h+=`<p class="warn">No price yet for ${esc(ms.join(", "))}, so the cost is too low. <a href="prices.html?show=missing">Add prices</a></p>`;
   if(NP)h+=`<p class="warn">No material prices yet, so only the bench fee counts. <a href="prices.html">Enter prices</a></p>`;
   if(parts){h+=`<section><h3>Made from${it.y>1?" (one craft)":""}</h3><ul>`+Object.entries(it.r).map(([k,n])=>`<li><span class="nm">${pl(k)} <small>× ${n}</small></span><span class="tag">${srcOf(k)}</span><span class="v">${f1(n*unit(k))}</span></li>`).join("")+
@@ -375,7 +380,7 @@ let OPEN=false,SHARED=null;
  if(q.length>=2){S.q=q.slice(0,80);$("q").value=S.q}
  if(t||q){S.lv=0;S.lim=LIM;$("lvs").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.l=="0"));history.replaceState(null,"",location.pathname)}}
 if(!all().some(i=>i.c==S.tab)&&S.tab!="★")S.tab="Smithing";
-if(S.cat&&!catList(S.tab).includes(S.cat))S.cat="";
+if(S.cat&&!catsOf(S.tab).includes(S.cat))S.cat="";
 render();
 if(SHARED)sharedOrder(SHARED);
 if(OPEN&&S.q){const L=vis(),x=L.find(i=>i.n.toLowerCase()==S.q.toLowerCase())||(L.length==1?L[0]:null);if(x)openDet(x.k)}
