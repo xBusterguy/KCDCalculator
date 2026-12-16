@@ -209,8 +209,6 @@ const avgs = s => { const o = {}; for (const nm in s.g) { const id = idOf(nm, s.
 // ---------- suggested prices: the newest snapshot's 7-day averages ----------
 if (!isNewest) { say(`${added} is older than the newest snapshot, so the suggested prices were left alone.`); process.exit(0); }
 const fromNow = avgs(newest);
-// In game, missing wool is taken as hides one for one, so wool is never worth more than hides.
-if (fromNow.wool != null && fromNow.H != null && fromNow.wool > fromNow.H) { say(`Wool sold for ${fromNow.wool} on average; using the hides price, ${fromNow.H}.`); fromNow.wool = fromNow.H; }
 const ms = fs.readFileSync(MKT, "utf8"), mi = ms.indexOf("const MARKET=");
 const old = {}; new Function("o", ms.slice(mi) + ";o.M=MARKET")(old);
 const p = {}, changes = [], kept = [], fresh = [];
@@ -223,7 +221,8 @@ for (const id of Object.keys(ctx.RAW)) if (p[id] == null && fromNow[id] != null)
 const date = newest.t.slice(0, 10);
 const body = "const MARKET={date:" + JSON.stringify(date) + ",time:" + JSON.stringify(newest.t) + ",src:" + JSON.stringify(old.M.src) + ",p:{\n" +
   Object.entries(p).map(([k, v]) => (/^[A-Za-z_]\w*$/.test(k) ? k : JSON.stringify(k)) + ":" + v).join(",").replace(/(.{1,110}(,|$))/g, "$1\n").trim() + "}};\n";
-fs.writeFileSync(MKT, ms.slice(0, mi) + body);
+// (the header no longer mentions a wool cap: wool uses its own market price since 16 Dec 2026)
+fs.writeFileSync(MKT, ms.slice(0, mi).replace(" Wool is capped at the\n// hides price.", "") + body);
 say(`Suggested prices: ${changes.length} changed${changes.length ? ":\n  " + changes.join("\n  ") : "."}`);
 if (fresh.length) say("New suggested prices:\n  " + fresh.join("\n  "));
 if (kept.length) say("Kept the previous price (no sales in this snapshot): " + kept.join(", "));
