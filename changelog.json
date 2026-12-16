@@ -1,6 +1,15 @@
 {
   "entries": [
     {
+      "date": "2026-12-16",
+      "title": "Contraband recipes",
+      "changes": [
+        "The 10 contraband recipes from the wiki are on Crafting: 8 at the end of Alchemy and 2 at the end of Brewing, under \"Contraband\", with their own Type filter.",
+        "They show what each one costs to make, its habit rating and where it's made. Merchants don't buy contraband, so there is no selling price or profit; in an order it counts at cost.",
+        "New materials for them: fly agaric, henbane, wolfsbane, opium poppy, ergot rye, hemp, barley malt, animal fat and toads. Prices come from the market where they trade, or set your own on Prices."
+      ]
+    },
+    {
       "date": "2026-12-10",
       "title": "A tidier Market page",
       "changes": [

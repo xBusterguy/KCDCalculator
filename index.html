@@ -63,7 +63,7 @@ var L=g("kcd-lo");if(L&&L.length)set("sl",L.length+" loadout"+(L.length>1?"s":""
 addEventListener("DOMContentLoaded",function(){
  var $=function(i){return document.getElementById(i)},esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
  var items=[];
- if(typeof DATA==="string"&&typeof CR==="object"){DATA.split("\n").forEach(function(l){var p=l.split("|");if(p.length<3)return;p[2].split(";").forEach(function(n){items.push({n:n,c:CR[p[0]],l:+p[1]})})})}
+ if(typeof DATA==="string"&&typeof CR==="object"){DATA.split("\n").concat(typeof CONTRA==="string"?CONTRA.split("\n"):[]).forEach(function(l){var p=l.split("|");if(p.length<3)return;p[2].split(";").forEach(function(n){items.push({n:n,c:CR[p[0]],l:+p[1]})})})}
  try{(JSON.parse(localStorage.getItem("kcd-c"))||[]).forEach(function(c){if(c&&c.n)items.push({n:String(c.n).slice(0,80),c:"Your recipes",l:0})})}catch(e){}
  if(items.length)$("hn").textContent=items.length.toLocaleString("en-GB")+" pieces";
  var q=$("hq"),list=$("hres"),st=$("hst"),go=function(v){return"crafting.html?q="+encodeURIComponent(v)};

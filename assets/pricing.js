@@ -13,10 +13,10 @@ window.KP = (function () {
   var G = [
     ["ores", "Ores & metals", "O C K A G U M D E Z"],
     ["timber", "Timber & fuel", "L R X oak yew charcoal"],
-    ["hunt", "Hunt & hides", "H F V T W Q tusks rantlers hare venison boar wmeat wheart"],
+    ["hunt", "Hunt & hides", "H F V T W Q tusks rantlers hare venison boar wmeat wheart toads afat"],
     ["cloth", "Cloth & dyes", "flax hempf wool weld woad madder"],
-    ["herbs", "Herbs & mushrooms", "N mint wormwood chamomile sage thistle dandelion belladonna valerian wort eyebright poppy ginger marigold comfrey feverfew elder mandrake amandrake boletus lepiota cobwebs"],
-    ["farm", "Farm & food", "barley hops grapes honey plums hay apple pear beet carrots egg onions cabbage garlic pork milk horseradish chicken mutton beef ptender btender bkidney btongue pliver sstomach aseeds"],
+    ["herbs", "Herbs & mushrooms", "N mint wormwood chamomile sage thistle dandelion belladonna henbane wolfsbane opoppy flyagaric ergot hemp valerian wort eyebright poppy ginger marigold comfrey feverfew elder mandrake amandrake boletus lepiota cobwebs"],
+    ["farm", "Farm & food", "barley bmalt hops grapes honey plums hay apple pear beet carrots egg onions cabbage garlic pork milk horseradish chicken mutton beef ptender btender bkidney btongue pliver sstomach aseeds"],
     ["fish", "Fish", "carp eel pike roach"],
     ["rare", "Rare finds", "P amber rcrystal J u v brokenaxe"]
   ];
@@ -34,7 +34,7 @@ window.KP = (function () {
   var USED = {};
   (function () {
     var RX = /\{(\w+)\}(\d+)|([A-Za-z])(\d+)/g;
-    DATA.split("\n").forEach(function (l) {
+    DATA.split("\n").concat(typeof CONTRA === "string" ? CONTRA.split("\n") : []).forEach(function (l) {
       var p = l.split("|"); if (p.length < 5) return; var n = p[2].split(";").length;
       p[4].replace(RX, function (m, w, a, k) { var id = w || k; USED[id] = (USED[id] || 0) + n; return m; });
     });
