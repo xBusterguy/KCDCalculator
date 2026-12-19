@@ -85,10 +85,18 @@ jobs:
         if: steps.due.outputs.go == 'yes'
         run: |
           set +e
-          curl -fsS --retry 3 --retry-delay 20 --max-time 60 \
+          # code=0 only for a good answer (HTTP 200); otherwise the HTTP status, or curl's own exit code if
+          # there was no answer at all. On an error, keep the start of the server's reply for the issue.
+          http=$(curl -sS --retry 3 --retry-delay 20 --max-time 60 -w '%{http_code}' \
             -A "KCDTools-market-sync/1.0 (+https://github.com/${{ github.repository }})" \
-            -o "$RUNNER_TEMP/realm.json" "$URL"
-          echo "code=$?" >> "$GITHUB_OUTPUT"
+            -o "$RUNNER_TEMP/realm.json" "$URL")
+          rc=$?
+          if [ $rc -ne 0 ]; then code="curl-$rc"; elif [ "$http" = "200" ]; then code=0; else code="http-$http"; fi
+          if [ "$code" != "0" ] && [ -s "$RUNNER_TEMP/realm.json" ]; then
+            head -c 300 "$RUNNER_TEMP/realm.json" | tr -cd '[:print:]\n' > "$RUNNER_TEMP/reply.txt"
+          fi
+          echo "Download result: $code"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
           echo "time=$(date -u +%Y-%m-%dT%H:%MZ)" >> "$GITHUB_OUTPUT"
           exit 0
 
@@ -127,18 +135,45 @@ jobs:
             gh api -X POST "repos/${{ github.repository }}/pages/builds" > /dev/null || echo "Could not ask GitHub Pages to rebuild; the site updates on the next push."
           fi
 
+      - name: Close the issue when prices come through again
+        if: success() && steps.get.outputs.code == '0' && steps.add.outputs.code == '0'
+        run: |
+          n=$(gh issue list --state open --search 'in:title "Market prices need a look"' --json number --jq '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "Prices are coming through again (${{ steps.get.outputs.time }}), so this is closed."; gh issue close "$n"; fi
+
       - name: Open an issue when a person needs to look
         if: failure() || (steps.due.outputs.go == 'yes' && (steps.get.outputs.code != '0' || steps.add.outputs.code != '0'))
         run: |
-          f="$RUNNER_TEMP/issue.md"
-          if [ "${{ steps.get.outputs.code }}" != "0" ]; then
-            echo "The market data could not be downloaded from $URL (curl exit code ${{ steps.get.outputs.code }}). The server may have been down, or the address may have changed. The next run tries again in 6 hours." > "$f"
+          f="$RUNNER_TEMP/issue.md"; code="${{ steps.get.outputs.code }}"; kind="$code"
+          if [ -n "$code" ] && [ "$code" != "0" ]; then
+            case "$code" in
+              http-401|http-403) why="The server refused the request because it was not signed in (HTTP ${code#http-}). This usually means the KCD RP team has put the market data behind a login or a key, so it will not fix itself. Ask the team whether there is a public address, or a key for tools like this one. A key would go in the repository's secrets, never in the code." ;;
+              http-404) why="The server says the address does not exist any more (HTTP 404). The address has probably changed: ask the KCD RP team for the new one and update URL in .github/workflows/market-sync.yml." ;;
+              http-429) why="The server says it has had too many requests (HTTP 429). The next run tries again in 6 hours." ;;
+              http-5*) why="The server had an error of its own (HTTP ${code#http-}). It is probably down for a while; the next run tries again in 6 hours." ;;
+              curl-*) why="The server did not answer (curl exit code ${code#curl-}). It may have been down or slow; the next run tries again in 6 hours." ;;
+              *) why="The server answered with ${code#http-} instead of the market data. The next run tries again in 6 hours." ;;
+            esac
+            { echo "The market data could not be downloaded from $URL."; echo; echo "$why";
+              if [ -s "$RUNNER_TEMP/reply.txt" ]; then echo; echo "The start of the server's reply:"; echo; echo '```'; cat "$RUNNER_TEMP/reply.txt"; echo; echo '```'; fi
+              echo; echo "The site keeps showing the last prices it got until this is fixed."; } > "$f"
           elif [ "${{ steps.add.outputs.code }}" != "0" ]; then
             { echo "The market data was downloaded, but it was not used, so nothing was published:"; echo; echo '```'; cat "$RUNNER_TEMP/report.txt"; echo '```'; } > "$f"
           else
             echo "The snapshot was added, but the site check failed or the push did not go through, so nothing was published. The run log says what went wrong." > "$f"
           fi
           printf '\nRun: %s/%s/actions/runs/%s\n' "${{ github.server_url }}" "${{ github.repository }}" "${{ github.run_id }}" >> "$f"
+          [ "${{ steps.add.outputs.code }}" != "" ] && [ "${{ steps.add.outputs.code }}" != "0" ] && kind="report"
+          printf '\n<!-- problem: %s -->\n' "$kind" >> "$f"
           title="Market prices need a look"
           n=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
-          if [ -n "$n" ]; then gh issue comment "$n" --body-file "$f"; else gh issue create --title "$title" --body-file "$f"; fi
+          if [ -z "$n" ]; then gh issue create --title "$title" --body-file "$f"; exit 0; fi
+          # the same problem as the last message less than a day ago: say nothing, so the issue is not flooded
+          last=$(gh api "repos/${{ github.repository }}/issues/$n/comments?per_page=100" --jq 'if length>0 then .[-1] else empty end | (.created_at+" "+.body)')
+          [ -z "$last" ] && last=$(gh issue view "$n" --json createdAt,body --jq '.createdAt+" "+.body')
+          when=$(date -d "${last%% *}" +%s 2>/dev/null || echo 0)
+          if printf '%s' "$last" | grep -qF "<!-- problem: $kind -->" && [ $(( $(date +%s) - when )) -lt 86400 ]; then
+            echo "Same problem as the last message on issue #$n, less than a day ago: not adding another."
+          else
+            gh issue comment "$n" --body-file "$f"
+          fi
