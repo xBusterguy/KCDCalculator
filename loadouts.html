@@ -109,7 +109,7 @@ function render(){
   LR={};document.querySelectorAll("#los .card").forEach(el=>{LR[el.dataset.id]={el,rows:[...el.querySelectorAll("tr[data-sl]")].map(tr=>({sl:tr.dataset.sl,cc:tr.querySelector(".cc")})),tc:el.querySelector(".tc"),mw:el.querySelector(".mw"),to:el.querySelector(".to"),sh:el.querySelector(".sh")}});
   mats();patch();found()}
 // Prices are set on the Prices page; this line says where the numbers come from.
-function mats(){const t=KP.stats();$("pline").innerHTML=`<span class="plh">Prices</span><span><b>${t.yours}</b> of your own · <b>${t.market}</b> from the market (${esc(KP.marketDate())})${KP.sg?"":" — switched off"} · ${t.missing?`<a href="prices.html?show=missing" class="mi"><b>${t.missing}</b> with no price</a>`:"<b>0</b> with no price"}</span><a class="go" href="prices.html">Edit prices →</a>`}
+function mats(){const t=KP.stats();$("pline").innerHTML=`<span class="plh">Prices</span><span><b>${t.yours}</b> of your own · <b>${t.market}</b> from the market (${esc(KP.marketDate())}${KP.paused?`, <span class="pz" title="${esc(KP.paused)}">updates paused</span>`:""})${KP.sg?"":" — switched off"} · ${t.missing?`<a href="prices.html?show=missing" class="mi"><b>${t.missing}</b> with no price</a>`:"<b>0</b> with no price"}</span><a class="go" href="prices.html">Edit prices →</a>`}
 const set=(el,v)=>{if(el.textContent!==v)el.textContent=v};
 function patch(){
   for(const lo of LO){const L=LR[lo.id];if(!L)continue;const c=calc(lo);
