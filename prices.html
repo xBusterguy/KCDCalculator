@@ -94,7 +94,7 @@ function table(){
 // refresh only the computed cells so the box being typed in keeps its cursor
 function refresh(){$("pb").querySelectorAll("tr.r").forEach(tr=>{const id=tr.dataset.id,i=tr.querySelector("input");tr.querySelector(".us").innerHTML=useCell(id);
   if(INT[id])i.placeholder="≈ "+f1(KP.unit(id));i.classList.toggle("miss",KP.source(id)=="missing"&&!INT[id]&&!!(KP.USED[id]||KP.FARMED[id]))});summary();rail()}
-function summary(){const s=KP.stats();$("psum").innerHTML=`<b>${s.yours}</b> of your own · <b>${s.market}</b> from the market (${esc(KP.marketDate())}${KP.paused?`, <span class="pz" title="${esc(KP.paused)}">updates paused</span>`:""})${KP.sg?"":" — switched off"} · <b class="${s.missing?"mi":""}">${s.missing}</b> with no price`}
+function summary(){const s=KP.stats();$("psum").innerHTML=`<b>${s.yours}</b> of your own · <b>${s.market}</b> from the market (${esc(KP.marketDate())}${KP.paused?`, <span class="pz" title="${esc(KP.paused)}">added by hand</span>`:""})${KP.sg?"":" — switched off"} · <b class="${s.missing?"mi":""}">${s.missing}</b> with no price`}
 $("grp").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;st.g=b.dataset.g;rail();table()};
 $("flt").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;st.f=st.f==b.dataset.f?"":b.dataset.f;rail();table()};
 let qt;$("pq").oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=e.target.value.trim().toLowerCase();table()},150)};

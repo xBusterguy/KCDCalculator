@@ -2,6 +2,13 @@
   "entries": [
     {
       "date": "2026-12-19",
+      "title": "Market prices added by hand",
+      "changes": [
+        "New Kuttenberg prices for 19 Dec. Until the automatic updates work again, prices are added by hand every so often, and the site says so next to the market date."
+      ]
+    },
+    {
+      "date": "2026-12-19",
       "title": "Market price updates paused",
       "changes": [
         "The KCD RP server's market data now needs a login, so the site can't fetch new prices. The Market page and the price lines on Crafting, Loadouts and Prices now say that updates are paused, and show the date of the last prices the site got."

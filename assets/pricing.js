@@ -83,9 +83,9 @@ window.KP = (function () {
     Object.keys(INT).forEach(function (id) { if (ov(id)) y++; });
     return { yours: y, market: m, missing: x };
   }
-  // While the server's market data can't be fetched, say why here; the pages then show that updates are
-  // paused. Set it back to "" when prices come through again.
-  var PAUSED = "The KCD RP server's market data now needs a login, so price updates are paused. The market prices shown are the last ones the site got.";
+  // While the server's market data can't be fetched automatically, say why here; the pages then show that
+  // prices are added by hand. Set it back to "" when the 6-hourly updates work again.
+  var PAUSED = "The KCD RP server's market data now needs a login, so prices are added by hand every so often instead of every 6 hours.";
   function marketDate() { var d = new Date(MARKET.date + "T12:00:00"); return isNaN(d) ? MARKET.date : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); }
   // Name lookup for imports ("Iron ore = 7")
   var BYNAME = {}; ids.forEach(function (id) { BYNAME[name(id).toLowerCase()] = id; });

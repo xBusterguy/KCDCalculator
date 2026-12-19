@@ -198,7 +198,7 @@ $("lvs").innerHTML="Level "+["All",1,2,3,4,5,6,7,8,9,10].map(l=>`<button class="
 $("lvs").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.lv=+b.dataset.l;$("lvs").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",+x.dataset.l==S.lv));save();rows();fsum()};
 
 // Prices are set on the Prices page; this line says where the numbers come from.
-function mats(){const t=KP.stats();$("pline").innerHTML=`<span class="plh">Prices</span><span><b>${t.yours}</b> of your own · <b>${t.market}</b> from the market (${esc(KP.marketDate())}${KP.paused?`, <span class="pz" title="${esc(KP.paused)}">updates paused</span>`:""})${KP.sg?"":" — switched off"} · ${t.missing?`<a href="prices.html?show=missing" class="mi"><b>${t.missing}</b> with no price</a>`:"<b>0</b> with no price"}</span><a class="go" href="prices.html">Edit prices →</a>`}
+function mats(){const t=KP.stats();$("pline").innerHTML=`<span class="plh">Prices</span><span><b>${t.yours}</b> of your own · <b>${t.market}</b> from the market (${esc(KP.marketDate())}${KP.paused?`, <span class="pz" title="${esc(KP.paused)}">added by hand</span>`:""})${KP.sg?"":" — switched off"} · ${t.missing?`<a href="prices.html?show=missing" class="mi"><b>${t.missing}</b> with no price</a>`:"<b>0</b> with no price"}</span><a class="go" href="prices.html">Edit prices →</a>`}
 let RW=[];const set=(el,v)=>{if(el.textContent!==v)el.textContent=v};
 // Update numbers in place instead of rebuilding the whole table
 function patch(){

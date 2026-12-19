@@ -17,7 +17,7 @@ window.MKTDATA=(function(){var B="data/market/",get=function(f){return fetch(B+f
 
 <style>
 .mh .tt{display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap}.mh .s{margin:0}
-.fresh{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:500;padding:2px 10px;border-radius:999px;background:var(--okt);color:var(--ok)}.fresh::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.fresh.old{background:var(--tint);color:var(--act)}.fresh.paused{background:var(--card2);color:var(--tx)}.fresh.paused::before{background:var(--bad)}.mh .pznote{flex-basis:100%;max-width:70ch}
+.fresh{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:500;padding:2px 10px;border-radius:999px;background:var(--okt);color:var(--ok)}.fresh::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.fresh.old{background:var(--tint);color:var(--act)}.fresh.paused{background:var(--card2);color:var(--tx)}.fresh.paused::before{background:var(--mut)}.mh .pznote{flex-basis:100%;max-width:70ch}
 /* the report picker and Find a good, in the title bar */
 .tbar.mh{flex-wrap:wrap}.tbar.mh .tt{flex:1 1 0;min-width:200px}
 .rbox{margin-left:auto;display:flex;flex-direction:column;gap:10px;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--card);min-width:0}
@@ -310,7 +310,7 @@ $("fq").addEventListener("change",findGood);$("fq").addEventListener("keydown",e
 {const t=Date.parse(IX.latest),h=(Date.now()-t)/36e5,e=$("fresh");
   e.textContent=h<1?"Updated less than an hour ago":h<24?"Updated "+Math.round(h)+" hour"+(Math.round(h)==1?"":"s")+" ago ("+hm(IX.latest)+")":"Last updated "+new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short"})+" at "+hm(IX.latest);
   e.classList.toggle("old",h>=18);if(h>=18)e.title="Prices are normally updated every 6 hours.";
-  if(KP.paused){e.textContent="Updates paused since "+new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short"})+", "+hm(IX.latest);e.classList.add("paused");e.title="";$("pznote").textContent=KP.paused;$("pznote").hidden=false}
+  if(KP.paused){e.textContent="Added by hand, last prices "+new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short"})+", "+hm(IX.latest);e.classList.add("paused");e.title="";$("pznote").textContent=KP.paused;$("pznote").hidden=false}
   e.hidden=false}
 redraw();
 if(st.q)toEx();
