@@ -172,7 +172,7 @@ main:focus{outline:none}
 @media (max-width:760px){.toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}.saved{bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
 @media print{.saved,.toast{display:none}}
 /* ---- the "Prices" line on Crafting and Loadouts ---- */
-.pline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 12px;padding:10px 14px}.pline .plh{font-size:.85rem;font-weight:700;color:var(--ac)}.pline b{color:var(--tx)}.pline .mi{color:var(--bad)}.pline .go{margin-left:auto}
+.pline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 12px;padding:10px 14px}.pline .plh{font-size:.85rem;font-weight:700;color:var(--ac)}.pline b{color:var(--tx)}.pline .mi{color:var(--bad)}.pz{color:var(--act);font-weight:600;text-decoration:underline dotted;text-underline-offset:3px;cursor:help}.pline .go{margin-left:auto}
 .btn{display:inline-block;padding:6px 14px;border:1px solid var(--ac);border-radius:8px;text-decoration:none}a.btn.pri{background:var(--ac);color:var(--on);font-weight:600}a.btn.pri:hover{background:var(--ac2)}
 /* hidden on screen, still read by screen readers */
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
