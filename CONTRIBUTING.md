@@ -220,6 +220,22 @@ The button in the top bar reads `changelog.json`. Add a new object at the top of
 
 ## Market data
 
+**Since 18 Dec 2026 the server's realm data needs a login**, so the 6-hourly job below can't download it (issue #69) and prices are added by hand instead; see "Adding prices with the bookmark". The job is kept for when a public address or a key comes back.
+
+### Adding prices with the bookmark
+
+[add-prices.html](https://xbusterguy.github.io/KCDCalculator/add-prices.html) (not linked from the menu) has a **Get KCD prices** bookmark. Drag it to the bookmarks bar once. Then, each time:
+
+1. Sign in at account.kcdroleplay.com and click the bookmark. It fetches the Kuttenberg realm data with your login and keeps only `auction.items` (the price fields) and the time.
+2. Click **Copy and open GitHub**, paste into the new file it opens in `data/inbox/`, and commit straight to `main`.
+3. **Market prices added by hand** (`.github/workflows/market-inbox.yml`) checks the file (`scripts/market-inbox.js`), adds it with `scripts/market-update.js`, checks the site, removes the file from the inbox and publishes, all within a couple of minutes. A file it can't use is removed without publishing anything, and the issue "Market prices need a look" says why.
+
+Never commit the whole saved realm data (what Ctrl+S on the API page gives you): it lists player and account names, and anything committed stays in the repository's history even after the file is removed. The inbox check refuses such a file, but by then it has been committed.
+
+While prices are added by hand, `PAUSED` in `assets/pricing.js` holds the notice the pages show ("added by hand"). Set it to `""` when the automatic updates work again.
+
+### Every 6 hours (while the data needed no login)
+
 A GitHub Action, **Market prices every 6 hours** (`.github/workflows/market-sync.yml`), keeps the market data up to date. Every 6 hours (started by the outside timer below at 00:12, 06:12, 12:12 and 18:12 UTC, with GitHub's own schedule at :17 as a backup) it downloads the server's realm data from `https://account.kcdroleplay.com/api/ucp/realm?world=voice&land=kutnohorsko` (no login needed) and runs `scripts/market-update.js`, then checks the site and publishes the change. If the download fails or the data looks wrong (fewer than 60 goods, for example), it publishes nothing and opens an issue called "Market prices need a look".
 
 - The schedule only runs while the repository variable `MARKET_SYNC` is `on` (Settings → Secrets and variables → Actions → Variables). The site's robots.txt asks bots to stay out of `/api/`, so keep the KCD Roleplay team informed of how often it reads it.

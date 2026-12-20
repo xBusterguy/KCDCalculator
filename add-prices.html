@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><meta name="description" content="Add Kuttenberg market prices to KCD Tools"><meta name="robots" content="noindex">
+<title>Add market prices – KCD Tools</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E⚒️%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+<script src="assets/search.js" defer></script>
+
+</head><body><a class="skip" href="#main">Skip to content</a><nav class="site"><a class="brand" href="index.html" aria-label="KCD Tools home"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l9-9"/><path d="M11 6l3-3 7 7-3 3z"/></svg></span><span class="bt">KCD Tools</span></a><span class="nl"><a href="crafting.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l9-9"/><path d="M11 6l3-3 7 7-3 3z"/></svg><span>Crafting</span></a><a href="farming.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 15c0-3-2.5-6-7-6 0 3.5 2.5 6 7 6z"/></svg><span>Farming</span></a><a href="loadouts.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8.3-7 10-4-1.7-7-5-7-10V6z"/></svg><span>Loadouts</span></a><a href="prices.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Prices</span></a><a href="market.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Market</span></a></span><button type="button" class="srch" aria-haspopup="dialog" aria-label="Search pieces, materials and pages" title="Search (Ctrl K)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sl">Search pieces, materials…</span><kbd>Ctrl K</kbd></button><details class="menu" id="menu"><summary aria-label="Settings: light or dark mode, backup" title="Light/dark mode and backup"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="mlabel">Settings</span></summary><div class="pop"><button id="theme" type="button" aria-label="Switch light or dark mode">Switch to dark</button><hr><button id="bk" type="button">Back up my data</button><button id="rsb" type="button">Restore from backup</button><input id="rs" aria-label="Choose a backup file" type="file" accept=".json,application/json" hidden><p class="s" id="bkmsg">Saves your prices, orders, favourites, loadouts and settings to a file.</p><hr><label class="ck"><input type="checkbox" id="dens"> Roomier tables</label><hr><a href="https://github.com/xBusterguy/KCDCalculator" target="_blank" rel="noopener noreferrer">Code and issues on GitHub ↗</a></div></details></nav><main id="main" tabindex="-1"><div class="tbar art"><svg class="tart" aria-hidden="true" focusable="false"><use href="#art-stall"></use></svg><div class="tt"><h1>Add market prices</h1><p class="tsub">For the site's maintainer: copy the Kuttenberg auction prices with your KCD RP login and publish them in a couple of clicks.</p></div></div>
+<div class="layout norail"><div class="mc ap">
+<section class="card"><h2>Once: add the bookmark</h2>
+<p>Drag this button to your browser's bookmarks bar. (Or right-click it and choose to bookmark the link.)</p>
+<p><a class="btn bm" id="bm" href="#" title="Drag me to your bookmarks bar">Get KCD prices</a></p>
+<p class="s">It only works on a computer browser. If you change this page later, drag the button again so your bookmark has the newest version.</p></section>
+<section class="card"><h2>Each time you add prices</h2>
+<ol class="steps">
+<li>Open <a href="https://account.kcdroleplay.com/" target="_blank" rel="noopener noreferrer">account.kcdroleplay.com</a> and sign in.</li>
+<li>Click the <b>Get KCD prices</b> bookmark. A small panel shows how many goods it found.</li>
+<li>Click <b>Copy and open GitHub</b>. GitHub opens a new file in <code>data/inbox</code> with its name filled in.</li>
+<li>Paste (Ctrl+V) into the file, click <b>Commit changes…</b> and commit straight to <b>main</b>.</li>
+<li>The site updates by itself in about two minutes. You can follow it on the <a href="https://github.com/xBusterguy/KCDCalculator/actions/workflows/market-inbox.yml" target="_blank" rel="noopener noreferrer">Actions tab</a>.</li>
+</ol>
+<p class="s">If something is wrong with the file, nothing is published, the file is taken out of the inbox and an issue called “Market prices need a look” says why.</p></section>
+<section class="card"><h2>What leaves your browser</h2>
+<p>The bookmark asks the account site for the Kuttenberg market data, as the site's own pages do, using the login you're already signed in with. It keeps only the auction prices (each good's cheapest price, 7-day average, sales, amount on sale, buy orders and instant sale) and the time. Nothing else from your account or the server goes into the copy, and your login is never sent anywhere but the KCD RP site.</p>
+<p class="s">Only people who can commit to the repository can publish prices this way.</p></section>
+</div></div></main><footer class="site"><span class="credit"> Pictures drawn for this site in the style of old woodcuts.</span><div class="sig">Made by <b>Busterguy</b> · Found a bug or have an issue? Contact me on <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord.</div><div class="sig">Open source: <a href="https://github.com/xBusterguy/KCDCalculator" target="_blank" rel="noopener noreferrer">view the repo</a> or <a href="https://github.com/xBusterguy/KCDCalculator/issues/new/choose" target="_blank" rel="noopener noreferrer">report an issue</a> on GitHub.</div></footer><script>
+/* The bookmarklet. It runs on account.kcdroleplay.com (same site, so the browser sends the person's login), keeps
+   only auction.items and the time, and offers the result to paste into a new file in data/inbox on GitHub, where
+   .github/workflows/market-inbox.yml publishes it. Keep it plain ES5: it runs inside another site's page. */
+function kcdPrices() {
+  var REPO = "xBusterguy/KCDCalculator", KEEP = ["item", "name", "low", "avg", "sold", "qty", "at", "order", "instant"];
+  if (location.hostname !== "account.kcdroleplay.com") { if (confirm("KCD Tools: this works on the KCD RP account site. Open it now? (Sign in there, then click the bookmark again.)")) location.href = "https://account.kcdroleplay.com/"; return; }
+  var old = document.getElementById("kcdtools-panel"); if (old) old.remove();
+  fetch("/api/ucp/realm?world=voice&land=kutnohorsko", { credentials: "include", cache: "no-store" }).then(function (r) {
+    if (r.status === 401 || r.status === 403) throw new Error("You're not signed in. Sign in on this site, then click the bookmark again.");
+    if (!r.ok) throw new Error("The server answered " + r.status + " instead of the market data.");
+    return r.json();
+  }).then(function (d) {
+    var items = d && d.auction && d.auction.items;
+    if (!Array.isArray(items) || !items.length) throw new Error("There are no auction prices in the server's answer.");
+    if (d.landName !== "Kuttenberg") throw new Error("This is " + d.landName + ", not Kuttenberg.");
+    var t = new Date().toISOString().slice(0, 16) + "Z";
+    var clean = items.map(function (x) { var o = {}; KEEP.forEach(function (k) { if (x[k] !== undefined) o[k] = x[k]; }); return o; });
+    var text = JSON.stringify({ v: 1, landName: "Kuttenberg", time: t, auction: { items: clean } });
+    var file = "market-" + t.replace(/[-:]/g, "").replace("T", "-") + ".json";
+    var url = "https://github.com/" + REPO + "/new/main/data/inbox?filename=" + encodeURIComponent(file);
+    var traded = clean.filter(function (x) { return x.sold > 0; }).length;
+    var p = document.createElement("div"); p.id = "kcdtools-panel";
+    p.style.cssText = "position:fixed;z-index:2147483647;right:16px;bottom:16px;width:340px;max-width:calc(100vw - 32px);background:#fff;color:#1d2321;border:1px solid #9aa5a0;border-radius:10px;padding:14px 16px;font:14px/1.45 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25)";
+    var h = document.createElement("b"); h.textContent = "KCD Tools: market prices"; p.appendChild(h);
+    var m = document.createElement("p"); m.style.margin = "6px 0 10px";
+    m.textContent = clean.length + " goods (" + traded + " with sales) from Kuttenberg, " + t.replace("T", " ").replace("Z", " UTC") + ". Only the auction prices are in the copy.";
+    p.appendChild(m);
+    var ta = document.createElement("textarea"); ta.value = text; ta.readOnly = true; ta.setAttribute("aria-label", "The prices to paste");
+    ta.style.cssText = "width:100%;height:60px;font:11px monospace;box-sizing:border-box;margin-bottom:8px";
+    p.appendChild(ta);
+    function btn(label, main, fn) { var b = document.createElement("button"); b.type = "button"; b.textContent = label; b.onclick = fn; b.style.cssText = "margin:0 6px 6px 0;padding:6px 12px;border-radius:8px;cursor:pointer;font:inherit;border:1px solid #2f6b55;" + (main ? "background:#2f6b55;color:#fff" : "background:#fff;color:#2f6b55"); p.appendChild(b); return b; }
+    var go = btn("Copy and open GitHub", true, function () {
+      ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      if (!ok && navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+      window.open(url, "_blank");
+      m.textContent = "Copied. On GitHub, paste (Ctrl+V) into the file, then Commit changes… straight to main. If nothing was copied, select the text above and copy it yourself.";
+      go.textContent = "Copy and open GitHub again";
+    });
+    btn("Download file", false, function () { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = file; a.click(); m.textContent = "Saved " + file + ". Upload it to data/inbox on GitHub (Add file, Upload files)."; });
+    btn("Close", false, function () { p.remove(); });
+    document.body.appendChild(p);
+  }).catch(function (e) { alert("KCD Tools: " + e.message); });
+}
+document.getElementById("bm").href = "javascript:" + encodeURIComponent("(" + kcdPrices.toString() + ")()");
+document.getElementById("bm").addEventListener("click", function (e) { e.preventDefault(); alert("Drag this button to your bookmarks bar, then use it on the KCD RP account site."); });
+</script></body></html>
