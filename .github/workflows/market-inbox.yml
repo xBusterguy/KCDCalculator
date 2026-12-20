@@ -1,0 +1,80 @@
+name: Market prices added by hand
+
+# The KCD RP server's market data needs a login, so the maintainer copies it with the "Get KCD prices" bookmark
+# (add-prices.html) and commits the result as a new file in data/inbox/. This checks each file there
+# (scripts/market-inbox.js), adds it to the archive with scripts/market-update.js, checks the site, removes the
+# file from the inbox and publishes straight away. A file that can't be used is removed too, nothing is
+# published from it, and the issue "Market prices need a look" says why.
+run-name: Market prices added by hand
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/inbox/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+concurrency: market-inbox
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MAIN: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Add the prices
+        id: add
+        run: |
+          set +e
+          shopt -s nullglob
+          r="$RUNNER_TEMP/report.txt"; : > "$r"
+          files=(data/inbox/*.json); used=0; bad=0; last=""
+          for f in "${files[@]}"; do
+            if ! t=$(node scripts/market-inbox.js "$f" 2>>"$r"); then bad=$((bad+1)); echo "Not used: $f" >> "$r"; continue; fi
+            if node scripts/market-update.js "$f" --time "$t" >> "$r" 2>&1; then used=$((used+1)); last="$t"; else bad=$((bad+1)); echo "Not used: $f" >> "$r"; fi
+          done
+          # the inbox is emptied either way, so a bad file doesn't stay public or get tried again
+          git rm -rq --ignore-unmatch data/inbox
+          cat "$r"
+          { echo "files=${#files[@]}"; echo "used=$used"; echo "bad=$bad"; echo "time=$last"; } >> "$GITHUB_OUTPUT"
+
+      - name: Check the site still adds up
+        if: steps.add.outputs.used != '0'
+        run: node scripts/check-site.js && node scripts/check-recipes.js
+
+      - name: Publish
+        if: steps.add.outputs.files != '0'
+        run: |
+          git add -A data/market assets/market.js assets/market-trend.js
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          t="${{ steps.add.outputs.time }}"
+          if [ -n "$t" ]; then what="Market data for $(date -u -d "${t%Z}" '+%-d %b %Y, %H:%M') UTC (added by hand)"; else what="Remove an unusable market file from the inbox"; fi
+          git commit -q -m "$what" -m "$(cat "$RUNNER_TEMP/report.txt")"
+          for i in 1 2 3; do git push origin "HEAD:$MAIN" && break; git pull --rebase -q origin "$MAIN" || exit 1; done
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" > /dev/null || echo "Could not ask GitHub Pages to rebuild; the site updates on the next push."
+
+      - name: Open an issue when a person needs to look
+        if: failure() || steps.add.outputs.bad != '0'
+        run: |
+          f="$RUNNER_TEMP/issue.md"
+          if [ "${{ steps.add.outputs.bad }}" != "0" ]; then
+            { echo "A market file added by hand could not be used, so nothing was published from it. It has been taken out of data/inbox. Get the prices again with the bookmark on add-prices.html."; echo; echo '```'; cat "$RUNNER_TEMP/report.txt"; echo '```'; } > "$f"
+          else
+            echo "The prices added by hand were read, but the site check failed or the push did not go through, so nothing was published. The run log says what went wrong." > "$f"
+          fi
+          printf '\nRun: %s/%s/actions/runs/%s\n\n<!-- problem: inbox -->\n' "${{ github.server_url }}" "${{ github.repository }}" "${{ github.run_id }}" >> "$f"
+          title="Market prices need a look"
+          n=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file "$f"; else gh issue create --title "$title" --body-file "$f"; fi
