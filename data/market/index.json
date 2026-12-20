@@ -39,8 +39,8 @@
   "2026"
  ],
  "first": "2026-11-09T12:00Z",
- "latest": "2026-12-19T18:39Z",
- "count": 89,
+ "latest": "2026-12-20T15:39Z",
+ "count": 90,
  "items": {
   "carrot": "Carrot",
   "special_pigSkin": "Pig skin",
@@ -48,6 +48,7 @@
   "kovaniSymbolSermirny_brokenGuildSword": "Broken guild longsword",
   "bsmt_guardSpecial": "Horned sword guard",
   "bsmt_copper": "Copper",
-  "herb_salvia": "Sage"
+  "herb_salvia": "Sage",
+  "bsmt_steelNormal": "Frankfurt steel"
  }
 }
